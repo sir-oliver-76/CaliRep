@@ -202,9 +202,28 @@ main#setup{
 .hero-txt{position:relative;z-index:2;max-width:68%}
 .hero-brand{
   display:flex;
-  align-items:center;
+  align-items:flex-start;
+  gap:8px;
   margin-bottom:3px;
 }
+.pro-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:3px;
+  padding:3px 7px;
+  border-radius:999px;
+  font-size:.6rem;
+  font-weight:800;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  line-height:1;
+  color:color-mix(in srgb,var(--fg) 76%,var(--acc));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--fg) 10%,transparent),color-mix(in srgb,var(--acc) 14%,transparent));
+  border:1px solid color-mix(in srgb,var(--fg) 18%,color-mix(in srgb,var(--acc) 26%,transparent));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 14%,transparent);
+}
+.pro-badge[hidden]{display:none}
 .hero-title{
   margin:0;
   display:inline-block;
@@ -568,6 +587,58 @@ main#setup{
   place-items:center;
   flex-shrink:0;
 }
+.sum-xp-bar{
+  grid-column:1 / -1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:6px;
+  padding-top:11px;
+  border-top:1px solid color-mix(in srgb,var(--acc) 18%,transparent);
+}
+.sum-xp-meta{
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  min-width:0;
+}
+.sum-xp-meta b{
+  font-size:.82rem;
+  font-weight:800;
+  color:var(--fg);
+}
+.sum-xp-meta small{
+  font-size:.71rem;
+  font-weight:600;
+  color:var(--mut);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sum-xp-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--acc) 20%,var(--card2));
+  border:1px solid color-mix(in srgb,var(--acc) 38%,transparent);
+  color:var(--acc);
+  font-size:.86rem;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  flex-shrink:0;
+  box-shadow:0 0 14px color-mix(in srgb,var(--acc) 20%,transparent);
+}
+:root[data-theme="light"] .sum-xp-pill{color:color-mix(in srgb,var(--acc) 80%,#000)}
+.sum-xp-pill.zero{
+  background:var(--card2);
+  border-color:color-mix(in srgb,var(--fg) 10%,transparent);
+  color:var(--mut);
+  box-shadow:none;
+}
 
 .big{
   width:100%;
@@ -815,6 +886,13 @@ input[type=text]{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding-top:2px;
 }
+.wk-pills{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  min-width:0;
+}
 .wk-pill{
   display:inline-flex;align-items:center;
   padding:6px 11px;border-radius:999px;
@@ -823,6 +901,22 @@ input[type=text]{
   color:var(--mut);
   font-size:.76rem;font-weight:700;
   white-space:nowrap;
+}
+.wk-xp{
+  display:inline-flex;align-items:center;
+  padding:6px 11px;border-radius:999px;
+  background:color-mix(in srgb,var(--acc) 18%,var(--card2));
+  border:1px solid color-mix(in srgb,var(--acc) 36%,transparent);
+  color:var(--acc);
+  font-size:.76rem;font-weight:800;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+:root[data-theme="light"] .wk-xp{color:color-mix(in srgb,var(--acc) 80%,#000)}
+.wk-xp.zero{
+  background:var(--card2);
+  border-color:color-mix(in srgb,var(--fg) 8%,transparent);
+  color:var(--mut);
 }
 .wk-start{
   padding:9px 18px;border-radius:999px;border:0;
@@ -1078,6 +1172,24 @@ button.wdel svg{width:16px;height:16px}
 .snote{padding:14px 4px;color:var(--mut);font-size:.85rem;text-align:center;line-height:1.4}
 .inf{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 0 14px;font-size:1.25rem;font-weight:800}
 .inf img{border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.lic-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.03em;
+  background:var(--card2);
+  color:var(--mut);
+  border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);
+}
+.lic-pill.pro{
+  background:color-mix(in srgb,var(--acc) 16%,var(--card2));
+  color:var(--acc);
+  border-color:color-mix(in srgb,var(--acc) 36%,transparent);
+}
+:root[data-theme="light"] .lic-pill.pro{color:color-mix(in srgb,var(--acc) 80%,#000)}
 .srow.is-disabled{opacity:.5;pointer-events:none}
 .sbadge{
   display:inline-flex;align-items:center;margin-left:8px;padding:2px 8px;
@@ -1957,6 +2069,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       <div class="hero-txt">
         <div class="hero-brand">
           <h1 class="hero-title">EMOM</h1>
+          <span class="pro-badge" id="pro-badge" hidden>PRO</span>
         </div>
         <div class="hero-sub">EVERY MINUTE ON THE MINUTE</div>
         <p class="hero-desc" id="hdesc"></p>
@@ -2075,21 +2188,22 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   <div class="sheet">
     <div class="pt">
       <b>Übung wählen</b>
-      <button id="pclose" aria-label="Schließen">✕</button>
+      <button type="button" id="pclose" aria-label="Schließen">✕</button>
     </div>
     <div id="pgrps"></div>
     <div class="pc">
       <div class="pc-row">
         <input type="text" id="cust" placeholder="Eigene Übung, z. B. 15 Kettlebell Swings">
-        <button data-ok="1">OK</button>
+        <button type="button" data-ok="1">OK</button>
       </div>
-      <button class="pc-save" data-saveex="1">+ In Liste speichern & übernehmen</button>
+      <button type="button" class="pc-save" data-saveex="1">+ In Liste speichern & übernehmen</button>
     </div>
   </div>
 </div>
 
 <script>
 const VOICE_DISABLED=true;
+const IS_PRO_VERSION=true;
 const MODES={emom:'EMOM',tab:'Intervall',amrap:'AMRAP',rest:'Pause'};
 const DEF=()=>({
   font:'grotesk',vol:1,tick:false,snd:'orig',layout:'ring',voiceName:'',rate:1.05,
@@ -2111,6 +2225,7 @@ try{
     cfg=Object.assign(DEF(),s);
     for(const k of ['emom','tab','amrap','rest'])cfg[k]=Object.assign(DEF()[k],s[k]);
     if(!Array.isArray(cfg.ex))cfg.ex=DEF().ex;
+    else cfg.ex=cfg.ex.map(x=>String(x||'').trim()).filter(Boolean);
     if(!Array.isArray(cfg.customEx))cfg.customEx=[];
     cfg.pc=Object.assign(DEF().pc,s.pc);
     if(!localStorage.getItem('cal-v0113-ui')){
@@ -2449,7 +2564,9 @@ function render(){
       </div>`).join('')+'</div>';
   }
 
-  const tot=build().reduce((a,x)=>a+x.d,0);
+  const phPreview=build();
+  const tot=phPreview.reduce((a,x)=>a+x.d,0);
+  const xpEst=GamificationEngine.estimateWorkoutXp({mode:cfg.mode,phases:phPreview,totalSec:tot,config:cfg});
   const checks=[];
   if(cfg.mode==='emom'||cfg.mode==='tab'){
     checks.push(`${E.length} Übung${E.length===1?'':'en'} pro Durchgang`);
@@ -2463,6 +2580,12 @@ function render(){
     checks.push(`${c.s} Sekunden Erholung`);
   }
 
+  let xpNote='Inkl. Abschluss-Bonus';
+  if(xpEst.isRestOnly)xpNote='Pausen-Timer · keine XP';
+  else if(!xpEst.meetsMinDuration)xpNote='Mind. 3:00 Min. für XP nötig';
+  else if(xpEst.totalEarned===0&&xpEst.capReached)xpNote='Tageslimit (60 Min.) erreicht';
+  else if(xpEst.firstOfDayBonus>0)xpNote='Inkl. 2× Tages-Erster-Bonus';
+
   h+=`<div class="sum-card">
     <div class="sum-left">
       <svg class="sum-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M10 2h4"/></svg>
@@ -2474,6 +2597,13 @@ function render(){
     </div>
     <div class="sum-div"></div>
     <ul class="sum-chk">${checks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <div class="sum-xp-bar">
+      <div class="sum-xp-meta">
+        <b>XP-Belohnung</b>
+        <small>${esc(xpNote)}</small>
+      </div>
+      <span class="sum-xp-pill ${xpEst.totalEarned>0?'':'zero'}">+ ${xpEst.totalEarned} XP</span>
+    </div>
   </div>`;
 
   h+='<button class="big" id="go"><span>▶</span><span>START</span></button>';
@@ -2587,7 +2717,7 @@ document.addEventListener('click',e=>{
   else if(d.k){adj(d.k,+d.d);render();}
   else if(d.p){cfg.rest.s=+d.p;render();}
   else if(d.x!==undefined){cfg.ex.splice(+d.x,1);render();}
-  else if(d.add){cfg.ex.push('');render();openPick(cfg.ex.length-1);}
+  else if(d.add){openPick(-1);}
   else if(d.pick!==undefined)openPick(+d.pick);
   else if(d.chip!==undefined)setEx(d.chip);
   else if(d.delcust!==undefined){delCustomEx(+d.delcust);}
@@ -2646,55 +2776,76 @@ function noiseBuf(){
 const satCurves={};
 const satC=k=>satCurves[k]||(satCurves[k]=(()=>{const n=1024,c=new Float32Array(n),m=Math.tanh(k);for(let i=0;i<n;i++)c[i]=Math.tanh(k*(i/(n-1)*2-1))/m;return c;})());
 
+function unlockAudio(){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    out();
+    if(ac.state!=='running')ac.resume().catch(()=>{});
+    const b=ac.createBuffer(1,1,22050);
+    const s=ac.createBufferSource();
+    s.buffer=b;
+    s.connect(ac.destination);
+    s.start(0);
+  }catch(e){}
+}
+
 function beep(f=880,d=.15,style,force){
-  if((!cfg.beep&&!force)||!ac)return;
-  const st=sndId(style||cfg.snd),L=d>=.3,o=out(),t=ac.currentTime;
-  if(st==='orig'){const s=ac.createOscillator(),g=ac.createGain();s.frequency.value=f;s.type='square';g.gain.value=.25;s.connect(g);g.connect(o);s.start(t);s.stop(t+d);return;}
-  const chain=(n,fl)=>{for(const f of (fl||[])){const b=ac.createBiquadFilter();b.type=f[0];b.frequency.value=f[1];if(f[2])b.Q.value=f[2];n.connect(b);n=b;}return n;};
-  const env=(g,a,q,v,at,rl)=>{g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(v,a+at);if(q.decay)g.gain.exponentialRampToValueAtTime(.0001,a+q.dur);else{g.gain.setValueAtTime(v,a+Math.max(at+.001,q.dur-rl));g.gain.linearRampToValueAtTime(.0001,a+q.dur);}};
-  const wet=(g,q)=>{if(q.wet){const w=ac.createGain();w.gain.value=q.wet;g.connect(w);w.connect(reverb());}};
-  const V=q=>{try{
-    const a=t+(q.dl||0),s=ac.createOscillator(),g=ac.createGain(),v=q.vol||.3;
-    s.type=q.type||'sine';
-    if(q.scoop){s.frequency.setValueAtTime(q.fr*(1-q.scoop),a);s.frequency.exponentialRampToValueAtTime(q.fr,a+(q.sct||.05));}else s.frequency.setValueAtTime(q.fr,a);
-    if(q.to)s.frequency.linearRampToValueAtTime(q.to,a+q.dur);
-    if(q.det)s.detune.value=q.det;
-    if(q.vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=q.vib;lg.gain.value=q.fr*(q.vd||.008);l.connect(lg);lg.connect(s.frequency);l.start(a);l.stop(a+q.dur+.05);}
-    let n=chain(s,q.fl);
-    if(q.sat){const w=ac.createWaveShaper();w.curve=satC(q.sat);n.connect(w);n=w;}
-    env(g,a,q,v,q.atk||.01,q.rel||.04);
-    if(q.am){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=q.am[0];lg.gain.value=v*q.am[1];l.connect(lg);lg.connect(g.gain);l.start(a);l.stop(a+q.dur+.05);}
-    n.connect(g);g.connect(o);wet(g,q);
-    s.start(a);s.stop(a+q.dur+.05);
-  }catch(e){}};
-  const N=q=>{try{
-    const a=t+(q.dl||0),s=ac.createBufferSource(),g=ac.createGain();
-    s.buffer=noiseBuf();s.loop=true;
-    const n=chain(s,q.fl);
-    env(g,a,q,q.vol||.1,q.atk||.005,.05);
-    n.connect(g);g.connect(o);wet(g,q);
-    s.start(a);s.stop(a+q.dur+.05);
-  }catch(e){}};
-  const ref=(dur,rel)=>{[3000,3380,3800].forEach(fr=>V({fr,dur,vol:.085,atk:.012,rel,vib:6,vd:.004,wet:.05}));N({dur,vol:.08,atk:.015,fl:[['bandpass',3400,4]]});};
-  switch(st){
-    case 'tick':V({type:'square',fr:f,dur:.03,vol:.1});break;
-    case 'sport':{const dur=L?.8:.28;[2790,2840].forEach(fr=>V({fr,dur,vol:.12,atk:.015,rel:.06,am:[30,.45],scoop:.03,sct:.06,wet:.05}));N({dur,vol:.06,atk:.02,fl:[['bandpass',3100,6]]});break;}
-    case 'ref':ref(L?.7:.24,.06);break;
-    case 'lref':ref(L?2:.55,.3);break;
-    case 'lufthorn':{const dur=L?1.15:.32;[350,440,523].forEach(fr=>{V({type:'sawtooth',fr,dur,vol:.11,atk:.012,rel:.14,scoop:.06,sct:.06,sat:2.5,fl:[['lowpass',2400,.8]],wet:.06});V({type:'square',fr:fr/2,dur,vol:.05,atk:.02,rel:.14,fl:[['lowpass',700]]});});N({dur:.1,vol:.1,atk:.004,decay:1,fl:[['bandpass',1400,.8]]});break;}
-    case 'biep':V({fr:1318,dur:L?.3:.12,vol:.3,atk:.004,rel:.04});V({fr:2636,dur:L?.3:.12,vol:.05,atk:.004});break;
-    case 'glocke':[[.5,.5],[1,1],[1.2,.6],[1.5,.4],[2,.5],[2.5,.25],[3,.2]].forEach(([m,v],i)=>V({fr:523*m,dur:(L?3:1.1)/(1+i*.35),vol:.26*v,decay:1,atk:.004,wet:.3}));N({dur:.03,vol:.05,decay:1,fl:[['highpass',3000]]});break;
-    case 'boxgong':for(let i=0;i<(L?3:1);i++){[[1,1],[1.504,.7],[2,.5],[2.76,.35],[4.07,.2]].forEach(([m,v],j)=>V({type:'triangle',fr:980*m,dur:1/(1+j*.3),vol:.12*v,decay:1,atk:.002,dl:i*.17,wet:.18}));N({dur:.025,vol:.06,decay:1,dl:i*.17,fl:[['highpass',2500]]});}break;
-    case 'zensor':V({fr:1000,dur:L?.85:.28,vol:.3,atk:.005,rel:.03});break;
-    case 'chingong':[[1,1],[1.52,.8],[2.07,.7],[2.62,.55],[3.2,.45],[3.9,.35],[4.7,.28],[5.6,.2],[6.9,.15]].forEach(([m,v],i)=>V({fr:88*m,to:88*m*1.012,dur:(L?3.6:1.3)/(1+i*.12),vol:.24*v,decay:1,atk:.05+i*.012,det:i%2?6:-6,wet:.4}));N({dur:L?2:.8,vol:.07,atk:.25,decay:1,fl:[['bandpass',900,.7]],wet:.3});break;
-    case 'emsum':{const dur=L?.85:.3;V({type:'sawtooth',fr:105,dur,vol:.2,atk:.008,rel:.04,am:[52,.5],sat:1.6,fl:[['lowpass',1800],['highpass',70]]});V({type:'sawtooth',fr:210,dur,vol:.08,atk:.008,rel:.04,am:[52,.5],fl:[['lowpass',2600]]});N({dur:.03,vol:.1,decay:1,fl:[['bandpass',1800,1]]});break;}
-    case 'elsum':for(let i=0;i<(L?3:1);i++){V({type:'square',fr:2730,dur:.13,vol:.16,atk:.003,rel:.02,dl:i*.22,fl:[['lowpass',6500]]});V({fr:5460,dur:.13,vol:.03,dl:i*.22});}break;
-    case 'hockey':{const dur=L?1.5:.4;[[196,.17],[198.6,.17],[392,.06]].forEach(([fr,v])=>V({type:'sawtooth',fr,dur,vol:v,atk:.04,rel:.25,scoop:.05,sct:.08,sat:3,fl:[['lowpass',2800,.7]],wet:.08}));V({type:'square',fr:98,dur,vol:.07,atk:.05,rel:.25,fl:[['lowpass',500]]});N({dur:.12,vol:.06,atk:.01,decay:1,fl:[['bandpass',900,.8]]});break;}
-    case 'double':V({fr:f,dur:.08,vol:.4});V({fr:f,dur:.08,vol:.4,dl:.14});break;
-    case 'ping':V({fr:f*2.2,dur:.4+d,vol:.55,decay:1,atk:.004});V({fr:f*4.4,dur:.2,vol:.14,decay:1});break;
-    case 'dingdong':V({type:'triangle',fr:f*1.25,dur:.5,vol:.35,decay:1});V({type:'triangle',fr:f*.94,dur:.75,vol:.35,decay:1,dl:.22});break;
-    default:V({fr:f*.6,to:f*1.4,dur:d+.12,vol:.35});
-  }
+  if(!cfg.beep&&!force)return;
+  if(!ac)unlockAudio();
+  if(!ac)return;
+  const play=()=>{
+    if(!ac)return;
+    const st=sndId(style||cfg.snd),L=d>=.3,o=out(),t=ac.currentTime;
+    if(!o)return;
+    if(st==='orig'){const s=ac.createOscillator(),g=ac.createGain();s.frequency.value=f;s.type='square';g.gain.value=.25;s.connect(g);g.connect(o);s.start(t);s.stop(t+d);return;}
+    const chain=(n,fl)=>{for(const f of (fl||[])){const b=ac.createBiquadFilter();b.type=f[0];b.frequency.value=f[1];if(f[2])b.Q.value=f[2];n.connect(b);n=b;}return n;};
+    const env=(g,a,q,v,at,rl)=>{g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(v,a+at);if(q.decay)g.gain.exponentialRampToValueAtTime(.0001,a+q.dur);else{g.gain.setValueAtTime(v,a+Math.max(at+.001,q.dur-rl));g.gain.linearRampToValueAtTime(.0001,a+q.dur);}};
+    const wet=(g,q)=>{if(q.wet){const w=ac.createGain();w.gain.value=q.wet;g.connect(w);w.connect(reverb());}};
+    const V=q=>{try{
+      const a=t+(q.dl||0),s=ac.createOscillator(),g=ac.createGain(),v=q.vol||.3;
+      s.type=q.type||'sine';
+      if(q.scoop){s.frequency.setValueAtTime(q.fr*(1-q.scoop),a);s.frequency.exponentialRampToValueAtTime(q.fr,a+(q.sct||.05));}else s.frequency.setValueAtTime(q.fr,a);
+      if(q.to)s.frequency.linearRampToValueAtTime(q.to,a+q.dur);
+      if(q.det)s.detune.value=q.det;
+      if(q.vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=q.vib;lg.gain.value=q.fr*(q.vd||.008);l.connect(lg);lg.connect(s.frequency);l.start(a);l.stop(a+q.dur+.05);}
+      let n=chain(s,q.fl);
+      if(q.sat){const w=ac.createWaveShaper();w.curve=satC(q.sat);n.connect(w);n=w;}
+      env(g,a,q,v,q.atk||.01,q.rel||.04);
+      if(q.am){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=q.am[0];lg.gain.value=v*q.am[1];l.connect(lg);lg.connect(g.gain);l.start(a);l.stop(a+q.dur+.05);}
+      n.connect(g);g.connect(o);wet(g,q);
+      s.start(a);s.stop(a+q.dur+.05);
+    }catch(e){}};
+    const N=q=>{try{
+      const a=t+(q.dl||0),s=ac.createBufferSource(),g=ac.createGain();
+      s.buffer=noiseBuf();s.loop=true;
+      const n=chain(s,q.fl);
+      env(g,a,q,q.vol||.1,q.atk||.005,.05);
+      n.connect(g);g.connect(o);wet(g,q);
+      s.start(a);s.stop(a+q.dur+.05);
+    }catch(e){}};
+    const ref=(dur,rel)=>{[3000,3380,3800].forEach(fr=>V({fr,dur,vol:.085,atk:.012,rel,vib:6,vd:.004,wet:.05}));N({dur,vol:.08,atk:.015,fl:[['bandpass',3400,4]]});};
+    switch(st){
+      case 'tick':V({type:'square',fr:f,dur:.03,vol:.1});break;
+      case 'sport':{const dur=L?.8:.28;[2790,2840].forEach(fr=>V({fr,dur,vol:.12,atk:.015,rel:.06,am:[30,.45],scoop:.03,sct:.06,wet:.05}));N({dur,vol:.06,atk:.02,fl:[['bandpass',3100,6]]});break;}
+      case 'ref':ref(L?.7:.24,.06);break;
+      case 'lref':ref(L?2:.55,.3);break;
+      case 'lufthorn':{const dur=L?1.15:.32;[350,440,523].forEach(fr=>{V({type:'sawtooth',fr,dur,vol:.11,atk:.012,rel:.14,scoop:.06,sct:.06,sat:2.5,fl:[['lowpass',2400,.8]],wet:.06});V({type:'square',fr:fr/2,dur,vol:.05,atk:.02,rel:.14,fl:[['lowpass',700]]});});N({dur:.1,vol:.1,atk:.004,decay:1,fl:[['bandpass',1400,.8]]});break;}
+      case 'biep':V({fr:1318,dur:L?.3:.12,vol:.3,atk:.004,rel:.04});V({fr:2636,dur:L?.3:.12,vol:.05,atk:.004});break;
+      case 'glocke':[[.5,.5],[1,1],[1.2,.6],[1.5,.4],[2,.5],[2.5,.25],[3,.2]].forEach(([m,v],i)=>V({fr:523*m,dur:(L?3:1.1)/(1+i*.35),vol:.26*v,decay:1,atk:.004,wet:.3}));N({dur:.03,vol:.05,decay:1,fl:[['highpass',3000]]});break;
+      case 'boxgong':for(let i=0;i<(L?3:1);i++){[[1,1],[1.504,.7],[2,.5],[2.76,.35],[4.07,.2]].forEach(([m,v],j)=>V({type:'triangle',fr:980*m,dur:1/(1+j*.3),vol:.12*v,decay:1,atk:.002,dl:i*.17,wet:.18}));N({dur:.025,vol:.06,decay:1,dl:i*.17,fl:[['highpass',2500]]});}break;
+      case 'zensor':V({fr:1000,dur:L?.85:.28,vol:.3,atk:.005,rel:.03});break;
+      case 'chingong':[[1,1],[1.52,.8],[2.07,.7],[2.62,.55],[3.2,.45],[3.9,.35],[4.7,.28],[5.6,.2],[6.9,.15]].forEach(([m,v],i)=>V({fr:88*m,to:88*m*1.012,dur:(L?3.6:1.3)/(1+i*.12),vol:.24*v,decay:1,atk:.05+i*.012,det:i%2?6:-6,wet:.4}));N({dur:L?2:.8,vol:.07,atk:.25,decay:1,fl:[['bandpass',900,.7]],wet:.3});break;
+      case 'emsum':{const dur=L?.85:.3;V({type:'sawtooth',fr:105,dur,vol:.2,atk:.008,rel:.04,am:[52,.5],sat:1.6,fl:[['lowpass',1800],['highpass',70]]});V({type:'sawtooth',fr:210,dur,vol:.08,atk:.008,rel:.04,am:[52,.5],fl:[['lowpass',2600]]});N({dur:.03,vol:.1,decay:1,fl:[['bandpass',1800,1]]});break;}
+      case 'elsum':for(let i=0;i<(L?3:1);i++){V({type:'square',fr:2730,dur:.13,vol:.16,atk:.003,rel:.02,dl:i*.22,fl:[['lowpass',6500]]});V({fr:5460,dur:.13,vol:.03,dl:i*.22});}break;
+      case 'hockey':{const dur=L?1.5:.4;[[196,.17],[198.6,.17],[392,.06]].forEach(([fr,v])=>V({type:'sawtooth',fr,dur,vol:v,atk:.04,rel:.25,scoop:.05,sct:.08,sat:3,fl:[['lowpass',2800,.7]],wet:.08}));V({type:'square',fr:98,dur,vol:.07,atk:.05,rel:.25,fl:[['lowpass',500]]});N({dur:.12,vol:.06,atk:.01,decay:1,fl:[['bandpass',900,.8]]});break;}
+      case 'double':V({fr:f,dur:.08,vol:.4});V({fr:f,dur:.08,vol:.4,dl:.14});break;
+      case 'ping':V({fr:f*2.2,dur:.4+d,vol:.55,decay:1,atk:.004});V({fr:f*4.4,dur:.2,vol:.14,decay:1});break;
+      case 'dingdong':V({type:'triangle',fr:f*1.25,dur:.5,vol:.35,decay:1});V({type:'triangle',fr:f*.94,dur:.75,vol:.35,decay:1,dl:.22});break;
+      default:V({fr:f*.6,to:f*1.4,dur:d+.12,vol:.35});
+    }
+  };
+  if(ac.state==='running')play();
+  else try{ac.resume().then(play).catch(()=>{});}catch(e){}
 }
 
 const isDe=v=>!!v.lang&&v.lang.toLowerCase().replace('_','-').startsWith('de');
@@ -3092,19 +3243,12 @@ const GamificationEngine=(()=>{
     return false;
   }
 
-  function recordCompletedWorkout({mode,phases,totalSec,config,rounds}){
-    const now=Date.now();
-    const today=localDayKey(now);
-    const state=load();
-    const prevLevelInfo=calcLevelInfo(state.totalXp);
-
+  function computeXpBreakdown({mode,phases,totalSec,config,state}){
     const workoutSec=computeWorkoutSeconds(phases,totalSec);
     const isRestOnly=mode==='rest';
     const meetsMinDuration=!isRestOnly&&workoutSec>=MIN_WORKOUT_SEC;
-
     let baseXp=0,completionBonus=0,firstOfDayBonus=0,totalEarned=0;
     let eligibleSec=0,capReached=false,intensityMultiplier=1;
-    let freezesUsed=0,freezeEarned=false,streakReset=false,streakStatusNote='';
 
     if(meetsMinDuration){
       const remainingCapSec=Math.max(0,DAILY_CAP_SEC-state.daily.trackedSeconds);
@@ -3118,7 +3262,50 @@ const GamificationEngine=(()=>{
         completionBonus=50;
         firstOfDayBonus=isFirstToday?50:0;
         totalEarned=baseXp+completionBonus+firstOfDayBonus;
+      }
+    }
+    return {
+      workoutSec,
+      isRestOnly,
+      meetsMinDuration,
+      eligibleSec,
+      capReached,
+      intensityMultiplier,
+      baseXp,
+      completionBonus,
+      firstOfDayBonus,
+      totalEarned
+    };
+  }
 
+  function estimateWorkoutXp({mode,phases,totalSec,config}){
+    const state=load();
+    return computeXpBreakdown({mode,phases,totalSec,config,state});
+  }
+
+  function recordCompletedWorkout({mode,phases,totalSec,config,rounds}){
+    const now=Date.now();
+    const today=localDayKey(now);
+    const state=load();
+    const prevLevelInfo=calcLevelInfo(state.totalXp);
+
+    const xp=computeXpBreakdown({mode,phases,totalSec,config,state});
+    const {
+      workoutSec,
+      isRestOnly,
+      meetsMinDuration,
+      eligibleSec,
+      capReached,
+      intensityMultiplier,
+      baseXp,
+      completionBonus,
+      firstOfDayBonus,
+      totalEarned
+    }=xp;
+    let freezesUsed=0,freezeEarned=false,streakReset=false,streakStatusNote='';
+
+    if(meetsMinDuration){
+      if(eligibleSec>0){
         state.daily.trackedSeconds+=eligibleSec;
         state.daily.xpEarned+=totalEarned;
       }
@@ -3482,6 +3669,7 @@ const GamificationEngine=(()=>{
     getRank,
     getRankBadgeSVG,
     getRankEmblemSvg,
+    estimateWorkoutXp,
     recordCompletedWorkout,
     renderStatusBar,
     renderAthleteCard,
@@ -3513,6 +3701,9 @@ async function lock(){try{if(navigator.wakeLock)wl=await navigator.wakeLock.requ
 function unlock(){try{if(wl)wl.release();}catch(e){}wl=null;}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&iv&&!wl)lock();});
 
+function playStartTone(){
+  beep(1200,.4,cfg.snd);
+}
 function startPhase(i){
   idx=i;const p=ph[i];
   $('#rf').style.strokeDashoffset=0;
@@ -3530,7 +3721,7 @@ function startPhase(i){
   else if(p.t==='rest')s=(p.label==='SATZPAUSE'?'Satzpause':'Pause')+(p.nx?'. Als Nächstes: '+p.nx:'');
   else if(cfg.mode==='amrap')s='Los geht es. '+p.ex;
   else s=((p.last?'Letzte Übung. ':(p.j===1&&p.n>1?`Durchgang ${p.r}. `:''))+p.ex)||'Los';
-  if(p.t!=='prep')beep(1200,.4);
+  if(p.t!=='prep')playStartTone();
   say(s);
 }
 function tick(){
@@ -3542,10 +3733,12 @@ function tick(){
   const done=ph.slice(0,idx).reduce((a,x)=>a+x.d,0)+(p.d-rem/1000);
   const sg=$('#bar').children[idx];if(sg)sg.firstChild.style.width=((p.d-rem/1000)/p.d*100)+'%';
   if(sec===lastSec)return;
+  const firstTick=lastSec===null;
   lastSec=sec;
   $('#time').textContent=fmt(sec);
   $('#tot').textContent='Gesamt noch '+fmt(Math.max(0,Math.ceil(total-done)));
-  if(sec<=3)beep(880,.15);else if(cfg.tick&&p.t!=='prep')beep(1500,.03,'tick');
+  if(sec<=3&&!(firstTick&&p.t!=='prep'))beep(880,.15);
+  else if(cfg.tick&&p.t!=='prep'&&!firstTick)beep(1500,.03,'tick');
   if(sec===10&&p.d>=20&&p.t!=='prep')say(p.t==='rest'?'Gleich geht es weiter':'Noch zehn Sekunden');
   if(sec===30&&p.d>=90&&p.t==='work')say('Noch dreißig Sekunden');
   if(sec===60&&p.d>=150&&p.t==='work')say('Noch eine Minute');
@@ -3578,6 +3771,7 @@ function stopAll(){
   try{speechSynthesis.cancel();}catch(e){}
   $('#run').hidden=true;$('#pause').style.display='';$('#skip').textContent='SKIP';$('#stop').textContent='STOPP';
   finished=false;
+  render();
 }
 function setPause(v){
   if(finished)return;
@@ -3585,7 +3779,7 @@ function setPause(v){
   else if(!v&&paused){paused=false;end=performance.now()+remMs;$('#pause').textContent='PAUSE';}
 }
 function startWorkout(){
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
+  unlockAudio();
   if(!VOICE_DISABLED)try{speechSynthesis.getVoices();}catch(e){}
   ph=build();total=ph.reduce((a,x)=>a+x.d,0);rounds=0;paused=false;finished=false;
   $('#bar').innerHTML=ph.map(p=>`<u class="${p.t}" style="flex:${p.d}"><i></i></u>`).join('');
@@ -3622,7 +3816,7 @@ const COMMON=[
   ['Körpergewicht',['Klimmzüge','Liegestütze','Dips','Pike Push-ups','Squats','Australian Pull-ups','Ausfallschritte','Hanging Leg Raises','Burpees','Plank','Mountain Climbers','L-Sit']],
   ['Kettlebell',['Kettlebell Swings','Goblet Squats','Kettlebell Clean & Press','Turkish Get-up','Kettlebell Snatch','Kettlebell Rows']]
 ];
-let pi=0,armDelCust=null,armDelTimer=null;
+let pi=-1,armDelCust=null,armDelTimer=null;
 function renderPickGroups(){
   let h='';
   if(cfg.customEx&&cfg.customEx.length){
@@ -3631,9 +3825,27 @@ function renderPickGroups(){
   h+=COMMON.map(([g,l])=>`<div class="pg">${g}</div><div class="chips">${l.map(n=>`<button data-chip="${esc(n)}">${esc(n)}</button>`).join('')}</div>`).join('');
   $('#pgrps').innerHTML=h;
 }
-function openPick(i){pi=i;armDelCust=null;$('#cust').value=cfg.ex[i]||'';renderPickGroups();$('#pick').hidden=false;}
-function closePick(){$('#pick').hidden=true;}
-function setEx(v){cfg.ex[pi]=(v||'').trim();closePick();render();}
+function openPick(i){
+  pi=typeof i==='number'?i:-1;
+  armDelCust=null;
+  $('#cust').value=(pi>=0&&pi<cfg.ex.length)?(cfg.ex[pi]||''):'';
+  renderPickGroups();
+  $('#pick').hidden=false;
+}
+function closePick(){
+  $('#pick').hidden=true;
+  $('#cust').value='';
+  pi=-1;
+  armDelCust=null;
+}
+function setEx(v){
+  const t=(v||'').trim();
+  if(!t){toast('Bitte zuerst eine Übung eingeben');return;}
+  if(pi>=0&&pi<cfg.ex.length)cfg.ex[pi]=t;
+  else cfg.ex.push(t);
+  closePick();
+  render();
+}
 function saveAndSetEx(v){
   const t=(v||'').trim();
   if(!t){toast('Bitte zuerst eine Übung eingeben');return;}
@@ -3709,13 +3921,15 @@ try{
 }catch(e){}
 let armed=null,at=null;
 function wCardData(w){
-  const keep=cfg;let t=0,ex=[];
+  const keep=cfg;let t=0,ex=[],xp=0;
   try{
     const cw=JSON.parse(JSON.stringify(w));
     cfg=Object.assign({},keep,cw,{prep:0});
     for(const k of ['emom','tab','amrap','rest'])cfg[k]=Object.assign(DEF()[k],cw[k]);
-    t=build().reduce((a,x)=>a+x.d,0);
+    const phW=build();
+    t=phW.reduce((a,x)=>a+x.d,0);
     ex=names();
+    xp=GamificationEngine.estimateWorkoutXp({mode:cfg.mode||'emom',phases:phW,totalSec:t,config:cfg}).totalEarned;
   }catch(e){}
   cfg=keep;
   const m=w.mode||'emom';
@@ -3734,7 +3948,8 @@ function wCardData(w){
   return {
     meta:`${modeLbl} · ${fmt(t)} Min`,
     exTxt:ex.length?ex.join(' · '):(m==='rest'?'Satzpausen-Timer':''),
-    pill
+    pill,
+    xp
   };
 }
 function wRender(){
@@ -3753,7 +3968,10 @@ function wRender(){
       </div>
       ${d.exTxt?`<div class="wk-ex">${esc(d.exTxt)}</div>`:''}
       <div class="wk-foot">
-        <span class="wk-pill">${esc(d.pill)}</span>
+        <div class="wk-pills">
+          <span class="wk-pill">${esc(d.pill)}</span>
+          <span class="wk-xp ${d.xp>0?'':'zero'}">+ ${d.xp} XP</span>
+        </div>
         <button type="button" class="wk-start" data-ws="${esc(n)}">Starten</button>
       </div>
     </div>`;
@@ -3863,6 +4081,7 @@ function applyTheme(){
 
   if(cfg.acc){st.setProperty('--acc',cfg.acc);st.setProperty('--on',onc(cfg.acc));}
   else{st.removeProperty('--acc');st.removeProperty('--on');}
+  const pb=$('#pro-badge');if(pb)pb.hidden=!IS_PRO_VERSION;
   makeAppIcon();
   if(!LAYOUTS.some(l=>l[0]===cfg.layout))cfg.layout='ring';
   r.dataset.num=cfg.num;r.dataset.layout=cfg.layout;
@@ -3885,18 +4104,21 @@ document.addEventListener('input',e=>{
 
 const TONES=[['orig','Original'],['double','Doppelpiep'],['ping','Ping'],['dingdong','Türgong'],['sweep','Sweep'],['lufthorn','Lufthorn'],['biep','Biep'],['glocke','Der Klang der Glocke'],['boxgong','Boxgong'],['zensor','Zensor'],['chingong','Chinesischer Gong'],['emsum','Elektromechanischer Summer'],['elsum','Elektronischer Summer'],['sport','Sport-Pfeife'],['hockey','Hockey-Summer'],['ref','Schiedsrichterpfeife'],['lref','Lange Schiedsrichterpfeife']];
 function preview(k){
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
+  unlockAudio();
   beep(880,.15,k,true);setTimeout(()=>beep(1200,.4,k,true),500);
 }
 if(!VOICE_DISABLED)try{speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#v-set').hidden)renderSet();});}catch(e){}
 
 const THEMES=[['dark','Dunkel'],['light','Hell'],['auto','Auto']],NUMS=[['bold','Fett'],['thin','Digital'],['mono','Mono']],RATES=[[.9,'Langsam'],[1.05,'Normal'],[1.25,'Schnell']],PREPS=[0,5,10,15,20,30];
-const APP_VERSION='v0.1.13',APP_DATE='14.12.2026',APP_AUTHOR='Oliver';
+const APP_VERSION='v0.9.0',APP_DATE='14.12.2026',APP_AUTHOR='Oliver';
 
 function infoHtml(){
   const ic=($('#apple-icon')||{}).href||'';
+  const licVal=IS_PRO_VERSION?'Pro-Version (Vollversion)':'Free-Version';
+  const licSub=IS_PRO_VERSION?'Alle Funktionen &amp; Designs freigeschaltet':'Basis-Modus aktiv';
   return `<div class="inf"><img src="${ic}" alt="" width="84" height="84"><span>EMOM – Every Minute On the Minute</span></div>`+
     `<button class="srow srow-guide" data-go="guide"><span class="srow-txt"><span class="srow-lbl">Anleitung &amp; XP-System</span><small>Wie funktioniert’s?</small></span><i class="chev"></i></button>`+
+    `<div class="srow"><span>Lizenz &amp; Edition<small>${licSub}</small></span><span class="sv"><span class="lic-pill ${IS_PRO_VERSION?'pro':''}">${licVal}</span></span></div>`+
     [['Von',APP_AUTHOR],['Version',APP_VERSION],['Stand',APP_DATE]].map(([l,v])=>`<div class="srow"><span>${l}</span><span class="sv">${esc(v)}</span></div>`).join('')+
     '<div class="snote">Alles läuft lokal auf deinem Gerät. Einstellungen, eigene Übungen und Workouts bleiben im Browser gespeichert.</div>';
 }
@@ -3920,16 +4142,17 @@ function guideHtml(){
 
     <details class="gcard" open>
       <summary>
-        <span class="gsum-l"><span class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>XP &amp; Level-Aufstieg</span></span>
+        <span class="gsum-l"><span class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>XP-Verdienste &amp; Ränge</span></span>
         <i class="gchev" aria-hidden="true"></i>
       </summary>
       <div class="gbody">
         <ul class="glist">
-          <li><b>Basis-XP:</b> <b>10 XP</b> pro abgeschlossener Trainingsminute (anteilig bei kürzeren Intervallen + <b>1,2× Bonus</b> bei kurzen Intervallen wie z. B. 30 s).</li>
-          <li><b>Abschluss-Bonus:</b> <b>+50 XP</b>, wenn dein Workout komplett bis zum Ende durchläuft. Beim ersten gültigen Workout des Tages gibt es doppelte Abschluss-XP (<b>+100 XP</b>).</li>
-          <li><b>Fairplay-Regel:</b> Workouts unter <b>3 Minuten</b> Gesamtdauer geben 0 XP. Pro Kalendertag sammeln maximal <b>60 Minuten</b> Trainingszeit XP.</li>
+          <li><b>Basis-XP:</b> <b>10 XP</b> pro abgeschlossener Trainingsminute (anteilig bei kürzeren Intervallen). Bei kurzen Intervallen unter <b>60 s</b> gibt es automatisch einen <b>1,2× Intensitäts-Boost</b> (12 XP/Min).</li>
+          <li><b>Abschluss-Bonus:</b> <b>+50 XP</b> für jedes vollständig beendete Workout. Beim <b>ersten gültigen Workout des Tages</b> wird der Abschluss-Bonus auf <b>+100 XP</b> verdoppelt.</li>
+          <li><b>Live-Vorschau:</b> Deine voraussichtlichen XP werden bereits vor dem Start auf jeder Karte unter <i>Workouts</i> sowie live in der Zusammenfassung im Tab <i>Training</i> angezeigt.</li>
+          <li><b>Fairplay-Regel:</b> Workouts unter <b>3 Minuten</b> sowie reine Pausen-Timer geben 0 XP. Pro Kalendertag zählen maximal <b>60 Minuten</b> Trainingszeit für XP.</li>
         </ul>
-        <p><b>Die 6 Ränge von Einsteiger bis EMOM-Legende:</b></p>
+        <p><b>Die 6 Ränge von Einsteiger bis EMOM-Legende</b> (Aufstieg über gesammelte Level-XP):</p>
         <div class="granks">
           ${ranks.map(r=>{
             const lvlTxt=r.max===Infinity?`Lv. ${r.min}+`:`Lv. ${r.min}–${r.max}`;
