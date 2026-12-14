@@ -166,6 +166,7 @@ main#setup{
   transition:color .2s;
 }
 #nav button svg{width:19px;height:19px;transition:color .2s,transform .2s}
+#nav button[data-view="work"] svg{width:24px;height:24px}
 #nav button.on{color:var(--fg)}
 #nav button.on svg{color:var(--acc);transform:translateY(-1px)}
 #nav button::after{
@@ -1077,7 +1078,7 @@ input[type=text]{
   font-size:.78rem;font-weight:700;color:var(--fg);min-width:0;
 }
 .grank-l{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.grank-l svg{width:20px;height:20px;flex-shrink:0}
+.grank-l svg{width:27px;height:22px;flex-shrink:0}
 .grank small{color:var(--mut);font-size:.72rem;white-space:nowrap}
 
 .lays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:14px}
@@ -1193,7 +1194,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 .gam-rank-btn{
   display:flex;
   align-items:center;
-  gap:7px;
+  gap:6px;
   min-width:0;
   padding:2px 4px 2px 2px;
   border:0;
@@ -1205,8 +1206,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 .gam-rank-btn:active{transform:scale(.97)}
 .gam-rank-ico{
-  width:44px;
-  height:44px;
+  width:52px;
+  height:43px;
   display:grid;
   place-items:center;
   flex-shrink:0;
@@ -1307,11 +1308,11 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 .ath-main{
   display:flex;
   align-items:center;
-  gap:15px;
+  gap:14px;
   min-width:0;
 }
 .ath-emblem{
-  width:92px;
+  width:112px;
   height:92px;
   flex-shrink:0;
   display:grid;
@@ -1519,7 +1520,10 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   color:var(--fg);
   font-weight:800;
 }
-@media (max-width:355px){
+@media (max-width:365px){
+  .ath-main{gap:11px}
+  .ath-emblem{width:100px;height:82px}
+  .ath-rank{font-size:1.22rem}
   .ath-week{gap:4px}
   .ath-day-dot{width:20px;height:20px}
   .ath-foot-meta{width:100%;align-items:flex-start;margin-left:0}
@@ -1572,12 +1576,12 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 .gam-mico svg{width:28px;height:28px}
 .gam-mico.rankup{
-  width:112px;height:112px;
-  border-radius:26px;
+  width:132px;height:110px;
+  border-radius:28px;
   background:radial-gradient(circle,color-mix(in srgb,var(--rank-c,var(--acc)) 28%,var(--card2)),var(--card2));
   filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--rank-c,var(--acc)) 50%,transparent));
 }
-.gam-mico.rankup svg{width:100px;height:100px}
+.gam-mico.rankup svg{width:118px;height:97px}
 .gam-mtitle{
   margin:0;
   font-size:1.35rem;
@@ -1685,7 +1689,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   filter:grayscale(65%) brightness(0.75);
 }
 .rank-gal-emblem{
-  width:58px;
+  width:70px;
   height:58px;
   flex-shrink:0;
   display:grid;
@@ -1875,7 +1879,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       <span>Training</span>
     </button>
     <button data-view="work">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5v9M18.5 7.5v9M2.5 9.5v5M21.5 9.5v5M5.5 12h13"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 5.5v13M17.5 5.5v13M2.5 8.5v7M21.5 8.5v7M6.5 12h11"/></svg>
       <span>Workouts</span>
     </button>
     <button data-view="set">
@@ -2655,194 +2659,196 @@ const GamificationEngine=(()=>{
     const idx=typeof r.idx==='number'?r.idx:RANKS.findIndex(x=>x.name===r.name);
     const p=`rk-${scope}-${idx}`;
     const aura=allowAura&&idx===5?' rank-aura-legend':'';
-    const sz=`width="${size}" height="${size}"`;
+    const h=size;
+    const w=Math.round(size*140/115);
+    const sz=`width="${w}" height="${h}"`;
 
     if(idx===0){
-      return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 140 115" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="${p}-g" x1="14" y1="9" x2="50" y2="57" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-g" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#e0f2fe" stop-opacity=".26"/><stop offset="50%" stop-color="#60a5fa" stop-opacity=".11"/><stop offset="100%" stop-color="#93c5fd" stop-opacity=".24"/>
           </linearGradient>
-          <linearGradient id="${p}-r" x1="14" y1="9" x2="50" y2="57" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-r" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#ffffff"/><stop offset="48%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#3b82f6"/>
           </linearGradient>
-          <linearGradient id="${p}-w" x1="3" y1="16" x2="61" y2="42" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-w" x1="6" y1="24" x2="134" y2="72" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#f8fafc" stop-opacity=".42"/><stop offset="100%" stop-color="#60a5fa" stop-opacity=".14"/>
           </linearGradient>
           <radialGradient id="${p}-kb" cx="38%" cy="32%" r="68%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="45%" stop-color="#bae6fd" stop-opacity=".42"/><stop offset="100%" stop-color="#3b82f6" stop-opacity=".35"/>
+            <stop offset="0%" stop-color="#ffffff" stop-opacity=".78"/><stop offset="48%" stop-color="#bae6fd" stop-opacity=".44"/><stop offset="100%" stop-color="#3b82f6" stop-opacity=".35"/>
           </radialGradient>
         </defs>
-        <path d="M14.5 22 L3 14.5 L7.2 22.5 L15 26.5 Z M13.8 27.8 L4.5 22.8 L8.4 29.8 L14.5 32.2 Z M14.2 33.8 L6.8 31.2 L10.2 37 L15.5 38 Z" fill="url(#${p}-w)" stroke="#bae6fd" stroke-opacity=".75" stroke-width=".85" stroke-linejoin="round"/>
-        <path d="M49.5 22 L61 14.5 L56.8 22.5 L49 26.5 Z M50.2 27.8 L59.5 22.8 L55.6 29.8 L49.5 32.2 Z M49.8 33.8 L57.2 31.2 L53.8 37 L48.5 38 Z" fill="url(#${p}-w)" stroke="#bae6fd" stroke-opacity=".75" stroke-width=".85" stroke-linejoin="round"/>
-        <path d="M32 8.8 L50 15.5 V31.2 C50 43.4 41.5 52.2 32 57.4 C22.5 52.2 14 43.4 14 31.2 V15.5 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="1.55" stroke-linejoin="round"/>
-        <path d="M32 11.8 L47.2 17.5 V31.2 C47.2 41.5 39.8 49.2 32 53.8 C24.2 49.2 16.8 41.5 16.8 31.2 V17.5 Z" stroke="#e0f2fe" stroke-opacity=".34" stroke-width=".85"/>
-        <path d="M17.2 17.6 L32 12 L42.5 16 L17.2 34 Z" fill="#ffffff" fill-opacity=".07"/>
-        <circle cx="32" cy="19.8" r="2.5" fill="#bae6fd" fill-opacity=".38" stroke="#e0f2fe" stroke-width="1.15"/>
-        <path d="M27.6 26.2 C27.8 24 29.5 23.2 32 23.2 C34.5 23.2 36.2 24 36.4 26.2 L35.2 31.8 H28.8 Z" fill="#93c5fd" fill-opacity=".32" stroke="#e0f2fe" stroke-width="1.15" stroke-linejoin="round"/>
-        <path d="M28.8 31.8 L24.8 36.2 L26.5 41.2 M35.2 31.8 L39.2 36.2 L37.5 41.2" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M28 26.2 L29.6 34.5 M36 26.2 L34.4 34.5" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M29.2 37.5 C28.6 34.8 29.8 33.8 32 33.8 C34.2 33.8 35.4 34.8 34.8 37.5" stroke="#e0f2fe" stroke-width="1.55" stroke-linecap="round"/>
-        <circle cx="32" cy="41.2" r="4.5" fill="url(#${p}-kb)" stroke="#e0f2fe" stroke-width="1.15"/>
-        <path d="M29.5 39.2 A3.1 3.1 0 0 1 32.2 38" stroke="#ffffff" stroke-opacity=".85" stroke-width=".95" stroke-linecap="round"/>
-        <path d="M41.8 18.8 L38.4 23.4 H40.8 L39.5 27.6 L43.4 22.5 H41 Z" fill="#e0f2fe" fill-opacity=".75" stroke="#ffffff" stroke-width=".65" stroke-linejoin="round"/>
+        <path d="M29 36 L6 23 L14 37 L29.5 44 Z M27.5 47 L9.5 38 L16.5 50.5 L28.5 55 Z M28.5 58 L14 53.5 L20 63.5 L30.5 65.5 Z" fill="url(#${p}-w)" stroke="#bae6fd" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M111 36 L134 23 L126 37 L110.5 44 Z M112.5 47 L130.5 38 L123.5 50.5 L111.5 55 Z M111.5 58 L126 53.5 L120 63.5 L109.5 65.5 Z" fill="url(#${p}-w)" stroke="#bae6fd" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M70 12 L112 22 V53 C112 76 92 94 70 104 C48 94 28 76 28 53 V22 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M70 17.5 L106.5 26.2 V53 C106.5 72.5 89 88.5 70 98 C51 88.5 33.5 72.5 33.5 53 V26.2 Z" stroke="#e0f2fe" stroke-opacity=".34" stroke-width="1.2"/>
+        <path d="M34.2 26.5 L70 18 L94 23.6 L34.2 58 Z" fill="#ffffff" fill-opacity=".07"/>
+        <circle cx="67" cy="35" r="4.2" fill="#bae6fd" fill-opacity=".40" stroke="#e0f2fe" stroke-width="1.8"/>
+        <path d="M60 45.5 C60.4 42.2 63 41 67 41 C71 41 73.6 42.2 74 45.5 L72.2 54 H61.8 Z" fill="#93c5fd" fill-opacity=".34" stroke="#e0f2fe" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M61.8 54 L54.5 61.5 L57.5 69.5 M72.2 54 L79.5 61.5 L76.5 69.5" stroke="#e0f2fe" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M60.5 45.8 L63.2 58 M73.5 45.8 L70.8 58" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M62.5 62.5 C61.2 57.5 63.5 55.8 67 55.8 C70.5 55.8 72.8 57.5 71.5 62.5" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="67" cy="69" r="7.8" fill="url(#${p}-kb)" stroke="#e0f2fe" stroke-width="1.8"/>
+        <path d="M62.8 65.5 A5.2 5.2 0 0 1 67.5 63.5" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M88.5 33 L82.5 41.2 H86.8 L84.5 48.5 L91.5 39.5 H87.2 Z" fill="#e0f2fe" fill-opacity=".80" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>
       </svg>`;
     }
     if(idx===1){
-      return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 140 115" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="${p}-g" x1="14" y1="8.8" x2="50" y2="57.4" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-g" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#fde68a" stop-opacity=".24"/><stop offset="50%" stop-color="#d97706" stop-opacity=".11"/><stop offset="100%" stop-color="#f59e0b" stop-opacity=".22"/>
           </linearGradient>
-          <linearGradient id="${p}-r" x1="14" y1="8.8" x2="50" y2="57.4" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-r" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#fef3c7"/><stop offset="48%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
           </linearGradient>
-          <linearGradient id="${p}-w" x1="3" y1="16" x2="61" y2="42" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-w" x1="6" y1="24" x2="134" y2="72" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#fef3c7" stop-opacity=".40"/><stop offset="100%" stop-color="#d97706" stop-opacity=".14"/>
           </linearGradient>
         </defs>
-        <path d="M14.5 22 L3 14.5 L7.2 22.5 L15 26.5 Z M13.8 27.8 L4.5 22.8 L8.4 29.8 L14.5 32.2 Z M14.2 33.8 L6.8 31.2 L10.2 37 L15.5 38 Z" fill="url(#${p}-w)" stroke="#fcd34d" stroke-opacity=".75" stroke-width=".85" stroke-linejoin="round"/>
-        <path d="M49.5 22 L61 14.5 L56.8 22.5 L49 26.5 Z M50.2 27.8 L59.5 22.8 L55.6 29.8 L49.5 32.2 Z M49.8 33.8 L57.2 31.2 L53.8 37 L48.5 38 Z" fill="url(#${p}-w)" stroke="#fcd34d" stroke-opacity=".75" stroke-width=".85" stroke-linejoin="round"/>
-        <path d="M32 8.8 L50 15.5 V31.2 C50 43.4 41.5 52.2 32 57.4 C22.5 52.2 14 43.4 14 31.2 V15.5 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="1.55" stroke-linejoin="round"/>
-        <path d="M32 11.8 L47.2 17.5 V31.2 C47.2 41.5 39.8 49.2 32 53.8 C24.2 49.2 16.8 41.5 16.8 31.2 V17.5 Z" stroke="#fde68a" stroke-opacity=".34" stroke-width=".85"/>
-        <path d="M17.2 17.6 L32 12 L42.5 16 L17.2 34 Z" fill="#ffffff" fill-opacity=".07"/>
-        <path d="M19.5 27.2 H23.5 M18.5 30.2 H22.8 M19.8 33.2 H23.2" stroke="#fde68a" stroke-opacity=".7" stroke-width="1.15" stroke-linecap="round"/>
-        <circle cx="30" cy="21.2" r="2.4" fill="#fcd34d" fill-opacity=".38" stroke="#fef3c7" stroke-width="1.15"/>
-        <path d="M28.2 24.8 L31.2 25.4 L29.4 31.6 L26.5 30.8 Z" fill="#f59e0b" fill-opacity=".34" stroke="#fef3c7" stroke-width="1.15" stroke-linejoin="round"/>
-        <path d="M28.4 25.5 L25.2 27.5 L24.5 30.2 M30.8 25.8 L33.8 28.4 L36 27.2" stroke="#fef3c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M27.2 31.2 L24.5 35.8 L22.2 38.8 M29.4 31.6 L32.2 36.2 L30.8 41.2" stroke="#fef3c7" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="39.4" y="16.8" width="2.8" height="1.4" rx=".5" fill="#fef3c7"/>
-        <circle cx="40.8" cy="22.8" r="4.4" fill="#d97706" fill-opacity=".22" stroke="#fef3c7" stroke-width="1.25"/>
-        <path d="M40.8 22.8 L43.2 20.5 M40.8 22.8 L39.2 21.8" stroke="#fef9c3" stroke-width="1.1" stroke-linecap="round"/>
-        <path d="M35.2 39.2 H37.6 L39.1 35.8 L40.7 42.2 L42.2 39.2 H45" stroke="#fde68a" stroke-opacity=".9" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M29 36 L6 23 L14 37 L29.5 44 Z M27.5 47 L9.5 38 L16.5 50.5 L28.5 55 Z M28.5 58 L14 53.5 L20 63.5 L30.5 65.5 Z" fill="url(#${p}-w)" stroke="#fcd34d" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M111 36 L134 23 L126 37 L110.5 44 Z M112.5 47 L130.5 38 L123.5 50.5 L111.5 55 Z M111.5 58 L126 53.5 L120 63.5 L109.5 65.5 Z" fill="url(#${p}-w)" stroke="#fcd34d" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M70 12 L112 22 V53 C112 76 92 94 70 104 C48 94 28 76 28 53 V22 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M70 17.5 L106.5 26.2 V53 C106.5 72.5 89 88.5 70 98 C51 88.5 33.5 72.5 33.5 53 V26.2 Z" stroke="#fde68a" stroke-opacity=".34" stroke-width="1.2"/>
+        <path d="M34.2 26.5 L70 18 L94 23.6 L34.2 58 Z" fill="#ffffff" fill-opacity=".07"/>
+        <path d="M44 47.5 H51.5 M42.5 52.8 H50.2 M44.8 58 H51" stroke="#fde68a" stroke-opacity=".72" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="64" cy="37.5" r="4.1" fill="#fcd34d" fill-opacity=".38" stroke="#fef3c7" stroke-width="1.8"/>
+        <path d="M61 44 L66.5 45 L63.2 56.2 L58 54.8 Z" fill="#f59e0b" fill-opacity=".34" stroke="#fef3c7" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M61.2 45.2 L55.5 48.8 L54.2 53.5 M65.8 45.8 L71 50.2 L74.8 48.2" stroke="#fef3c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M59.2 55.4 L54.5 63.5 L50.5 68.5 M63.2 56.2 L68.2 64.2 L65.5 72.8" stroke="#fef3c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="83" y="31.5" width="5" height="2.4" rx=".9" fill="#fef3c7"/>
+        <circle cx="85.5" cy="42.5" r="7.5" fill="#d97706" fill-opacity=".22" stroke="#fef3c7" stroke-width="2"/>
+        <path d="M85.5 42.5 L89.5 38.5 M85.5 42.5 L82.5 40.8" stroke="#fef9c3" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M74 69.5 H78.5 L81.2 63.5 L84 74.8 L86.8 69.5 H92" stroke="#fde68a" stroke-opacity=".9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`;
     }
     if(idx===2){
-      return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 140 115" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="${p}-g" x1="14" y1="8.8" x2="50" y2="57.4" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-g" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#f1f5f9" stop-opacity=".24"/><stop offset="50%" stop-color="#94a3b8" stop-opacity=".11"/><stop offset="100%" stop-color="#cbd5e1" stop-opacity=".22"/>
           </linearGradient>
-          <linearGradient id="${p}-r" x1="14" y1="8.8" x2="50" y2="57.4" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-r" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#ffffff"/><stop offset="48%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>
           </linearGradient>
-          <linearGradient id="${p}-w" x1="3" y1="16" x2="61" y2="42" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-w" x1="6" y1="24" x2="134" y2="72" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#f8fafc" stop-opacity=".40"/><stop offset="100%" stop-color="#94a3b8" stop-opacity=".14"/>
           </linearGradient>
         </defs>
-        <path d="M14.5 22 L3 14.5 L7.2 22.5 L15 26.5 Z M13.8 27.8 L4.5 22.8 L8.4 29.8 L14.5 32.2 Z M14.2 33.8 L6.8 31.2 L10.2 37 L15.5 38 Z" fill="url(#${p}-w)" stroke="#e2e8f0" stroke-opacity=".75" stroke-width=".85" stroke-linejoin="round"/>
-        <path d="M49.5 22 L61 14.5 L56.8 22.5 L49 26.5 Z M50.2 27.8 L59.5 22.8 L55.6 29.8 L49.5 32.2 Z M49.8 33.8 L57.2 31.2 L53.8 37 L48.5 38 Z" fill="url(#${p}-w)" stroke="#e2e8f0" stroke-opacity=".75" stroke-width=".85" stroke-linejoin="round"/>
-        <path d="M32 8.8 L50 15.5 V31.2 C50 43.4 41.5 52.2 32 57.4 C22.5 52.2 14 43.4 14 31.2 V15.5 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="1.55" stroke-linejoin="round"/>
-        <path d="M32 11.8 L47.2 17.5 V31.2 C47.2 41.5 39.8 49.2 32 53.8 C24.2 49.2 16.8 41.5 16.8 31.2 V17.5 Z" stroke="#e2e8f0" stroke-opacity=".34" stroke-width=".85"/>
-        <path d="M29.8 15.8 H34.2 L35 18.6 A12.5 12.5 0 0 1 38.6 20.1 L41 18.4 L44 21.4 L42.3 23.8 A12.5 12.5 0 0 1 43.8 27.4 L46.6 28.2 V32.6 L43.8 33.4 A12.5 12.5 0 0 1 42.3 37 L44 39.4 L41 42.4 L38.6 40.7 A12.5 12.5 0 0 1 35 42.2 L34.2 45 H29.8 L29 42.2 A12.5 12.5 0 0 1 25.4 40.7 L23 42.4 L20 39.4 L21.7 37 A12.5 12.5 0 0 1 20.2 33.4 L17.4 32.6 V28.2 L20.2 27.4 A12.5 12.5 0 0 1 21.7 23.8 L20 21.4 L23 18.4 L25.4 20.1 A12.5 12.5 0 0 1 29 18.6 Z" fill="#cbd5e1" fill-opacity=".16" stroke="#e2e8f0" stroke-opacity=".6" stroke-width=".95" stroke-linejoin="round"/>
-        <circle cx="32" cy="30.4" r="9.4" fill="#0f172a" fill-opacity=".45" stroke="#cbd5e1" stroke-opacity=".55" stroke-width=".9"/>
-        <circle cx="32" cy="26.2" r="2.4" fill="#e2e8f0" fill-opacity=".42" stroke="#ffffff" stroke-width="1.15"/>
-        <path d="M28.6 30.2 H35.4 L34.5 36.2 H29.5 Z" fill="#cbd5e1" fill-opacity=".35" stroke="#ffffff" stroke-width="1.15" stroke-linejoin="round"/>
-        <path d="M29.6 36.2 L28.4 42.5 M34.4 36.2 L35.6 42.5" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
-        <path d="M28.8 30.6 L24.5 27.6 L23.5 22.8 M35.2 30.6 L39.5 27.6 L40.5 22.8" stroke="#ffffff" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="rotate(-15 23.5 22.2)">
-          <rect x="19.5" y="21.5" width="8" height="1.4" rx=".6" fill="#ffffff"/>
-          <rect x="19.8" y="19.4" width="1.6" height="5.6" rx=".6" fill="#e2e8f0" stroke="#ffffff" stroke-width=".5"/>
-          <rect x="25.6" y="19.4" width="1.6" height="5.6" rx=".6" fill="#e2e8f0" stroke="#ffffff" stroke-width=".5"/>
+        <path d="M29 36 L6 23 L14 37 L29.5 44 Z M27.5 47 L9.5 38 L16.5 50.5 L28.5 55 Z M28.5 58 L14 53.5 L20 63.5 L30.5 65.5 Z" fill="url(#${p}-w)" stroke="#e2e8f0" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M111 36 L134 23 L126 37 L110.5 44 Z M112.5 47 L130.5 38 L123.5 50.5 L111.5 55 Z M111.5 58 L126 53.5 L120 63.5 L109.5 65.5 Z" fill="url(#${p}-w)" stroke="#e2e8f0" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M70 12 L112 22 V53 C112 76 92 94 70 104 C48 94 28 76 28 53 V22 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M70 17.5 L106.5 26.2 V53 C106.5 72.5 89 88.5 70 98 C51 88.5 33.5 72.5 33.5 53 V26.2 Z" stroke="#e2e8f0" stroke-opacity=".34" stroke-width="1.2"/>
+        <path d="M66.2 31 H73.8 L75.2 35.8 A20.5 20.5 0 0 1 81.2 38.2 L85.2 35.4 L90.4 40.6 L87.6 44.6 A20.5 20.5 0 0 1 90 50.6 L94.8 52 V59.6 L90 61 A20.5 20.5 0 0 1 87.6 67 L90.4 71 L85.2 76.2 L81.2 73.4 A20.5 20.5 0 0 1 75.2 75.8 L73.8 80.6 H66.2 L64.8 75.8 A20.5 20.5 0 0 1 58.8 73.4 L54.8 76.2 L49.6 71 L52.4 67 A20.5 20.5 0 0 1 50 61 L45.2 59.6 V52 L50 50.6 A20.5 20.5 0 0 1 52.4 44.6 L49.6 40.6 L54.8 35.4 L58.8 38.2 A20.5 20.5 0 0 1 64.8 35.8 Z" fill="#cbd5e1" fill-opacity=".16" stroke="#e2e8f0" stroke-opacity=".62" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="70" cy="55.8" r="15.5" fill="#0f172a" fill-opacity=".46" stroke="#cbd5e1" stroke-opacity=".58" stroke-width="1.4"/>
+        <circle cx="70" cy="48.5" r="3.9" fill="#e2e8f0" fill-opacity=".44" stroke="#ffffff" stroke-width="1.8"/>
+        <path d="M64.4 55.2 H75.6 L74.2 65.2 H65.8 Z" fill="#cbd5e1" fill-opacity=".36" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M66 65.2 L64 75.2 M74 65.2 L76 75.2" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M64.8 56 L57.5 51 L55.8 43 M75.2 56 L82.5 51 L84.2 43" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="rotate(-15 55.8 42)">
+          <rect x="49.2" y="40.8" width="13.2" height="2.4" rx="1" fill="#ffffff"/>
+          <rect x="49.8" y="37.4" width="2.6" height="9.2" rx=".9" fill="#e2e8f0" stroke="#ffffff" stroke-width=".8"/>
+          <rect x="59.2" y="37.4" width="2.6" height="9.2" rx=".9" fill="#e2e8f0" stroke="#ffffff" stroke-width=".8"/>
         </g>
-        <g transform="rotate(15 40.5 22.2)">
-          <rect x="36.5" y="21.5" width="8" height="1.4" rx=".6" fill="#ffffff"/>
-          <rect x="36.8" y="19.4" width="1.6" height="5.6" rx=".6" fill="#e2e8f0" stroke="#ffffff" stroke-width=".5"/>
-          <rect x="42.6" y="19.4" width="1.6" height="5.6" rx=".6" fill="#e2e8f0" stroke="#ffffff" stroke-width=".5"/>
+        <g transform="rotate(15 84.2 42)">
+          <rect x="77.6" y="40.8" width="13.2" height="2.4" rx="1" fill="#ffffff"/>
+          <rect x="78.2" y="37.4" width="2.6" height="9.2" rx=".9" fill="#e2e8f0" stroke="#ffffff" stroke-width=".8"/>
+          <rect x="87.6" y="37.4" width="2.6" height="9.2" rx=".9" fill="#e2e8f0" stroke="#ffffff" stroke-width=".8"/>
         </g>
       </svg>`;
     }
     if(idx===3){
-      return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 140 115" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="${p}-g" x1="14" y1="8.8" x2="50" y2="57.4" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-g" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#f3e8ff" stop-opacity=".24"/><stop offset="50%" stop-color="#a855f7" stop-opacity=".12"/><stop offset="100%" stop-color="#c084fc" stop-opacity=".24"/>
           </linearGradient>
-          <linearGradient id="${p}-r" x1="14" y1="8.8" x2="50" y2="57.4" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-r" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#faf5ff"/><stop offset="48%" stop-color="#c084fc"/><stop offset="100%" stop-color="#7e22ce"/>
           </linearGradient>
-          <linearGradient id="${p}-w" x1="3" y1="16" x2="61" y2="42" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-w" x1="6" y1="24" x2="134" y2="72" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#f3e8ff" stop-opacity=".40"/><stop offset="100%" stop-color="#9333ea" stop-opacity=".14"/>
           </linearGradient>
         </defs>
-        <path d="M14.5 22 L3 14.5 L7.2 22.5 L15 26.5 Z M13.8 27.8 L4.5 22.8 L8.4 29.8 L14.5 32.2 Z M14.2 33.8 L6.8 31.2 L10.2 37 L15.5 38 Z" fill="url(#${p}-w)" stroke="#e9d5ff" stroke-opacity=".75" stroke-width=".85" stroke-linejoin="round"/>
-        <path d="M49.5 22 L61 14.5 L56.8 22.5 L49 26.5 Z M50.2 27.8 L59.5 22.8 L55.6 29.8 L49.5 32.2 Z M49.8 33.8 L57.2 31.2 L53.8 37 L48.5 38 Z" fill="url(#${p}-w)" stroke="#e9d5ff" stroke-opacity=".75" stroke-width=".85" stroke-linejoin="round"/>
-        <path d="M32 8.8 L50 15.5 V31.2 C50 43.4 41.5 52.2 32 57.4 C22.5 52.2 14 43.4 14 31.2 V15.5 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="1.55" stroke-linejoin="round"/>
-        <path d="M32 11.8 L47.2 17.5 V31.2 C47.2 41.5 39.8 49.2 32 53.8 C24.2 49.2 16.8 41.5 16.8 31.2 V17.5 Z" stroke="#e9d5ff" stroke-opacity=".34" stroke-width=".85"/>
-        <path d="M17.2 17.6 L32 12 L42.5 16 L17.2 34 Z" fill="#ffffff" fill-opacity=".07"/>
-        <path d="M22.2 15.8 V29 M41.8 15.8 V29" stroke="#e9d5ff" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
-        <circle cx="22.2" cy="32.2" r="3" fill="#c084fc" fill-opacity=".18" stroke="#f3e8ff" stroke-width="1.25"/>
-        <circle cx="41.8" cy="32.2" r="3" fill="#c084fc" fill-opacity=".18" stroke="#f3e8ff" stroke-width="1.25"/>
-        <path d="M25.5 44 H38.5" stroke="#e9d5ff" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
-        <circle cx="32" cy="39.5" r="2.3" fill="#d8b4fe" fill-opacity=".42" stroke="#faf5ff" stroke-width="1.15"/>
-        <path d="M29.4 28.4 H34.6 L33.8 35 H30.2 Z" fill="#c084fc" fill-opacity=".35" stroke="#faf5ff" stroke-width="1.15" stroke-linejoin="round"/>
-        <path d="M30.2 35 L29.2 43.6 M33.8 35 L34.8 43.6" stroke="#faf5ff" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M29.6 28.6 L23.5 19.6 M34.4 28.6 L40.5 19.6" stroke="#faf5ff" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M29 36 L6 23 L14 37 L29.5 44 Z M27.5 47 L9.5 38 L16.5 50.5 L28.5 55 Z M28.5 58 L14 53.5 L20 63.5 L30.5 65.5 Z" fill="url(#${p}-w)" stroke="#e9d5ff" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M111 36 L134 23 L126 37 L110.5 44 Z M112.5 47 L130.5 38 L123.5 50.5 L111.5 55 Z M111.5 58 L126 53.5 L120 63.5 L109.5 65.5 Z" fill="url(#${p}-w)" stroke="#e9d5ff" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M70 12 L112 22 V53 C112 76 92 94 70 104 C48 94 28 76 28 53 V22 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M70 17.5 L106.5 26.2 V53 C106.5 72.5 89 88.5 70 98 C51 88.5 33.5 72.5 33.5 53 V26.2 Z" stroke="#e9d5ff" stroke-opacity=".34" stroke-width="1.2"/>
+        <path d="M34.2 26.5 L70 18 L94 23.6 L34.2 58 Z" fill="#ffffff" fill-opacity=".07"/>
+        <path d="M50 29.5 V55.5 M90 29.5 V55.5" stroke="#e9d5ff" stroke-opacity=".72" stroke-width="1.9" stroke-linecap="round"/>
+        <circle cx="50" cy="61" r="5" fill="#c084fc" fill-opacity=".18" stroke="#f3e8ff" stroke-width="2"/>
+        <circle cx="90" cy="61" r="5" fill="#c084fc" fill-opacity=".18" stroke="#f3e8ff" stroke-width="2"/>
+        <path d="M58 80 H82" stroke="#e9d5ff" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="70" cy="72.5" r="3.8" fill="#d8b4fe" fill-opacity=".44" stroke="#faf5ff" stroke-width="1.8"/>
+        <path d="M65.6 53 H74.4 L73 64.5 H67 Z" fill="#c084fc" fill-opacity=".36" stroke="#faf5ff" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M67 64.5 L65.2 79.2 M73 64.5 L74.8 79.2" stroke="#faf5ff" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M66 53.2 L55 38 M74 53.2 L85 38" stroke="#faf5ff" stroke-width="3" stroke-linecap="round"/>
       </svg>`;
     }
     if(idx===4){
-      return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 140 115" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="${p}-g" x1="14" y1="8.8" x2="50" y2="57.4" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-g" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#cffafe" stop-opacity=".24"/><stop offset="50%" stop-color="#06b6d4" stop-opacity=".11"/><stop offset="100%" stop-color="#22d3ee" stop-opacity=".24"/>
           </linearGradient>
-          <linearGradient id="${p}-r" x1="14" y1="8.8" x2="50" y2="57.4" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-r" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#ecfeff"/><stop offset="48%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0891b2"/>
           </linearGradient>
-          <linearGradient id="${p}-w" x1="3" y1="16" x2="61" y2="42" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-w" x1="6" y1="24" x2="134" y2="72" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#ecfeff" stop-opacity=".40"/><stop offset="100%" stop-color="#06b6d4" stop-opacity=".14"/>
           </linearGradient>
         </defs>
-        <path d="M14.5 22 L3 14.5 L7.2 22.5 L15 26.5 Z M13.8 27.8 L4.5 22.8 L8.4 29.8 L14.5 32.2 Z M14.2 33.8 L6.8 31.2 L10.2 37 L15.5 38 Z" fill="url(#${p}-w)" stroke="#a5f3fc" stroke-opacity=".75" stroke-width=".85" stroke-linejoin="round"/>
-        <path d="M49.5 22 L61 14.5 L56.8 22.5 L49 26.5 Z M50.2 27.8 L59.5 22.8 L55.6 29.8 L49.5 32.2 Z M49.8 33.8 L57.2 31.2 L53.8 37 L48.5 38 Z" fill="url(#${p}-w)" stroke="#a5f3fc" stroke-opacity=".75" stroke-width=".85" stroke-linejoin="round"/>
-        <path d="M32 8.8 L50 15.5 V31.2 C50 43.4 41.5 52.2 32 57.4 C22.5 52.2 14 43.4 14 31.2 V15.5 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="1.55" stroke-linejoin="round"/>
-        <path d="M32 11.8 L47.2 17.5 V31.2 C47.2 41.5 39.8 49.2 32 53.8 C24.2 49.2 16.8 41.5 16.8 31.2 V17.5 Z" stroke="#a5f3fc" stroke-opacity=".34" stroke-width=".85"/>
-        <path d="M17.2 17.6 L32 12 L42.5 16 L17.2 34 Z" fill="#ffffff" fill-opacity=".07"/>
-        <path d="M17.5 35.8 H22.4 L24.2 30.8 L26.2 40 L28.2 35.8 M35.8 35.8 H37.8 L39.6 31 L41.4 39.6 L43.2 35.8 H46.5" stroke="#22d3ee" stroke-opacity=".8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="32" cy="27.8" r="2.3" fill="#a5f3fc" fill-opacity=".42" stroke="#ecfeff" stroke-width="1.15"/>
-        <path d="M28.8 31.4 H35.2 L34.4 37.6 H29.6 Z" fill="#22d3ee" fill-opacity=".35" stroke="#ecfeff" stroke-width="1.15" stroke-linejoin="round"/>
-        <path d="M29.8 37.6 L28.4 43.8 M34.2 37.6 L35.6 43.8" stroke="#ecfeff" stroke-width="1.9" stroke-linecap="round"/>
-        <path d="M29 31.8 L26.5 26.5 L26.8 21.5 M35 31.8 L37.5 26.5 L37.2 21.5" stroke="#ecfeff" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="19.5" y="20.4" width="25" height="1.8" rx=".8" fill="#ecfeff"/>
-        <rect x="20.2" y="17.8" width="1.8" height="7" rx=".7" fill="#a5f3fc" stroke="#ffffff" stroke-width=".55"/>
-        <rect x="22.4" y="16.2" width="2.2" height="10.2" rx=".8" fill="#67e8f9" stroke="#ffffff" stroke-width=".6"/>
-        <rect x="39.4" y="16.2" width="2.2" height="10.2" rx=".8" fill="#67e8f9" stroke="#ffffff" stroke-width=".6"/>
-        <rect x="42" y="17.8" width="1.8" height="7" rx=".7" fill="#a5f3fc" stroke="#ffffff" stroke-width=".55"/>
+        <path d="M29 36 L6 23 L14 37 L29.5 44 Z M27.5 47 L9.5 38 L16.5 50.5 L28.5 55 Z M28.5 58 L14 53.5 L20 63.5 L30.5 65.5 Z" fill="url(#${p}-w)" stroke="#a5f3fc" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M111 36 L134 23 L126 37 L110.5 44 Z M112.5 47 L130.5 38 L123.5 50.5 L111.5 55 Z M111.5 58 L126 53.5 L120 63.5 L109.5 65.5 Z" fill="url(#${p}-w)" stroke="#a5f3fc" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M70 12 L112 22 V53 C112 76 92 94 70 104 C48 94 28 76 28 53 V22 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M70 17.5 L106.5 26.2 V53 C106.5 72.5 89 88.5 70 98 C51 88.5 33.5 72.5 33.5 53 V26.2 Z" stroke="#a5f3fc" stroke-opacity=".34" stroke-width="1.2"/>
+        <path d="M34.2 26.5 L70 18 L94 23.6 L34.2 58 Z" fill="#ffffff" fill-opacity=".07"/>
+        <path d="M44 64 H51.5 L54.5 56 L57.5 71 L60.5 64 M79.5 64 H82.5 L85.5 56 L88.5 70.5 L91.5 64 H96" stroke="#22d3ee" stroke-opacity=".82" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="70" cy="50" r="3.9" fill="#a5f3fc" fill-opacity=".44" stroke="#ecfeff" stroke-width="1.8"/>
+        <path d="M64.8 56 H75.2 L73.8 66.4 H66.2 Z" fill="#22d3ee" fill-opacity=".36" stroke="#ecfeff" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M66.4 66.4 L64 77.2 M73.6 66.4 L76 77.2" stroke="#ecfeff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M65.2 56.6 L61 47.5 L61.5 39 M74.8 56.6 L79 47.5 L78.5 39" stroke="#ecfeff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="47.5" y="36.6" width="45" height="2.8" rx="1.2" fill="#ecfeff"/>
+        <rect x="48.5" y="32.2" width="3" height="11.6" rx="1" fill="#a5f3fc" stroke="#ffffff" stroke-width=".85"/>
+        <rect x="52.4" y="29.6" width="3.6" height="16.8" rx="1.2" fill="#67e8f9" stroke="#ffffff" stroke-width=".9"/>
+        <rect x="84" y="29.6" width="3.6" height="16.8" rx="1.2" fill="#67e8f9" stroke="#ffffff" stroke-width=".9"/>
+        <rect x="88.5" y="32.2" width="3" height="11.6" rx="1" fill="#a5f3fc" stroke="#ffffff" stroke-width=".85"/>
       </svg>`;
     }
-    return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 140 115" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="${p}-g" x1="14" y1="8.8" x2="50" y2="57.4" gradientUnits="userSpaceOnUse">
+        <linearGradient id="${p}-g" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#fef08a" stop-opacity=".28"/><stop offset="50%" stop-color="#f59e0b" stop-opacity=".14"/><stop offset="100%" stop-color="#fbbf24" stop-opacity=".26"/>
         </linearGradient>
-        <linearGradient id="${p}-r" x1="14" y1="8.8" x2="50" y2="57.4" gradientUnits="userSpaceOnUse">
+        <linearGradient id="${p}-r" x1="28" y1="12" x2="112" y2="104" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#fef9c3"/><stop offset="48%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/>
         </linearGradient>
-        <linearGradient id="${p}-w" x1="2" y1="15" x2="62" y2="44" gradientUnits="userSpaceOnUse">
+        <linearGradient id="${p}-w" x1="4" y1="22" x2="136" y2="75" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#fef08a" stop-opacity=".46"/><stop offset="100%" stop-color="#d97706" stop-opacity=".16"/>
         </linearGradient>
         <radialGradient id="${p}-kb" cx="38%" cy="32%" r="68%">
           <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/><stop offset="50%" stop-color="#fde047" stop-opacity=".55"/><stop offset="100%" stop-color="#d97706" stop-opacity=".45"/>
         </radialGradient>
       </defs>
-      <path d="M14.5 20.5 L2 12.5 L6.5 21 L14.8 25.2 Z M13.8 26.2 L3.5 20.8 L7.5 28.2 L14.2 30.8 Z M14 32 L5.2 29 L9 35.2 L14.8 36.4 Z M14.8 37.5 L7.8 36.2 L11.2 41 L16.2 41.2 Z" fill="url(#${p}-w)" stroke="#fde68a" stroke-opacity=".82" stroke-width=".85" stroke-linejoin="round"/>
-      <path d="M49.5 20.5 L62 12.5 L57.5 21 L49.2 25.2 Z M50.2 26.2 L60.5 20.8 L56.5 28.2 L49.8 30.8 Z M50 32 L58.8 29 L55 35.2 L49.2 36.4 Z M49.2 37.5 L56.2 36.2 L52.8 41 L47.8 41.2 Z" fill="url(#${p}-w)" stroke="#fde68a" stroke-opacity=".82" stroke-width=".85" stroke-linejoin="round"/>
-      <path d="M32 8.8 L50 15.5 V31.2 C50 43.4 41.5 52.2 32 57.4 C22.5 52.2 14 43.4 14 31.2 V15.5 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M32 11.8 L47.2 17.5 V31.2 C47.2 41.5 39.8 49.2 32 53.8 C24.2 49.2 16.8 41.5 16.8 31.2 V17.5 Z" stroke="#fef08a" stroke-opacity=".40" stroke-width=".9"/>
-      <path d="M17.2 17.6 L32 12 L42.5 16 L17.2 34 Z" fill="#ffffff" fill-opacity=".08"/>
-      <path d="M27.6 20.2 L26.6 15.8 L29.6 17.8 L32 14.4 L34.4 17.8 L37.4 15.8 L36.4 20.2 Z" fill="#fde047" fill-opacity=".55" stroke="#fef9c3" stroke-width=".9" stroke-linejoin="round"/>
-      <path d="M21.2 19.5 L21.7 21 L23.2 21.5 L21.7 22 L21.2 23.5 L20.7 22 L19.2 21.5 L20.7 21 Z" fill="#fef9c3"/>
-      <path d="M42.8 19.5 L43.3 21 L44.8 21.5 L43.3 22 L42.8 23.5 L42.3 22 L40.8 21.5 L42.3 21 Z" fill="#fef9c3"/>
-      <circle cx="32" cy="25.2" r="2.4" fill="#fde047" fill-opacity=".48" stroke="#fef9c3" stroke-width="1.15"/>
-      <path d="M29 29 H35 L34.2 35.6 H29.8 Z" fill="#fbbf24" fill-opacity=".42" stroke="#fef9c3" stroke-width="1.15" stroke-linejoin="round"/>
-      <path d="M30 35.6 L28.4 43.2 M34 35.6 L35.6 43.2" stroke="#fef9c3" stroke-width="1.9" stroke-linecap="round"/>
-      <path d="M29.2 29.4 L24.5 24.5 L23.5 21.8 M34.8 29.4 L39.5 24.5 L40.5 21.8" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M18.4 37.2 C18 35.2 18.8 34.4 20.4 34.4 C22 34.4 22.8 35.2 22.4 37.2" stroke="#fef08a" stroke-width="1.2" stroke-linecap="round"/>
-      <circle cx="20.4" cy="40" r="3.4" fill="url(#${p}-kb)" stroke="#fef9c3" stroke-width=".95"/>
-      <g transform="rotate(-24 42.6 40.5)">
-        <rect x="38.4" y="39.8" width="8.4" height="1.4" rx=".6" fill="#fef9c3"/>
-        <rect x="38.8" y="37.8" width="1.6" height="5.4" rx=".6" fill="#fde047" stroke="#fef9c3" stroke-width=".5"/>
-        <rect x="44.8" y="37.8" width="1.6" height="5.4" rx=".6" fill="#fde047" stroke="#fef9c3" stroke-width=".5"/>
+      <path d="M29 33.5 L4 20 L12 34.5 L29 42 Z M27.5 43.5 L7.5 34.5 L14.5 47 L28.2 51.8 Z M28 53.8 L11 49 L18 59.8 L29.5 62 Z M29.5 64 L16 61.5 L22.5 70 L32 70.5 Z" fill="url(#${p}-w)" stroke="#fde68a" stroke-opacity=".82" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M111 33.5 L136 20 L128 34.5 L111 42 Z M112.5 43.5 L132.5 34.5 L125.5 47 L111.8 51.8 Z M112 53.8 L129 49 L122 59.8 L110.5 62 Z M110.5 64 L124 61.5 L117.5 70 L108 70.5 Z" fill="url(#${p}-w)" stroke="#fde68a" stroke-opacity=".82" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M70 12 L112 22 V53 C112 76 92 94 70 104 C48 94 28 76 28 53 V22 Z" fill="url(#${p}-g)" stroke="url(#${p}-r)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M70 17.5 L106.5 26.2 V53 C106.5 72.5 89 88.5 70 98 C51 88.5 33.5 72.5 33.5 53 V26.2 Z" stroke="#fef08a" stroke-opacity=".40" stroke-width="1.35"/>
+      <path d="M34.2 26.5 L70 18 L94 23.6 L34.2 58 Z" fill="#ffffff" fill-opacity=".08"/>
+      <path d="M62.5 36.2 L60.8 28.8 L65.8 32.2 L70 26.5 L74.2 32.2 L79.2 28.8 L77.5 36.2 Z" fill="#fde047" fill-opacity=".58" stroke="#fef9c3" stroke-width="1.45" stroke-linejoin="round"/>
+      <path d="M49 34.5 L49.9 37.1 L52.5 38 L49.9 38.9 L49 41.5 L48.1 38.9 L45.5 38 L48.1 37.1 Z" fill="#fef9c3"/>
+      <path d="M91 34.5 L91.9 37.1 L94.5 38 L91.9 38.9 L91 41.5 L90.1 38.9 L87.5 38 L90.1 37.1 Z" fill="#fef9c3"/>
+      <circle cx="70" cy="44.5" r="4.1" fill="#fde047" fill-opacity=".48" stroke="#fef9c3" stroke-width="1.8"/>
+      <path d="M64.8 51 H75.2 L73.8 62.2 H66.2 Z" fill="#fbbf24" fill-opacity=".44" stroke="#fef9c3" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M66.4 62.2 L63.8 75.5 M73.6 62.2 L76.2 75.5" stroke="#fef9c3" stroke-width="3" stroke-linecap="round"/>
+      <path d="M65.2 51.6 L57.5 43.2 L55.8 38.8 M74.8 51.6 L82.5 43.2 L84.2 38.8" stroke="#fef9c3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M48.2 66.2 C47.5 62.8 49 61.5 51.5 61.5 C54 61.5 55.5 62.8 54.8 66.2" stroke="#fef08a" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="51.5" cy="70.8" r="5.6" fill="url(#${p}-kb)" stroke="#fef9c3" stroke-width="1.5"/>
+      <g transform="rotate(-24 88.5 71.2)">
+        <rect x="81.5" y="70" width="14" height="2.4" rx="1" fill="#fef9c3"/>
+        <rect x="82.2" y="66.6" width="2.6" height="9.2" rx=".9" fill="#fde047" stroke="#fef9c3" stroke-width=".8"/>
+        <rect x="92.2" y="66.6" width="2.6" height="9.2" rx=".9" fill="#fde047" stroke="#fef9c3" stroke-width=".8"/>
       </g>
     </svg>`;
   }
@@ -3126,7 +3132,7 @@ const GamificationEngine=(()=>{
           </span>
         </div>
         <button type="button" class="gam-rank-btn" data-rankmodal="1" aria-label="Ränge und Wappen anzeigen">
-          <span class="gam-rank-ico">${getRankBadgeSVG(rank.idx,44,'bar')}</span>
+          <span class="gam-rank-ico">${getRankBadgeSVG(rank.idx,43,'bar')}</span>
           <span class="gam-rank-meta">
             <span class="gam-lvl">Lv. ${lv.level}</span>
             <span class="gam-rank-badge"><i class="gam-rank-dot"></i>${esc(rank.name)}</span>
@@ -3305,7 +3311,7 @@ const GamificationEngine=(()=>{
     const startPct=res.leveledUp?0:prev.pct;
     const showBadgeHead=res.rankUp||res.leveledUp;
     const headIco=showBadgeHead
-      ?`<div class="gam-mico rankup">${getRankBadgeSVG(rank.idx,100,'mod')}</div>`
+      ?`<div class="gam-mico rankup">${getRankBadgeSVG(rank.idx,97,'mod')}</div>`
       :`<div class="gam-mico">${TROPHY_SVG}</div>`;
     const headTitle=res.rankUp
       ?'Neuer Rang freigeschaltet!'
@@ -3325,7 +3331,7 @@ const GamificationEngine=(()=>{
       <div class="gam-card">
         <div class="gam-prog-head">
           <span class="gam-lvl">Level ${lv.level}</span>
-          <span class="gam-prog-rank">${getRankBadgeSVG(rank.idx,26,'modb',false)}<span class="gam-rank-badge"><i class="gam-rank-dot"></i>${esc(rank.name)}</span></span>
+          <span class="gam-prog-rank">${getRankBadgeSVG(rank.idx,24,'modb',false)}<span class="gam-rank-badge"><i class="gam-rank-dot"></i>${esc(rank.name)}</span></span>
         </div>
         <div class="gam-prog-track"><div class="gam-prog-fill" id="gam-mfill" style="width:${startPct}%"></div></div>
         <div class="gam-prog-foot">
@@ -3702,7 +3708,7 @@ function preview(k){
 if(!VOICE_DISABLED)try{speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#v-set').hidden)renderSet();});}catch(e){}
 
 const THEMES=[['dark','Dunkel'],['light','Hell'],['auto','Auto']],NUMS=[['bold','Fett'],['thin','Digital'],['mono','Mono']],RATES=[[.9,'Langsam'],[1.05,'Normal'],[1.25,'Schnell']],PREPS=[0,5,10,15,20,30];
-const APP_VERSION='v0.1.8',APP_DATE='14.12.2026',APP_AUTHOR='Oliver';
+const APP_VERSION='v0.1.9',APP_DATE='14.12.2026',APP_AUTHOR='Oliver';
 
 function infoHtml(){
   const ic=($('#apple-icon')||{}).href||'';
@@ -3744,7 +3750,7 @@ function guideHtml(){
         <div class="granks">
           ${ranks.map(r=>{
             const lvlTxt=r.max===Infinity?`Lv. ${r.min}+`:`Lv. ${r.min}–${r.max}`;
-            return `<div class="grank"><span class="grank-l">${GamificationEngine.getRankBadgeSVG(r.idx,26,'gde',false)}${esc(r.name)}</span><small>${lvlTxt}</small></div>`;
+            return `<div class="grank"><span class="grank-l">${GamificationEngine.getRankBadgeSVG(r.idx,22,'gde',false)}${esc(r.name)}</span><small>${lvlTxt}</small></div>`;
           }).join('')}
         </div>
       </div>
