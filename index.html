@@ -1261,7 +1261,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   height:100%;
   width:0;
   border-radius:999px;
-  background:linear-gradient(90deg,var(--acc),var(--rank-c,var(--acc)));
+  background:linear-gradient(90deg,color-mix(in srgb,var(--rank-c,var(--acc)) 82%,#ffffff),var(--rank-c,var(--acc)) 55%,color-mix(in srgb,var(--rank-c,var(--acc)) 78%,#000000));
+  box-shadow:0 0 12px color-mix(in srgb,var(--rank-c,var(--acc)) 55%,transparent);
   transition:width .55s cubic-bezier(.22,1,.36,1);
 }
 .gam-xp-txt{
@@ -1367,7 +1368,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   height:100%;
   width:0;
   border-radius:999px;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--rank-c,var(--acc)) 75%,#fff),var(--rank-c,var(--acc)));
+  background:linear-gradient(90deg,color-mix(in srgb,var(--rank-c,var(--acc)) 82%,#ffffff),var(--rank-c,var(--acc)) 55%,color-mix(in srgb,var(--rank-c,var(--acc)) 78%,#000000));
+  box-shadow:0 0 12px color-mix(in srgb,var(--rank-c,var(--acc)) 55%,transparent);
   transition:width .65s cubic-bezier(.22,1,.36,1);
 }
 .ath-sub{
@@ -1799,7 +1801,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   height:100%;
   width:0;
   border-radius:999px;
-  background:linear-gradient(90deg,var(--acc),var(--rank-c,var(--acc)));
+  background:linear-gradient(90deg,color-mix(in srgb,var(--rank-c,var(--acc)) 82%,#ffffff),var(--rank-c,var(--acc)) 55%,color-mix(in srgb,var(--rank-c,var(--acc)) 78%,#000000));
+  box-shadow:0 0 12px color-mix(in srgb,var(--rank-c,var(--acc)) 55%,transparent);
   transition:width .85s cubic-bezier(.22,1,.36,1);
 }
 .gam-prog-foot{
@@ -3708,7 +3711,7 @@ function preview(k){
 if(!VOICE_DISABLED)try{speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#v-set').hidden)renderSet();});}catch(e){}
 
 const THEMES=[['dark','Dunkel'],['light','Hell'],['auto','Auto']],NUMS=[['bold','Fett'],['thin','Digital'],['mono','Mono']],RATES=[[.9,'Langsam'],[1.05,'Normal'],[1.25,'Schnell']],PREPS=[0,5,10,15,20,30];
-const APP_VERSION='v0.1.9',APP_DATE='14.12.2026',APP_AUTHOR='Oliver';
+const APP_VERSION='v0.1.10',APP_DATE='14.12.2026',APP_AUTHOR='Oliver';
 
 function infoHtml(){
   const ic=($('#apple-icon')||{}).href||'';
