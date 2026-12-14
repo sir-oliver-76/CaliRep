@@ -28,6 +28,7 @@
   --t-rest:#ffffff;
   --c-prep:#9a6a00;
   --t-prep:#ffffff;
+  --nav-h:54px;
 }
 :root[data-theme="light"]{
   --bg:#f3f4f8;
@@ -45,6 +46,9 @@
   display:none;
   width:0;
   height:0;
+}
+html{
+  scrollbar-gutter:stable;
 }
 html,body{
   margin:0;
@@ -79,32 +83,43 @@ main#setup{
   max-width:640px;
   margin:0 auto;
   min-height:100dvh;
-  padding:calc(env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px));
+  padding:calc(var(--nav-h) + 10px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px));
   overscroll-behavior-y:contain;
   background:radial-gradient(125% 58% at 50% 0%,color-mix(in srgb,var(--acc) 20%,var(--bg)),var(--bg) 56%);
 }
 
-/* Top Navigation – komplett rahmenlos */
+/* Top Navigation – dauerhaft fixiert über alle 3 Ansichten */
 #nav{
-  position:sticky;
+  position:fixed;
   top:0;
-  z-index:10;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  margin:0 -16px 10px;
-  padding:4px 16px 0;
-  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  left:0;
+  right:0;
+  z-index:75;
+  height:calc(var(--nav-h) + env(safe-area-inset-top,0px));
+  padding:env(safe-area-inset-top,0px) 0 0;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
   border:0;
 }
+.nav-in{
+  max-width:640px;
+  height:100%;
+  margin:0 auto;
+  padding:0 16px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  align-items:center;
+}
 #nav button{
   position:relative;
+  height:100%;
   display:flex;
   flex-direction:column;
   align-items:center;
+  justify-content:center;
   gap:2px;
-  padding:5px 4px 7px;
+  padding:4px 4px 6px;
   background:none;
   border:0;
   color:var(--mut);
@@ -770,7 +785,7 @@ input[type=text]{
 
 /* Picker Sheet – rahmenlos */
 #pick{
-  position:fixed;inset:0;z-index:50;
+  position:fixed;inset:0;z-index:78;
   background:rgba(0,0,0,.68);
   display:flex;align-items:flex-end;justify-content:center;
 }
@@ -913,24 +928,30 @@ input[type=text]{
   .ctl button{padding:10px}
 }
 
-/* Settings Modal – rahmenlos */
-#set{
-  position:fixed;inset:0;z-index:70;
-  display:flex;flex-direction:column;
-  background:var(--bg);color:var(--fg);
+/* Settings View – integriert unter der fixierten Navigation */
+#v-set{
+  color:var(--fg);
 }
-#set[hidden]{display:none !important}
+#v-set[hidden]{display:none !important}
 .sh{
+  position:sticky;
+  top:calc(var(--nav-h) + env(safe-area-inset-top,0px));
+  z-index:12;
   display:grid;grid-template-columns:76px minmax(0,1fr) 76px;gap:6px;align-items:center;
-  padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;
-  background:var(--card);border:0;
+  margin:0 -16px 8px;
+  padding:10px 16px;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:0;
 }
+.sh[hidden]{display:none}
 .sh b{text-align:center;font-size:1.15rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sh button{padding:6px 0;border:0;background:none;font-size:1rem;font-weight:700;color:var(--acc)}
 .sh .sbk{color:var(--mut);text-align:left}
 .sh .sfin{text-align:right}
-.sbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(30px + env(safe-area-inset-bottom,0px))}
-.stabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:14px 0 10px}
+.sbody{padding:0 0 calc(20px + env(safe-area-inset-bottom,0px))}
+.stabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 0 10px}
 .stabs button{
   display:flex;flex-direction:column;align-items:center;gap:4px;
   padding:10px 4px;border:0;border-radius:13px;
@@ -1384,8 +1405,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 <body>
 <div id="splash"><div class="rings"></div><div class="vig"></div><svg id="sring" viewBox="0 0 100 100" aria-hidden="true"><circle class="srb" cx="50" cy="50" r="46"/><circle class="srf" id="srf" cx="50" cy="50" r="46" transform="rotate(-135 50 50)"/></svg><div class="sg" id="g2">60</div><div class="sg" id="g1">60</div><div class="sn" id="sn">60</div><div id="ssub">EVERY MINUTE ON THE MINUTE</div></div>
 
-<main id="setup">
-  <nav id="nav" aria-label="Hauptmenü">
+<nav id="nav" aria-label="Hauptmenü">
+  <div class="nav-in">
     <button data-view="train" class="on" aria-current="page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M10 2h4"/></svg>
       <span>Training</span>
@@ -1398,7 +1419,10 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <span>Einstellungen</span>
     </button>
-  </nav>
+  </div>
+</nav>
+
+<main id="setup">
 
   <div id="v-train">
     <section id="gam-bar" class="gam-bar" aria-label="Trainingsstatus"></section>
@@ -1472,18 +1496,18 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
       <input type="file" id="wfile" accept=".json,application/json" hidden>
     </section>
   </div>
+
+  <div id="v-set" hidden role="region" aria-label="Einstellungen">
+    <header class="sh" id="sh" hidden>
+      <button class="sbk" id="sback">‹ Zurück</button>
+      <b id="stitle">Einstellungen</b>
+      <span aria-hidden="true"></span>
+    </header>
+    <div class="sbody" id="sbody"></div>
+  </div>
 </main>
 
 <div id="toast"></div>
-
-<div id="set" hidden role="dialog" aria-label="Einstellungen">
-  <header class="sh">
-    <button class="sbk" id="sback" style="visibility:hidden">Zurück</button>
-    <b id="stitle">Einstellungen</b>
-    <button class="sfin" id="sdone">Fertig</button>
-  </header>
-  <div class="sbody" id="sbody"></div>
-</div>
 
 <div id="run" hidden>
   <div><div id="lab"></div><div id="ex"></div></div>
@@ -1741,6 +1765,9 @@ function renderStreak(){
 /* Übungs-Silhouetten */
 function exIcon(name){
   const n=(name||'').toLowerCase();
+  if(/australian|inverted\s*row/.test(n)){
+    return '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="29" x2="32" y2="29" stroke-opacity=".35"/><path d="M28 12V29M19 12H29"/><circle cx="23.8" cy="15" r="2.2" fill="currentColor" stroke="none"/><path d="M5.5 27L6.5 29L20 18M20 18L21.5 12"/></svg>';
+  }
   if(/klimm|pull|leg raise|hängend|hanging|chin/.test(n)){
     return '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="5" x2="30" y2="5"/><circle cx="18" cy="11" r="2.3" fill="currentColor" stroke="none"/><path d="M12 5L14.5 14.5H21.5L24 5"/><path d="M15.5 14.5H20.5L19.5 22H16.5Z" fill="currentColor" stroke="none"/><path d="M17 22V32M19 22V32"/></svg>';
   }
@@ -1982,8 +2009,7 @@ function adj(k,d){
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='sdone'){closeSettings();return;}
-  if(b.id==='sback'){if(sp.page==='main')closeSettings();else{sp.page='main';renderSet();}return;}
+  if(b.id==='sback'){if(sp.page==='main')closeSettings();else{sp.page='main';renderSet();window.scrollTo(0,0);}return;}
   const d=b.dataset;
   if(d.stoggle){streakOpen=!streakOpen;renderStreak();}
   else if(d.m){cfg.mode=d.m;render();}
@@ -1997,7 +2023,7 @@ document.addEventListener('click',e=>{
   else if(d.ok)setEx($('#cust').value);
   else if(d.saveex)saveAndSetEx($('#cust').value);
   else if(d.view)showView(d.view);
-  else if(d.go){if(VOICE_DISABLED&&(d.go==='voice'||d.go==='rate'))return;sp.page=d.go;renderSet();if(d.go==='voice')loadVoices(renderSet);$('#sbody').scrollTop=0;}
+  else if(d.go){if(VOICE_DISABLED&&(d.go==='voice'||d.go==='rate'))return;sp.page=d.go;renderSet();if(d.go==='voice')loadVoices(renderSet);window.scrollTo(0,0);}
   else if(d.st){sp.tab=d.st;renderSet();}
   else if(d.tg)toggleSet(d.tg);
   else if(d.act==='dreset'){
@@ -2688,11 +2714,11 @@ $('#pclose').onclick=closePick;
 
 /* Menü + Toast */
 function showView(v){
-  if(v==='set'){openSettings();return;}
-  for(const k of ['train','work'])$('#v-'+k).hidden=k!==v;
+  for(const k of ['train','work','set'])$('#v-'+k).hidden=k!==v;
   document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.view===v);b.setAttribute('aria-current',b.dataset.view===v?'page':'false');});
-  if(v==='train')GamificationEngine.renderStatusBar();
+  if(v==='train'){render();GamificationEngine.renderStatusBar();}
   if(v==='work'){renderStreak();wRender();}
+  if(v==='set'){sp.page='main';renderSet();}
   window.scrollTo(0,0);
 }
 let tt=null;
@@ -2838,7 +2864,7 @@ function preview(k){
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
   beep(880,.15,k,true);setTimeout(()=>beep(1200,.4,k,true),500);
 }
-if(!VOICE_DISABLED)try{speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#set').hidden)renderSet();});}catch(e){}
+if(!VOICE_DISABLED)try{speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#v-set').hidden)renderSet();});}catch(e){}
 
 const THEMES=[['dark','Dunkel'],['light','Hell'],['auto','Auto']],NUMS=[['bold','Fett'],['thin','Digital'],['mono','Mono']],RATES=[[.9,'Langsam'],[1.05,'Normal'],[1.25,'Schnell']],PREPS=[0,5,10,15,20,30];
 const APP_VERSION='v0.1.1',APP_DATE='13.12.2026',APP_AUTHOR='Oliver';
@@ -2923,6 +2949,7 @@ const li=(attr,text,on,icon)=>`<button class="li ${on?'on':''}" ${attr}>${icon||
 
 function renderSet(){
   const p=sp.page,T={main:'Einstellungen',sound:'Soundschema',voice:'Stimme',rate:'Sprechtempo',theme:'Darstellung',layout:'Layout',acc:'Akzentfarbe',pc:'Farben im Training',num:'Zahlenstil',prep:'Vorbereitung',font:'Schriftart',guide:'Anleitung & XP-System'};
+  $('#sh').hidden=p==='main';
   $('#sback').style.visibility=p==='main'?'hidden':'visible';
   $('#stitle').textContent=T[p];
   let h='';
@@ -2965,16 +2992,15 @@ function renderSet(){
   else if(p==='pc')h+='<div class="tiles">'+[['work','BELASTUNG'],['rest','PAUSE'],['prep','BEREIT']].map(([k,l])=>`<label class="tile" style="background:${cfg.pc[k]};color:${onc(cfg.pc[k])}">${l}<input type="color" data-pc="${k}" value="${cfg.pc[k]}"></label>`).join('')+'</div>';
   $('#sbody').innerHTML=h;
 }
-function openSettings(){sp.page='main';const el=$('#set');el.hidden=false;el.removeAttribute('hidden');document.body.style.overflow='hidden';renderSet();}
-function closeSettings(){const el=$('#set');el.hidden=true;el.setAttribute('hidden','');document.body.style.overflow='';render();}
+function openSettings(){showView('set');}
+function closeSettings(){showView('train');}
 function toggleSet(k){
   if(VOICE_DISABLED&&k==='voice')return;
   cfg[k]=!cfg[k];save();renderSet();
   if(k==='intro')return;
   if(k==='beep'&&cfg.beep)preview(sndId());
 }
-$('#sback').onclick=()=>{if(sp.page==='main')closeSettings();else{sp.page='main';renderSet();}};
-$('#sdone').onclick=closeSettings;
+$('#sback').onclick=()=>{if(sp.page==='main')closeSettings();else{sp.page='main';renderSet();window.scrollTo(0,0);}};
 /* Startanimation: 60 → 00 mit ablaufendem Icon-Ring & Untertitel, dann Explosion */
 (function(){
   const s=$('#splash');
