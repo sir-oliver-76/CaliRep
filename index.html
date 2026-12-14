@@ -5,7 +5,7 @@
 <title>EMOM – Every Minute On the Minute</title>
 <meta name="theme-color" content="#0b0c12">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="EMOM">
 <link id="apple-icon" rel="apple-touch-icon" href="">
 <link id="fav-icon" rel="icon" type="image/png" href="">
@@ -68,8 +68,13 @@ body::before{
   top:0;left:0;right:0;
   height:env(safe-area-inset-top,0px);
   background:var(--bg);
-  z-index:20;
+  background-color:var(--bg);
+  z-index:74;
   pointer-events:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  mask-image:none;
+  -webkit-mask-image:none;
 }
 button,input,select,textarea{
   font-family:inherit;
@@ -98,8 +103,28 @@ main#setup{
   height:calc(var(--nav-h) + env(safe-area-inset-top,0px));
   padding:env(safe-area-inset-top,0px) 0 0;
   background:var(--bg);
+  background-color:var(--bg);
+  opacity:1;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  mask-image:none;
+  -webkit-mask-image:none;
   border:0;
   border-bottom:1px solid color-mix(in srgb,var(--fg) 8%,transparent);
+  transform:translateZ(0);
+  -webkit-transform:translateZ(0);
+}
+@media all and (display-mode:standalone){
+  html,body{background-color:var(--bg);}
+  #nav,body::before{
+    background:var(--bg);
+    background-color:var(--bg);
+    opacity:1;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    mask-image:none;
+    -webkit-mask-image:none;
+  }
 }
 .nav-in{
   max-width:640px;
@@ -3458,6 +3483,8 @@ function applyTheme(){
   }
   const mt=$('meta[name="theme-color"]');
   if(mt)mt.content=r.dataset.theme==='light'?'#f3f4f8':'#0b0c12';
+  const sb=$('meta[name="apple-mobile-web-app-status-bar-style"]');
+  if(sb)sb.content=r.dataset.theme==='light'?'default':'black';
 
   if(cfg.acc){st.setProperty('--acc',cfg.acc);st.setProperty('--on',onc(cfg.acc));}
   else{st.removeProperty('--acc');st.removeProperty('--on');}
@@ -3489,7 +3516,7 @@ function preview(k){
 if(!VOICE_DISABLED)try{speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#v-set').hidden)renderSet();});}catch(e){}
 
 const THEMES=[['dark','Dunkel'],['light','Hell'],['auto','Auto']],NUMS=[['bold','Fett'],['thin','Digital'],['mono','Mono']],RATES=[[.9,'Langsam'],[1.05,'Normal'],[1.25,'Schnell']],PREPS=[0,5,10,15,20,30];
-const APP_VERSION='v0.1.4',APP_DATE='14.12.2026',APP_AUTHOR='Oliver';
+const APP_VERSION='v0.1.5',APP_DATE='14.12.2026',APP_AUTHOR='Oliver';
 
 function infoHtml(){
   const ic=($('#apple-icon')||{}).href||'';
