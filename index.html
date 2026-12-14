@@ -1205,12 +1205,12 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 .gam-rank-btn:active{transform:scale(.97)}
 .gam-rank-ico{
-  width:34px;
-  height:34px;
+  width:44px;
+  height:44px;
   display:grid;
   place-items:center;
   flex-shrink:0;
-  filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--rank-c,var(--acc)) 45%,transparent));
+  filter:drop-shadow(0 2px 7px color-mix(in srgb,var(--rank-c,var(--acc)) 45%,transparent));
 }
 .gam-rank-ico svg{width:100%;height:100%;display:block}
 .gam-rank-meta{
@@ -1307,12 +1307,12 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 .ath-main{
   display:flex;
   align-items:center;
-  gap:16px;
+  gap:15px;
   min-width:0;
 }
 .ath-emblem{
-  width:76px;
-  height:76px;
+  width:92px;
+  height:92px;
   flex-shrink:0;
   display:grid;
   place-items:center;
@@ -1384,14 +1384,87 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   align-items:center;
   justify-content:space-between;
   flex-wrap:wrap;
-  gap:6px 12px;
-  padding-top:11px;
+  gap:10px 12px;
+  padding-top:12px;
   border-top:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+}
+.ath-week{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-shrink:0;
+}
+.ath-day{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.ath-day-lbl{
+  font-size:.63rem;
+  font-weight:800;
+  letter-spacing:.03em;
+  color:var(--mut);
+  opacity:.72;
+  line-height:1;
+}
+.ath-day.today .ath-day-lbl{
+  color:var(--fg);
+  opacity:1;
+}
+.ath-day.done .ath-day-lbl{
+  color:var(--rank-c,var(--acc));
+  opacity:1;
+}
+:root[data-theme="light"] .ath-day.done .ath-day-lbl{
+  color:color-mix(in srgb,var(--rank-c,var(--acc)) 76%,#000);
+}
+.ath-day-dot{
+  width:22px;
+  height:22px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  background:color-mix(in srgb,var(--fg) 7%,transparent);
+  border:1px solid color-mix(in srgb,var(--fg) 11%,transparent);
+  color:transparent;
+}
+.ath-day-dot svg{width:12px;height:12px;display:block}
+.ath-day.done .ath-day-dot{
+  background:linear-gradient(145deg,var(--rank-c,var(--acc)),color-mix(in srgb,var(--rank-c,var(--acc)) 68%,#000));
+  border-color:color-mix(in srgb,var(--rank-c,var(--acc)) 75%,#fff);
+  color:#ffffff;
+  box-shadow:0 0 10px color-mix(in srgb,var(--rank-c,var(--acc)) 48%,transparent);
+}
+.ath-day.today:not(.done) .ath-day-dot{
+  background:color-mix(in srgb,var(--fg) 10%,transparent);
+  border:1.5px solid color-mix(in srgb,var(--fg) 72%,transparent);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--fg) 10%,transparent);
+}
+.ath-day.today:not(.done) .ath-day-dot::after{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--fg);
+  opacity:.85;
+}
+.ath-day.future .ath-day-dot{
+  opacity:.42;
+}
+.ath-foot-meta{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:4px;
+  margin-left:auto;
+  min-width:0;
 }
 .ath-foot-l{
   display:flex;
   align-items:center;
-  gap:8px;
+  justify-content:flex-end;
+  gap:7px;
   min-width:0;
 }
 .ath-streak{
@@ -1401,7 +1474,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   font-size:.82rem;
   font-weight:700;
   color:var(--fg);
-  opacity:.9;
+  opacity:.92;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
@@ -1415,8 +1488,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   gap:3px;
 }
 .ath-fr{
-  width:18px;
-  height:18px;
+  width:17px;
+  height:17px;
   display:grid;
   place-items:center;
   color:var(--mut);
@@ -1432,8 +1505,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   display:inline-flex;
   align-items:center;
   gap:4px;
-  margin-left:auto;
-  font-size:.77rem;
+  font-size:.74rem;
   font-weight:700;
   color:var(--mut);
   white-space:nowrap;
@@ -1441,6 +1513,12 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 .ath-foot-r b{
   color:var(--fg);
   font-weight:800;
+}
+@media (max-width:355px){
+  .ath-week{gap:4px}
+  .ath-day-dot{width:20px;height:20px}
+  .ath-foot-meta{width:100%;align-items:flex-start;margin-left:0}
+  .ath-foot-l{justify-content:flex-start}
 }
 
 /* Workout Summary Modal & Rank Gallery Modal */
@@ -1489,12 +1567,12 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 .gam-mico svg{width:28px;height:28px}
 .gam-mico.rankup{
-  width:78px;height:78px;
-  border-radius:22px;
+  width:112px;height:112px;
+  border-radius:26px;
   background:radial-gradient(circle,color-mix(in srgb,var(--rank-c,var(--acc)) 28%,var(--card2)),var(--card2));
   filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--rank-c,var(--acc)) 50%,transparent));
 }
-.gam-mico.rankup svg{width:64px;height:64px}
+.gam-mico.rankup svg{width:100px;height:100px}
 .gam-mtitle{
   margin:0;
   font-size:1.35rem;
@@ -1583,7 +1661,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   display:flex;
   align-items:center;
   gap:12px;
-  padding:11px 13px;
+  padding:9px 12px;
   border-radius:16px;
   background:linear-gradient(90deg,color-mix(in srgb,var(--rc,var(--acc)) 11%,var(--card2)),var(--card2) 64%);
   border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);
@@ -1602,8 +1680,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   filter:grayscale(65%) brightness(0.75);
 }
 .rank-gal-emblem{
-  width:50px;
-  height:50px;
+  width:58px;
+  height:58px;
   flex-shrink:0;
   display:grid;
   place-items:center;
@@ -1615,7 +1693,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 .rank-gal-emblem svg{width:100%;height:100%;display:block}
 .rank-gal-sep{
   width:1px;
-  height:34px;
+  height:38px;
   background:color-mix(in srgb,var(--fg) 14%,transparent);
   flex-shrink:0;
 }
@@ -2577,143 +2655,182 @@ const GamificationEngine=(()=>{
     if(idx===0){
       return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="${p}-w" x1="4" y1="14" x2="60" y2="44" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#f8fafc"/><stop offset="45%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#2563eb"/>
+          <linearGradient id="${p}-w" x1="3" y1="14" x2="61" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f8fafc"/><stop offset="48%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#2563eb"/>
           </linearGradient>
-          <linearGradient id="${p}-f" x1="15" y1="10" x2="49" y2="56" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#f8fafc"/><stop offset="42%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1e3a8a"/>
+          <linearGradient id="${p}-f" x1="14" y1="9" x2="50" y2="57" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f8fafc"/><stop offset="45%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1e3a8a"/>
           </linearGradient>
-          <linearGradient id="${p}-c" x1="20" y1="14" x2="44" y2="52" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-c" x1="18" y1="13" x2="46" y2="53" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#132544"/><stop offset="100%" stop-color="#070e1c"/>
           </linearGradient>
-          <linearGradient id="${p}-b" x1="25" y1="20" x2="39" y2="45" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#60a5fa"/>
+          <linearGradient id="${p}-kh" x1="25" y1="20" x2="39" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#60a5fa"/>
           </linearGradient>
+          <radialGradient id="${p}-kb" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#e0f2fe"/><stop offset="72%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1e40af"/>
+          </radialGradient>
         </defs>
-        <path d="M16 23 L4 14 L8.5 23 L16.5 27.5 Z M15 29 L5.5 23.5 L9.5 31 L16 33.5 Z M15.5 35.5 L7.5 32.5 L11.5 38.5 L17 39.5 Z" fill="url(#${p}-w)" stroke="#e0f2fe" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round"/>
-        <path d="M48 23 L60 14 L55.5 23 L47.5 27.5 Z M49 29 L58.5 23.5 L54.5 31 L48 33.5 Z M48.5 35.5 L56.5 32.5 L52.5 38.5 L47 39.5 Z" fill="url(#${p}-w)" stroke="#e0f2fe" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round"/>
-        <path d="M32 10 L49 17 V31 C49 43 41 51.5 32 56.5 C23 51.5 15 43 15 31 V17 Z" fill="url(#${p}-f)" stroke="#e0f2fe" stroke-opacity=".85" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M32 14.2 L44.8 19.6 V31 C44.8 40.6 38.6 47.4 32 51.6 C25.4 47.4 19.2 40.6 19.2 31 V19.6 Z" fill="url(#${p}-c)" stroke="#93c5fd" stroke-opacity=".55" stroke-width="1"/>
-        <path d="M35.5 20.5 L24.5 34 H31.5 L28.5 45.5 L39.8 31.2 H32.6 Z" fill="url(#${p}-b)" stroke="#ffffff" stroke-opacity=".8" stroke-width=".9" stroke-linejoin="round"/>
+        <path d="M14.5 23 L3 14 L7.5 23 L15 27.5 Z M13.8 29 L4.5 23.5 L8.5 31 L14.5 33.5 Z M14.2 35.5 L6.5 32.5 L10.5 38.5 L15.8 39.5 Z" fill="url(#${p}-w)" stroke="#e0f2fe" stroke-opacity=".55" stroke-width=".75" stroke-linejoin="round"/>
+        <path d="M49.5 23 L61 14 L56.5 23 L49 27.5 Z M50.2 29 L59.5 23.5 L55.5 31 L49.5 33.5 Z M49.8 35.5 L57.5 32.5 L53.5 38.5 L48.2 39.5 Z" fill="url(#${p}-w)" stroke="#e0f2fe" stroke-opacity=".55" stroke-width=".75" stroke-linejoin="round"/>
+        <path d="M32 9 L50.5 16.5 V31.5 C50.5 43.8 41.8 52.5 32 57.5 C22.2 52.5 13.5 43.8 13.5 31.5 V16.5 Z" fill="url(#${p}-f)" stroke="#e0f2fe" stroke-opacity=".85" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M32 13 L46.8 18.8 V31.5 C46.8 41.5 39.5 48.5 32 52.8 C24.5 48.5 17.2 41.5 17.2 31.5 V18.8 Z" fill="url(#${p}-c)" stroke="#93c5fd" stroke-opacity=".55" stroke-width=".95"/>
+        <path d="M27.6 30.2 C26.6 28.2 26.2 26 26.8 24.1 C27.4 22.3 29.2 21.5 32 21.5 C34.8 21.5 36.6 22.3 37.2 24.1 C37.8 26 37.4 28.2 36.4 30.2" stroke="url(#${p}-kh)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="32" cy="34.8" r="6.8" fill="url(#${p}-kb)" stroke="#e0f2fe" stroke-opacity=".75" stroke-width=".7"/>
+        <path d="M27.6 40.3 H36.4" stroke="#93c5fd" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M28 32.2 A4.8 4.8 0 0 1 32.2 29.9" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.2" stroke-linecap="round"/>
       </svg>`;
     }
     if(idx===1){
       return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="${p}-w" x1="5" y1="16" x2="59" y2="44" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-w" x1="3.5" y1="16" x2="60.5" y2="44" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#fef08a"/><stop offset="48%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
           </linearGradient>
-          <linearGradient id="${p}-f" x1="16" y1="9" x2="48" y2="57" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-f" x1="14.5" y1="8.5" x2="49.5" y2="57.5" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#fde68a"/><stop offset="48%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
           </linearGradient>
-          <linearGradient id="${p}-c" x1="20" y1="14" x2="44" y2="52" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-c" x1="18.5" y1="12.5" x2="45.5" y2="53.5" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#2a1606"/><stop offset="100%" stop-color="#100802"/>
           </linearGradient>
-          <linearGradient id="${p}-sp" x1="22" y1="18" x2="42" y2="48" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#fef3c7"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
+          <linearGradient id="${p}-sw" x1="23" y1="20" x2="41" y2="43" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fef9c3"/><stop offset="52%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
           </linearGradient>
         </defs>
-        <path d="M16 24 L5 17 L9 25 L16.5 28.5 Z M15 30 L6 25.5 L10 32.5 L16 34.5 Z M16 36.5 L8.5 34.5 L12 40 L17.5 40.5 Z" fill="url(#${p}-w)" stroke="#fcd34d" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round"/>
-        <path d="M48 24 L59 17 L55 25 L47.5 28.5 Z M49 30 L58 25.5 L54 32.5 L48 34.5 Z M48 36.5 L55.5 34.5 L52 40 L46.5 40.5 Z" fill="url(#${p}-w)" stroke="#fcd34d" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round"/>
-        <path d="M32 9 L48 18 V32 C48 43.5 40.5 52 32 57 C23.5 52 16 43.5 16 32 V18 Z" fill="url(#${p}-f)" stroke="#fef08a" stroke-opacity=".75" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M32 13.5 L44 20.5 V32 C44 41.2 38.2 48 32 52.2 C25.8 48 20 41.2 20 32 V20.5 Z" fill="url(#${p}-c)" stroke="#f59e0b" stroke-opacity=".55" stroke-width="1"/>
-        <path d="M32 17.5 L41.8 34 L34.8 31.8 V46.5 H29.2 V31.8 L22.2 34 Z" fill="url(#${p}-sp)" stroke="#fef3c7" stroke-opacity=".7" stroke-width=".9" stroke-linejoin="round"/>
-        <path d="M32 18.5 V46" stroke="#fef9c3" stroke-opacity=".75" stroke-width="1"/>
+        <path d="M14.5 24 L3.5 17 L7.5 25 L15 28.5 Z M13.8 30 L4.5 25.5 L8.5 32.5 L14.5 34.5 Z M14.5 36.5 L7 34.5 L10.5 40 L16 40.5 Z" fill="url(#${p}-w)" stroke="#fcd34d" stroke-opacity=".55" stroke-width=".75" stroke-linejoin="round"/>
+        <path d="M49.5 24 L60.5 17 L56.5 25 L49 28.5 Z M50.2 30 L59.5 25.5 L55.5 32.5 L49.5 34.5 Z M49.5 36.5 L57 34.5 L53.5 40 L48 40.5 Z" fill="url(#${p}-w)" stroke="#fcd34d" stroke-opacity=".55" stroke-width=".75" stroke-linejoin="round"/>
+        <path d="M32 8.5 L49.5 17.5 V32 C49.5 44 41.2 52.8 32 57.8 C22.8 52.8 14.5 44 14.5 32 V17.5 Z" fill="url(#${p}-f)" stroke="#fef08a" stroke-opacity=".75" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M32 12.8 L45.8 19.8 V32 C45.8 41.8 39 48.8 32 53.2 C25 48.8 18.2 41.8 18.2 32 V19.8 Z" fill="url(#${p}-c)" stroke="#f59e0b" stroke-opacity=".55" stroke-width=".95"/>
+        <rect x="29.8" y="20.4" width="4.4" height="1.9" rx=".7" fill="url(#${p}-sw)"/>
+        <path d="M32 22.3 V23.8 M38 25.8 L39.5 24.3" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="32" cy="33.2" r="8.4" fill="#180c03" stroke="url(#${p}-sw)" stroke-width="1.8"/>
+        <path d="M32 26.4 V27.7 M32 38.7 V40 M25.2 33.2 H26.5 M37.5 33.2 H38.8 M27.3 28.5 L28.2 29.4 M36.7 28.5 L35.8 29.4 M27.3 37.9 L28.2 37 M36.7 37.9 L35.8 37" stroke="#fcd34d" stroke-opacity=".8" stroke-width="1" stroke-linecap="round"/>
+        <path d="M32 33.2 L35.6 28.6" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M32 33.2 L29.2 31.1" stroke="#f59e0b" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="32" cy="33.2" r="1.4" fill="#fef3c7"/>
       </svg>`;
     }
     if(idx===2){
       return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="${p}-m" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-m" x1="7" y1="7" x2="57" y2="57" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#f8fafc"/><stop offset="48%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/>
           </linearGradient>
           <radialGradient id="${p}-c" cx="50%" cy="42%" r="58%">
             <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#090d16"/>
           </radialGradient>
-          <linearGradient id="${p}-dr" x1="26" y1="21" x2="38" y2="43" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#f8fafc"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/>
+          <linearGradient id="${p}-db" x1="22" y1="21" x2="42" y2="41" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>
           </linearGradient>
         </defs>
-        <path d="M28.5 6 H35.5 L36.8 11.8 A20.5 20.5 0 0 1 42.6 14.2 L47.6 10.6 L52.5 15.5 L48.9 20.5 A20.5 20.5 0 0 1 51.3 26.3 L57 27.6 V34.6 L51.3 35.9 A20.5 20.5 0 0 1 48.9 41.7 L52.5 46.7 L47.6 51.6 L42.6 48 A20.5 20.5 0 0 1 36.8 50.4 L35.5 56.2 H28.5 L27.2 50.4 A20.5 20.5 0 0 1 21.4 48 L16.4 51.6 L11.5 46.7 L15.1 41.7 A20.5 20.5 0 0 1 12.7 35.9 L7 34.6 V27.6 L12.7 26.3 A20.5 20.5 0 0 1 15.1 20.5 L11.5 15.5 L16.4 10.6 L21.4 14.2 A20.5 20.5 0 0 1 27.2 11.8 Z" fill="url(#${p}-m)" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.2" stroke-linejoin="round"/>
-        <circle cx="32" cy="31.1" r="15.8" fill="url(#${p}-c)" stroke="#cbd5e1" stroke-width="1.8"/>
-        <circle cx="32" cy="31.1" r="13.2" stroke="#64748b" stroke-opacity=".45" stroke-width="1"/>
-        <path d="M32 20.5 C36.2 26.8 39 30.8 39 34.5 A7 7 0 1 1 25 34.5 C25 30.8 27.8 26.8 32 20.5 Z" fill="url(#${p}-dr)" stroke="#e2e8f0" stroke-opacity=".85" stroke-width="1"/>
-        <path d="M29.4 28.2 C28 30.8 27.6 33 28.4 35.4" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M28.5 5.5 H35.5 L36.9 11.4 A21 21 0 0 1 42.9 13.9 L48 10.2 L53 15.2 L49.3 20.3 A21 21 0 0 1 51.8 26.3 L57.6 27.6 V34.6 L51.8 35.9 A21 21 0 0 1 49.3 41.9 L53 47 L48 52 L42.9 48.3 A21 21 0 0 1 36.9 50.8 L35.5 56.7 H28.5 L27.1 50.8 A21 21 0 0 1 21.1 48.3 L16 52 L11 47 L14.7 41.9 A21 21 0 0 1 12.2 35.9 L6.4 34.6 V27.6 L12.2 26.3 A21 21 0 0 1 14.7 20.3 L11 15.2 L16 10.2 L21.1 13.9 A21 21 0 0 1 27.1 11.4 Z" fill="url(#${p}-m)" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.15" stroke-linejoin="round"/>
+        <circle cx="32" cy="31.1" r="16.8" fill="url(#${p}-c)" stroke="#cbd5e1" stroke-width="1.6"/>
+        <circle cx="32" cy="31.1" r="14.2" stroke="#64748b" stroke-opacity=".42" stroke-width=".9"/>
+        <g transform="rotate(-45 32 31.1)">
+          <rect x="23" y="30.1" width="18" height="2" rx=".9" fill="url(#${p}-db)"/>
+          <rect x="23.4" y="27.8" width="1.9" height="6.6" rx=".7" fill="url(#${p}-db)" stroke="#ffffff" stroke-opacity=".65" stroke-width=".45"/>
+          <rect x="25.6" y="26.4" width="2.1" height="9.4" rx=".8" fill="url(#${p}-db)" stroke="#ffffff" stroke-opacity=".75" stroke-width=".45"/>
+          <rect x="36.3" y="26.4" width="2.1" height="9.4" rx=".8" fill="url(#${p}-db)" stroke="#ffffff" stroke-opacity=".75" stroke-width=".45"/>
+          <rect x="38.7" y="27.8" width="1.9" height="6.6" rx=".7" fill="url(#${p}-db)" stroke="#ffffff" stroke-opacity=".65" stroke-width=".45"/>
+        </g>
+        <g transform="rotate(45 32 31.1)">
+          <rect x="23" y="30.1" width="18" height="2" rx=".9" fill="url(#${p}-db)"/>
+          <rect x="23.4" y="27.8" width="1.9" height="6.6" rx=".7" fill="url(#${p}-db)" stroke="#ffffff" stroke-opacity=".65" stroke-width=".45"/>
+          <rect x="25.6" y="26.4" width="2.1" height="9.4" rx=".8" fill="url(#${p}-db)" stroke="#ffffff" stroke-opacity=".75" stroke-width=".45"/>
+          <rect x="36.3" y="26.4" width="2.1" height="9.4" rx=".8" fill="url(#${p}-db)" stroke="#ffffff" stroke-opacity=".75" stroke-width=".45"/>
+          <rect x="38.7" y="27.8" width="1.9" height="6.6" rx=".7" fill="url(#${p}-db)" stroke="#ffffff" stroke-opacity=".65" stroke-width=".45"/>
+        </g>
       </svg>`;
     }
     if(idx===3){
       return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="${p}-w" x1="5" y1="15" x2="59" y2="44" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-w" x1="3.5" y1="15" x2="60.5" y2="44" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#f3e8ff"/><stop offset="48%" stop-color="#a855f7"/><stop offset="100%" stop-color="#581c87"/>
           </linearGradient>
-          <linearGradient id="${p}-f" x1="15" y1="10" x2="49" y2="57" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-f" x1="14" y1="9.5" x2="50" y2="57.5" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#f3e8ff"/><stop offset="46%" stop-color="#a855f7"/><stop offset="100%" stop-color="#4c1d95"/>
           </linearGradient>
-          <linearGradient id="${p}-c" x1="20" y1="14" x2="44" y2="52" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-c" x1="18" y1="13.5" x2="46" y2="53.5" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#1f0d38"/><stop offset="100%" stop-color="#0b0416"/>
           </linearGradient>
-          <linearGradient id="${p}-h" x1="23" y1="18" x2="41" y2="44" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#d8b4fe"/><stop offset="100%" stop-color="#7e22ce"/>
+          <linearGradient id="${p}-at" x1="25" y1="20" x2="39" y2="43" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#e9d5ff"/><stop offset="100%" stop-color="#a855f7"/>
           </linearGradient>
         </defs>
-        <path d="M16 23.5 L4.5 15 L8.5 24 L16.5 28 Z M15 29.5 L6 24.5 L9.5 31.5 L16 34 Z M15.5 36 L8 33.5 L11.5 39.5 L17 40 Z" fill="url(#${p}-w)" stroke="#e9d5ff" stroke-opacity=".6" stroke-width=".8" stroke-linejoin="round"/>
-        <path d="M48 23.5 L59.5 15 L55.5 24 L47.5 28 Z M49 29.5 L58 24.5 L54.5 31.5 L48 34 Z M48.5 36 L56 33.5 L52.5 39.5 L47 40 Z" fill="url(#${p}-w)" stroke="#e9d5ff" stroke-opacity=".6" stroke-width=".8" stroke-linejoin="round"/>
-        <path d="M32 10.5 L49 17.5 V31.5 C49 43.5 41 52 32 57 C23 52 15 43.5 15 31.5 V17.5 Z" fill="url(#${p}-f)" stroke="#e9d5ff" stroke-opacity=".8" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M32 14.5 L44.8 20 V31.5 C44.8 41 38.6 47.8 32 52 C25.4 47.8 19.2 41 19.2 31.5 V20 Z" fill="url(#${p}-c)" stroke="#c084fc" stroke-opacity=".55" stroke-width="1"/>
-        <path d="M32 17.5 L34.5 21 C38 22 40.5 25 40.5 29 L39 30.8 H34.2 V28.5 H29.8 V30.8 H25 L23.5 29 C23.5 25 26 22 29.5 21 Z" fill="url(#${p}-h)" stroke="#f3e8ff" stroke-opacity=".75" stroke-width=".8" stroke-linejoin="round"/>
-        <path d="M23.5 31.2 L29.8 32.8 V43.5 L24.5 38.5 Z M40.5 31.2 L34.2 32.8 V43.5 L39.5 38.5 Z" fill="url(#${p}-h)" stroke="#f3e8ff" stroke-opacity=".65" stroke-width=".8" stroke-linejoin="round"/>
+        <path d="M14.5 23.5 L3 15 L7 24 L15 28 Z M13.8 29.5 L4.5 24.5 L8 31.5 L14.5 34 Z M14.2 36 L6.5 33.5 L10 39.5 L15.8 40 Z" fill="url(#${p}-w)" stroke="#e9d5ff" stroke-opacity=".6" stroke-width=".75" stroke-linejoin="round"/>
+        <path d="M49.5 23.5 L61 15 L57 24 L49 28 Z M50.2 29.5 L59.5 24.5 L56 31.5 L49.5 34 Z M49.8 36 L57.5 33.5 L54 39.5 L48.2 40 Z" fill="url(#${p}-w)" stroke="#e9d5ff" stroke-opacity=".6" stroke-width=".75" stroke-linejoin="round"/>
+        <path d="M32 9.5 L50.5 16.8 V31.5 C50.5 43.8 41.8 52.5 32 57.5 C22.2 52.5 13.5 43.8 13.5 31.5 V16.8 Z" fill="url(#${p}-f)" stroke="#e9d5ff" stroke-opacity=".8" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M32 13.5 L46.6 19.4 V31.5 C46.6 41.5 39.4 48.6 32 52.8 C24.6 48.6 17.4 41.5 17.4 31.5 V19.4 Z" fill="url(#${p}-c)" stroke="#c084fc" stroke-opacity=".55" stroke-width=".95"/>
+        <path d="M27.8 45.2 C23.6 42.4 21.8 37.4 22 31.4 C22.2 27.4 23.4 24.2 25 22.4" stroke="#c084fc" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
+        <path d="M36.2 45.2 C40.4 42.4 42.2 37.4 42 31.4 C41.8 27.4 40.6 24.2 39 22.4" stroke="#c084fc" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
+        <path d="M22.6 38.4 L24.5 37.1 M22.1 34.2 L24.2 33.2 M22.3 30 L24.4 29.3 M23.2 25.9 L25.2 25.6" stroke="#e9d5ff" stroke-opacity=".75" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M41.4 38.4 L39.5 37.1 M41.9 34.2 L39.8 33.2 M41.7 30 L39.6 29.3 M40.8 25.9 L38.8 25.6" stroke="#e9d5ff" stroke-opacity=".75" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="32" cy="38.2" r="1.9" fill="url(#${p}-at)"/>
+        <path d="M30 20.8 L30.5 28.4 L28.8 33.4 L28.5 41.8 M34 20.8 L33.5 28.4 L35.2 33.4 L35.5 41.8" stroke="url(#${p}-at)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M29.2 33.4 L30.6 28 H33.4 L34.8 33.4 Z" fill="url(#${p}-at)"/>
+        <path d="M27 42 H29.8 M34.2 42 H37" stroke="#f3e8ff" stroke-width="1.35" stroke-linecap="round"/>
       </svg>`;
     }
     if(idx===4){
       return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="${p}-w" x1="4" y1="14" x2="60" y2="44" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-w" x1="3" y1="14" x2="61" y2="44" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#ecfeff"/><stop offset="48%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0e7490"/>
           </linearGradient>
-          <linearGradient id="${p}-f" x1="14" y1="10" x2="50" y2="57" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-f" x1="13.5" y1="9" x2="50.5" y2="57.5" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#f8fafc"/><stop offset="45%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#155e75"/>
           </linearGradient>
-          <linearGradient id="${p}-c" x1="18" y1="14" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-c" x1="17.5" y1="13" x2="46.5" y2="53" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#0b2530"/><stop offset="100%" stop-color="#040e14"/>
           </linearGradient>
-          <linearGradient id="${p}-bb" x1="20" y1="25" x2="44" y2="39" gradientUnits="userSpaceOnUse">
+          <linearGradient id="${p}-bb" x1="21" y1="24" x2="43" y2="39" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#a5f3fc"/><stop offset="100%" stop-color="#0891b2"/>
           </linearGradient>
         </defs>
-        <path d="M15.5 23 L4 14.5 L8 23.5 L16 27.5 Z M14.5 29 L5.5 24 L9 31 L15.5 33.5 Z M15 35.5 L7.5 33 L11 39 L16.5 39.5 Z" fill="url(#${p}-w)" stroke="#cffafe" stroke-opacity=".65" stroke-width=".8" stroke-linejoin="round"/>
-        <path d="M48.5 23 L60 14.5 L56 23.5 L48 27.5 Z M49.5 29 L58.5 24 L55 31 L48.5 33.5 Z M49 35.5 L56.5 33 L53 39 L47.5 39.5 Z" fill="url(#${p}-w)" stroke="#cffafe" stroke-opacity=".65" stroke-width=".8" stroke-linejoin="round"/>
-        <path d="M32 10 L50 17 V31 C50 43 41.5 51.5 32 57 C22.5 51.5 14 43 14 31 V17 Z" fill="url(#${p}-f)" stroke="#cffafe" stroke-opacity=".85" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M32 14.2 L45.5 19.6 V31 C45.5 40.6 39 47.4 32 51.8 C25 47.4 18.5 40.6 18.5 31 V19.6 Z" fill="url(#${p}-c)" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1"/>
-        <rect x="20" y="30.6" width="24" height="2.8" rx="1.2" fill="url(#${p}-bb)"/>
-        <rect x="21" y="27" width="2.2" height="10" rx="1" fill="url(#${p}-bb)" stroke="#ecfeff" stroke-opacity=".7" stroke-width=".6"/>
-        <rect x="23.5" y="25" width="2.5" height="14" rx="1.1" fill="url(#${p}-bb)" stroke="#ecfeff" stroke-opacity=".8" stroke-width=".6"/>
-        <rect x="38" y="25" width="2.5" height="14" rx="1.1" fill="url(#${p}-bb)" stroke="#ecfeff" stroke-opacity=".8" stroke-width=".6"/>
-        <rect x="40.8" y="27" width="2.2" height="10" rx="1" fill="url(#${p}-bb)" stroke="#ecfeff" stroke-opacity=".7" stroke-width=".6"/>
+        <path d="M14.5 23 L3 14.5 L7 23.5 L15 27.5 Z M13.5 29 L4.5 24 L8 31 L14.5 33.5 Z M14 35.5 L6.5 33 L10 39 L15.5 39.5 Z" fill="url(#${p}-w)" stroke="#cffafe" stroke-opacity=".65" stroke-width=".75" stroke-linejoin="round"/>
+        <path d="M49.5 23 L61 14.5 L57 23.5 L49 27.5 Z M50.5 29 L59.5 24 L56 31 L49.5 33.5 Z M50 35.5 L57.5 33 L54 39 L48.5 39.5 Z" fill="url(#${p}-w)" stroke="#cffafe" stroke-opacity=".65" stroke-width=".75" stroke-linejoin="round"/>
+        <path d="M32 9 L51 16.5 V31 C51 43.5 42 52 32 57.5 C22 52 13 43.5 13 31 V16.5 Z" fill="url(#${p}-f)" stroke="#cffafe" stroke-opacity=".85" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M32 13.2 L47 19.2 V31 C47 41.2 39.8 48.2 32 52.6 C24.2 48.2 17 41.2 17 31 V19.2 Z" fill="url(#${p}-c)" stroke="#22d3ee" stroke-opacity=".6" stroke-width=".95"/>
+        <path d="M21 32.5 H25.4 L27.6 26.2 L30.8 38.2 L34 22.8 L37 35.6 L39 32.5 H43" stroke="#22d3ee" stroke-opacity=".85" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="21.5" y="30.9" width="21" height="2.2" rx="1" fill="url(#${p}-bb)"/>
+        <rect x="22.2" y="27.7" width="1.9" height="8.6" rx=".8" fill="url(#${p}-bb)" stroke="#ecfeff" stroke-opacity=".75" stroke-width=".5"/>
+        <rect x="24.5" y="25.5" width="2.4" height="13" rx="1" fill="url(#${p}-bb)" stroke="#ecfeff" stroke-opacity=".85" stroke-width=".5"/>
+        <rect x="37.1" y="25.5" width="2.4" height="13" rx="1" fill="url(#${p}-bb)" stroke="#ecfeff" stroke-opacity=".85" stroke-width=".5"/>
+        <rect x="39.9" y="27.7" width="1.9" height="8.6" rx=".8" fill="url(#${p}-bb)" stroke="#ecfeff" stroke-opacity=".75" stroke-width=".5"/>
       </svg>`;
     }
     return `<svg class="rank-emblem${aura}" ${sz} viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="${p}-w" x1="4" y1="16" x2="60" y2="46" gradientUnits="userSpaceOnUse">
+        <linearGradient id="${p}-w" x1="3" y1="16" x2="61" y2="46" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#fef9c3"/><stop offset="48%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
         </linearGradient>
-        <linearGradient id="${p}-au" x1="15" y1="7" x2="49" y2="58" gradientUnits="userSpaceOnUse">
+        <linearGradient id="${p}-au" x1="14" y1="6.5" x2="50" y2="58.5" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
         </linearGradient>
-        <linearGradient id="${p}-c" x1="19" y1="19" x2="45" y2="54" gradientUnits="userSpaceOnUse">
+        <linearGradient id="${p}-c" x1="18" y1="19" x2="46" y2="55" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stop-color="#291804"/><stop offset="100%" stop-color="#110901"/>
         </linearGradient>
-        <linearGradient id="${p}-st" x1="22" y1="24" x2="42" y2="44" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/>
+        <linearGradient id="${p}-st" x1="24" y1="26" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff"/><stop offset="42%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/>
         </linearGradient>
       </defs>
-      <path d="M16 25 L4.5 17 L8.5 25.5 L16.5 29 Z M15 31 L6 26.5 L9.5 33 L16 35.5 Z M15.5 37 L8 35 L11.5 41 L17 41.5 Z" fill="url(#${p}-w)" stroke="#fef08a" stroke-opacity=".65" stroke-width=".8" stroke-linejoin="round"/>
-      <path d="M48 25 L59.5 17 L55.5 25.5 L47.5 29 Z M49 31 L58 26.5 L54.5 33 L48 35.5 Z M48.5 37 L56 35 L52.5 41 L47 41.5 Z" fill="url(#${p}-w)" stroke="#fef08a" stroke-opacity=".65" stroke-width=".8" stroke-linejoin="round"/>
-      <path d="M22.5 16.5 L20.5 9.5 L26.8 13 L32 7 L37.2 13 L43.5 9.5 L41.5 16.5 Z" fill="url(#${p}-au)" stroke="#fef9c3" stroke-opacity=".85" stroke-width="1" stroke-linejoin="round"/>
-      <circle cx="20.2" cy="9" r="1.4" fill="#fef9c3"/><circle cx="32" cy="6.5" r="1.6" fill="#ffffff"/><circle cx="43.8" cy="9" r="1.4" fill="#fef9c3"/>
-      <path d="M32 16 L49 21.5 V34 C49 45 41 53 32 57.5 C23 53 15 45 15 34 V21.5 Z" fill="url(#${p}-au)" stroke="#fef9c3" stroke-opacity=".85" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M32 20 L44.8 24.2 V34 C44.8 42.6 38.6 49 32 53 C25.4 49 19.2 42.6 19.2 34 V24.2 Z" fill="url(#${p}-c)" stroke="#f59e0b" stroke-opacity=".55" stroke-width="1"/>
-      <path d="M32 24.2 L34.7 30.6 L41.6 31.2 L36.3 35.8 L37.9 42.6 L32 39 L26.1 42.6 L27.7 35.8 L22.4 31.2 L29.3 30.6 Z" fill="url(#${p}-st)" stroke="#fef9c3" stroke-opacity=".85" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="M14.5 25 L3.5 17 L7.5 25.5 L15 29 Z M13.8 31 L4.5 26.5 L8.5 33 L14.5 35.5 Z M14.2 37 L6.5 35 L10 41 L15.8 41.5 Z" fill="url(#${p}-w)" stroke="#fef08a" stroke-opacity=".65" stroke-width=".75" stroke-linejoin="round"/>
+      <path d="M49.5 25 L60.5 17 L56.5 25.5 L49 29 Z M50.2 31 L59.5 26.5 L55.5 33 L49.5 35.5 Z M49.8 37 L57.5 35 L54 41 L48.2 41.5 Z" fill="url(#${p}-w)" stroke="#fef08a" stroke-opacity=".65" stroke-width=".75" stroke-linejoin="round"/>
+      <path d="M23 16 L21 9.5 L27 12.8 L32 7.2 L37 12.8 L43 9.5 L41 16 Z" fill="url(#${p}-au)" stroke="#fef9c3" stroke-opacity=".85" stroke-width=".95" stroke-linejoin="round"/>
+      <circle cx="20.7" cy="9" r="1.25" fill="#fef9c3"/><circle cx="32" cy="6.6" r="1.45" fill="#ffffff"/><circle cx="43.3" cy="9" r="1.25" fill="#fef9c3"/>
+      <path d="M32 15.5 L50.5 21 V34 C50.5 45.2 41.8 53.5 32 58 C22.2 53.5 13.5 45.2 13.5 34 V21 Z" fill="url(#${p}-au)" stroke="#fef9c3" stroke-opacity=".85" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M32 19.5 L46.4 23.8 V34 C46.4 43 39.4 49.5 32 53.6 C24.6 49.5 17.6 43 17.6 34 V23.8 Z" fill="url(#${p}-c)" stroke="#f59e0b" stroke-opacity=".55" stroke-width=".95"/>
+      <g transform="rotate(-38 32 34.6)" opacity=".74">
+        <rect x="22.5" y="33.8" width="19" height="1.7" rx=".8" fill="url(#${p}-au)"/>
+        <rect x="23.2" y="31.2" width="1.9" height="6.8" rx=".7" fill="url(#${p}-au)"/>
+        <rect x="38.9" y="31.2" width="1.9" height="6.8" rx=".7" fill="url(#${p}-au)"/>
+      </g>
+      <g transform="rotate(38 32 34.6)" opacity=".74">
+        <path d="M30.2 29.8 C29.6 28.4 30.2 27.4 32 27.4 C33.8 27.4 34.4 28.4 33.8 29.8" stroke="#fef08a" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="32" cy="32.8" r="3.4" fill="url(#${p}-au)"/>
+      </g>
+      <path d="M32 26.8 L34.1 31.8 L39.5 32.3 L35.3 35.8 L36.6 41.2 L32 38.3 L27.4 41.2 L28.7 35.8 L24.5 32.3 L29.9 31.8 Z" fill="url(#${p}-st)" stroke="#fef9c3" stroke-opacity=".9" stroke-width=".75" stroke-linejoin="round"/>
     </svg>`;
   }
 
@@ -2996,7 +3113,7 @@ const GamificationEngine=(()=>{
           </span>
         </div>
         <button type="button" class="gam-rank-btn" data-rankmodal="1" aria-label="Ränge und Wappen anzeigen">
-          <span class="gam-rank-ico">${getRankBadgeSVG(rank.idx,34,'bar')}</span>
+          <span class="gam-rank-ico">${getRankBadgeSVG(rank.idx,44,'bar')}</span>
           <span class="gam-rank-meta">
             <span class="gam-lvl">Lv. ${lv.level}</span>
             <span class="gam-rank-badge"><i class="gam-rank-dot"></i>${esc(rank.name)}</span>
@@ -3009,6 +3126,44 @@ const GamificationEngine=(()=>{
         </div>
         <span class="gam-xp-txt">${lv.currentXp} / ${lv.nextXp} XP</span>
       </div>`;
+  }
+
+  function getTrainedDaySet(state){
+    const set=new Set();
+    if(state&&state.streak&&Array.isArray(state.streak.activeDays)){
+      state.streak.activeDays.forEach(k=>{if(k)set.add(String(k));});
+    }
+    if(state&&state.streak&&state.streak.lastWorkoutDay){
+      set.add(String(state.streak.lastWorkoutDay));
+    }
+    if(state&&Array.isArray(state.history)){
+      state.history.forEach(h=>{if(h&&h.at)set.add(localDayKey(new Date(h.at).getTime()));});
+    }
+    return set;
+  }
+
+  function renderWeekStrip(state,now=Date.now()){
+    const d=new Date(now);
+    const dayIdx=(d.getDay()+6)%7;
+    const mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dayIdx);
+    const lbls=['M','D','M','D','F','S','S'];
+    const names=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+    const trained=getTrainedDaySet(state);
+    const todayKey=localDayKey(now);
+    const chk='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>';
+    return `<div class="ath-week" aria-label="Wochen-Tracker Montag bis Sonntag">${lbls.map((lbl,i)=>{
+      const cur=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i);
+      const key=localDayKey(cur.getTime());
+      const isDone=trained.has(key);
+      const isToday=key===todayKey;
+      const isFuture=i>dayIdx;
+      const cls=[isDone?'done':'',isToday?'today':'',isFuture&&!isDone?'future':''].filter(Boolean).join(' ');
+      const stateTxt=isDone?'Trainiert':(isToday?'Heute':'Offen');
+      return `<div class="ath-day ${cls}" title="${names[i]}: ${stateTxt}">
+        <span class="ath-day-lbl">${lbl}</span>
+        <span class="ath-day-dot">${isDone?chk:''}</span>
+      </div>`;
+    }).join('')}</div>`;
   }
 
   function renderAthleteCard(){
@@ -3025,11 +3180,12 @@ const GamificationEngine=(()=>{
       :`<b>Alle Ränge</b> freigeschaltet`;
     const streakTxt=`${sv.active} ${sv.active===1?'Tag':'Tage'} Streak`;
     const shields=[0,1].map(i=>`<span class="ath-fr ${i<sv.freezes?'on':''}" title="Streak Freeze">${SHIELD_SVG}</span>`).join('');
+    const weekHtml=renderWeekStrip(state);
     el.style.setProperty('--rank-c',rank.color);
     el.innerHTML=`
       <button type="button" class="ath-card" data-rankmodal="1" aria-label="Athleten-Status: ${esc(rank.name)}, Level ${lv.level}, ${streakTxt}. Tippen für alle Ränge">
         <div class="ath-main">
-          <div class="ath-emblem">${getRankBadgeSVG(rank.idx,76,'ath')}</div>
+          <div class="ath-emblem">${getRankBadgeSVG(rank.idx,92,'ath')}</div>
           <div class="ath-mid">
             <div class="ath-top">
               <span class="ath-rank">${esc(rank.name)}</span>
@@ -3045,14 +3201,17 @@ const GamificationEngine=(()=>{
           </div>
         </div>
         <div class="ath-foot">
-          <div class="ath-foot-l">
-            <span class="ath-streak ${sv.status}" title="${esc(sv.note)}">
-              ${FLAME_SVG}
-              <span>${streakTxt}</span>
-            </span>
-            <div class="ath-freezes" title="Verfügbare Streak Freezes">${shields}</div>
+          ${weekHtml}
+          <div class="ath-foot-meta">
+            <div class="ath-foot-l">
+              <span class="ath-streak ${sv.status}" title="${esc(sv.note)}">
+                ${FLAME_SVG}
+                <span>${streakTxt}</span>
+              </span>
+              <div class="ath-freezes" title="Verfügbare Streak Freezes">${shields}</div>
+            </div>
+            <span class="ath-foot-r">${hintHtml} ›</span>
           </div>
-          <span class="ath-foot-r">${hintHtml} ›</span>
         </div>
       </button>`;
   }
@@ -3073,7 +3232,7 @@ const GamificationEngine=(()=>{
       const rangeTxt=r.max===Infinity?`Level ${r.min}+`:`Level ${r.min}–${r.max}`;
       const tagTxt=isCur?'Aktuell':(isUnlocked?'Erreicht':`Ab Lv. ${r.min}`);
       return `<div class="rank-gal-item ${cls}" style="--rc:${r.color}">
-        <div class="rank-gal-emblem">${getRankBadgeSVG(r.idx,50,'gal',isUnlocked)}</div>
+        <div class="rank-gal-emblem">${getRankBadgeSVG(r.idx,58,'gal',isUnlocked)}</div>
         <span class="rank-gal-sep" aria-hidden="true"></span>
         <div class="rank-gal-info">
           <div class="rank-gal-name">${esc(r.name)}</div>
@@ -3133,7 +3292,7 @@ const GamificationEngine=(()=>{
     const startPct=res.leveledUp?0:prev.pct;
     const showBadgeHead=res.rankUp||res.leveledUp;
     const headIco=showBadgeHead
-      ?`<div class="gam-mico rankup">${getRankBadgeSVG(rank.idx,64,'mod')}</div>`
+      ?`<div class="gam-mico rankup">${getRankBadgeSVG(rank.idx,100,'mod')}</div>`
       :`<div class="gam-mico">${TROPHY_SVG}</div>`;
     const headTitle=res.rankUp
       ?'Neuer Rang freigeschaltet!'
@@ -3153,7 +3312,7 @@ const GamificationEngine=(()=>{
       <div class="gam-card">
         <div class="gam-prog-head">
           <span class="gam-lvl">Level ${lv.level}</span>
-          <span class="gam-prog-rank">${getRankBadgeSVG(rank.idx,22,'modb',false)}<span class="gam-rank-badge"><i class="gam-rank-dot"></i>${esc(rank.name)}</span></span>
+          <span class="gam-prog-rank">${getRankBadgeSVG(rank.idx,26,'modb',false)}<span class="gam-rank-badge"><i class="gam-rank-dot"></i>${esc(rank.name)}</span></span>
         </div>
         <div class="gam-prog-track"><div class="gam-prog-fill" id="gam-mfill" style="width:${startPct}%"></div></div>
         <div class="gam-prog-foot">
@@ -3530,7 +3689,7 @@ function preview(k){
 if(!VOICE_DISABLED)try{speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#v-set').hidden)renderSet();});}catch(e){}
 
 const THEMES=[['dark','Dunkel'],['light','Hell'],['auto','Auto']],NUMS=[['bold','Fett'],['thin','Digital'],['mono','Mono']],RATES=[[.9,'Langsam'],[1.05,'Normal'],[1.25,'Schnell']],PREPS=[0,5,10,15,20,30];
-const APP_VERSION='v0.1.6',APP_DATE='14.12.2026',APP_AUTHOR='Oliver';
+const APP_VERSION='v0.1.8',APP_DATE='14.12.2026',APP_AUTHOR='Oliver';
 
 function infoHtml(){
   const ic=($('#apple-icon')||{}).href||'';
@@ -3572,7 +3731,7 @@ function guideHtml(){
         <div class="granks">
           ${ranks.map(r=>{
             const lvlTxt=r.max===Infinity?`Lv. ${r.min}+`:`Lv. ${r.min}–${r.max}`;
-            return `<div class="grank"><span class="grank-l">${GamificationEngine.getRankBadgeSVG(r.idx,20,'gde',false)}${esc(r.name)}</span><small>${lvlTxt}</small></div>`;
+            return `<div class="grank"><span class="grank-l">${GamificationEngine.getRankBadgeSVG(r.idx,26,'gde',false)}${esc(r.name)}</span><small>${lvlTxt}</small></div>`;
           }).join('')}
         </div>
       </div>
