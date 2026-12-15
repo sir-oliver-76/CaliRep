@@ -1044,7 +1044,7 @@ button.wdel svg{width:16px;height:16px}
 #run{
   position:fixed;inset:0;z-index:10020;
   height:100dvh;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;
   padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));
   color:#fff;background:#111;text-align:center;
   overscroll-behavior:none;
@@ -1055,30 +1055,107 @@ button.wdel svg{width:16px;height:16px}
 #run.rest{--pc:var(--c-rest,#F43F5E);--pglow:rgba(244,63,94,.15);background:linear-gradient(180deg,color-mix(in srgb,var(--c-rest,#F43F5E) 85%,#000),var(--c-rest,#F43F5E));color:var(--t-rest,#fff)}
 #run.done{--pc:var(--acc);--pglow:color-mix(in srgb,var(--acc) 15%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 76%,#000),var(--acc));color:var(--on)}
 
+.run-head{
+  width:100%;max-width:720px;
+  height:clamp(80px,13.5vh,108px);
+  min-height:clamp(80px,13.5vh,108px);
+  max-height:clamp(80px,13.5vh,108px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex-shrink:0;
+  overflow:hidden;
+}
 #lab{
-  display:inline-block;
-  padding:6px 16px;
+  display:inline-flex;align-items:center;justify-content:center;
+  height:clamp(28px,4.5vh,38px);
+  min-height:clamp(28px,4.5vh,38px);
+  max-height:clamp(28px,4.5vh,38px);
+  padding:0 16px;
   border-radius:999px;
   background:rgba(0,0,0,.25);
-  font-size:min(5.2vw,3.4vh);
+  font-size:clamp(.88rem,min(4.8vw,2.9vh),1.25rem);
   font-weight:800;
   letter-spacing:.14em;
+  line-height:1;
+  white-space:nowrap;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  flex-shrink:0;
 }
-#ex{font-size:min(10vw,7.5vh);font-weight:900;line-height:1.08;margin-top:8px;overflow-wrap:anywhere}
-#tw{display:contents}
+#ex{
+  width:100%;
+  height:clamp(42px,7.2vh,58px);
+  min-height:clamp(42px,7.2vh,58px);
+  max-height:clamp(42px,7.2vh,58px);
+  line-height:clamp(42px,7.2vh,58px);
+  margin-top:6px;
+  font-size:clamp(1.25rem,min(8.6vw,6vh),3rem);
+  font-weight:900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  flex-shrink:0;
+}
+#tw{
+  display:grid;place-items:center;
+  width:100%;
+  height:min(76vw,38vh);
+  min-height:min(76vw,38vh);
+  max-height:min(76vw,38vh);
+  flex-shrink:0;
+}
 #ring{display:none;overflow:visible}
 #ring circle{fill:none;stroke-width:3.5}
 #ring .rb{stroke:rgba(255,255,255,.22)}
 #rf{stroke:var(--ringc,#fff);stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:0}
-#time{font-family:var(--font);font-size:min(30vw,34vh);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+#time{font-family:var(--font);font-size:min(30vw,30vh);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 [data-num=thin] #time{font-family:var(--font);font-weight:300;letter-spacing:.04em}
 [data-num=mono] #time{font-family:var(--font);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.06em}
 
-#info{font-size:min(5.2vw,3.6vh);font-weight:700}
-#nx{font-size:min(5.2vw,3.6vh);min-height:1.2em;opacity:.92}
-#nx.em{font-size:min(7.5vw,5.2vh);font-weight:900}
-#tot{font-size:min(3.8vw,2.5vh);opacity:.82;margin-top:2px}
-#bar{display:flex;gap:3px;width:100%;max-width:720px;height:12px;margin:8px auto 0}
+.run-meta{
+  width:100%;max-width:720px;
+  height:clamp(102px,16.5vh,134px);
+  min-height:clamp(102px,16.5vh,134px);
+  max-height:clamp(102px,16.5vh,134px);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  flex-shrink:0;
+  overflow:hidden;
+}
+#info{
+  width:100%;
+  height:clamp(24px,4vh,34px);
+  min-height:clamp(24px,4vh,34px);
+  max-height:clamp(24px,4vh,34px);
+  line-height:clamp(24px,4vh,34px);
+  font-size:clamp(.95rem,min(4.8vw,3.1vh),1.4rem);
+  font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  flex-shrink:0;
+}
+#nx{
+  width:100%;
+  height:clamp(32px,5.6vh,46px);
+  min-height:clamp(32px,5.6vh,46px);
+  max-height:clamp(32px,5.6vh,46px);
+  line-height:clamp(32px,5.6vh,46px);
+  font-size:clamp(.95rem,min(4.8vw,3.1vh),1.4rem);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  opacity:.92;
+  flex-shrink:0;
+}
+#nx.em{font-size:clamp(1.05rem,min(6.4vw,4.2vh),1.95rem);font-weight:900}
+#tot{
+  width:100%;
+  height:clamp(20px,3.2vh,28px);
+  min-height:clamp(20px,3.2vh,28px);
+  max-height:clamp(20px,3.2vh,28px);
+  line-height:clamp(20px,3.2vh,28px);
+  font-size:clamp(.82rem,min(3.6vw,2.3vh),1.1rem);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  opacity:.82;margin-top:2px;
+  flex-shrink:0;
+}
+#bar{display:flex;gap:3px;width:100%;max-width:720px;height:12px;min-height:12px;max-height:12px;margin:8px auto 0;flex-shrink:0}
 #bar u{display:block;min-width:3px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden;text-decoration:none}
 #bar u.rest{opacity:.6}
 #bar i{display:block;height:100%;width:0;background:currentColor}
@@ -1088,8 +1165,9 @@ button.wdel svg{width:16px;height:16px}
   font-size:min(6.2vw,3.4vh);font-weight:900;
   border:0;border-radius:16px;
   background:#ffffff;color:#111111;
+  flex-shrink:0;
 }
-.ctl{display:flex;gap:8px;width:100%;max-width:720px}
+.ctl{display:flex;gap:8px;width:100%;max-width:720px;flex-shrink:0}
 .ctl button{
   flex:1;padding:15px 4px;
   font-size:min(4.4vw,2.5vh);font-weight:800;
@@ -1119,21 +1197,25 @@ button.wdel svg{width:16px;height:16px}
 [data-layout=ring] #run{--ringc:var(--pc,#22C55E)}
 [data-layout=ring] #rf{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--pc,#22C55E) 42%,transparent))}
 [data-layout=ring] #lab{background:var(--pglow,color-mix(in srgb,var(--pc) 15%,transparent));border:1px solid color-mix(in srgb,var(--pc) 32%,transparent);color:var(--ringc)}
-[data-layout=ring] #tw{position:relative;display:grid;place-items:center;width:min(82vw,42vh);aspect-ratio:1}
+[data-layout=ring] #tw{position:relative;display:grid;place-items:center;width:min(76vw,38vh);height:min(76vw,38vh);min-height:min(76vw,38vh);max-height:min(76vw,38vh);aspect-ratio:1}
 [data-layout=ring] #ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-[data-layout=ring] #time{font-size:min(21vw,11.5vh);position:relative}
+[data-layout=ring] #time{font-size:min(20vw,11vh);position:relative}
 [data-layout=ring] .ctl button{border-radius:999px}
 
-[data-layout=combo] #tw{position:relative;display:grid;place-items:center;width:min(82vw,42vh);aspect-ratio:1}
+[data-layout=combo] #tw{position:relative;display:grid;place-items:center;width:min(76vw,38vh);height:min(76vw,38vh);min-height:min(76vw,38vh);max-height:min(76vw,38vh);aspect-ratio:1}
 [data-layout=combo] #ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 [data-layout=combo] #ring .rb{stroke:currentColor;stroke-opacity:.25}
 [data-layout=combo] #run{--ringc:currentColor}
-[data-layout=combo] #time{font-size:min(21vw,11.5vh);position:relative}
+[data-layout=combo] #time{font-size:min(20vw,11vh);position:relative}
 [data-layout=combo] .ctl button{border-radius:999px}
 
 @media (orientation:landscape) and (max-height:500px){
-  #time{font-size:min(24vw,42vh)}
-  #ex{font-size:7vh}
+  .run-head{height:58px;min-height:58px;max-height:58px}
+  #lab{height:24px;min-height:24px;max-height:24px;font-size:.82rem}
+  #ex{height:28px;min-height:28px;max-height:28px;line-height:28px;font-size:6.2vh;margin-top:4px}
+  #tw,[data-layout=ring] #tw,[data-layout=combo] #tw{height:38vh;min-height:38vh;max-height:38vh;width:38vh}
+  #time{font-size:min(22vw,34vh)}
+  .run-meta{height:76px;min-height:76px;max-height:76px}
   #tot{display:none}
   .ctl button{padding:10px}
 }
@@ -2287,7 +2369,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 <div id="toast"></div>
 
 <div id="run" hidden>
-  <div><div id="lab"></div><div id="ex"></div></div>
+  <div class="run-head"><div id="lab"></div><div id="ex"></div></div>
   <div id="tw">
     <svg id="ring" viewBox="0 0 100 100" aria-hidden="true">
       <circle class="rb" cx="50" cy="50" r="46"/>
@@ -2295,7 +2377,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
     </svg>
     <div id="time">0:00</div>
   </div>
-  <div style="width:100%">
+  <div class="run-meta">
     <div id="info"></div>
     <div id="nx"></div>
     <div id="tot"></div>
@@ -3084,10 +3166,10 @@ const GamificationEngine=(()=>{
         <circle cx="62" cy="29.5" r="4.8" fill="#bae6fd" fill-opacity=".46" stroke="#e0f2fe" stroke-width="1.9"/>
         <path d="M53.5 41.5 C54 37.5 57.2 36 62 36 C66.8 36 70 37.5 70.5 41.5 L68.2 51.5 H55.8 Z" fill="#93c5fd" fill-opacity=".38" stroke="#e0f2fe" stroke-width="1.9" stroke-linejoin="round"/>
         <path d="M55.8 51.5 L45.5 60.5 L49.2 70.5 M68.2 51.5 L78.5 60.5 L74.8 70.5" stroke="#e0f2fe" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M54 41.8 L57.2 55.2 M70 41.8 L66.8 55.2" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M56.2 58.2 C54.8 52.2 57.2 50 62 50 C66.8 50 69.2 52.2 67.8 58.2" stroke="#e0f2fe" stroke-width="2.8" stroke-linecap="round"/>
-        <circle cx="62" cy="66.5" r="10.4" fill="url(#${p}-kb)" stroke="#e0f2fe" stroke-width="2.1"/>
-        <path d="M56.5 62 A6.8 6.8 0 0 1 63 59.4" stroke="#ffffff" stroke-opacity=".88" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M54.5 41.8 L58 54.4 M69.5 41.8 L66 54.4" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M58.4 61.8 C57.2 56.2 58.6 54.2 62 54.2 C65.4 54.2 66.8 56.2 65.6 61.8" stroke="#e0f2fe" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M58.2 61.5 H65.8 C68.3 63.1 69.2 66.3 68.1 69.2 C67.3 71.1 66.1 72.5 64.9 73.2 H59.1 C57.9 72.5 56.7 71.1 55.9 69.2 C54.8 66.3 55.7 63.1 58.2 61.5 Z" fill="url(#${p}-kb)" stroke="#e0f2fe" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M58.3 65 A4.4 4.4 0 0 1 62.6 63" stroke="#ffffff" stroke-opacity=".88" stroke-width="1.35" stroke-linecap="round"/>
         <path d="M84.5 27 L77.8 36.5 H82.8 L80.2 44.8 L88.2 34.5 H83.2 Z" fill="#e0f2fe" fill-opacity=".86" stroke="#ffffff" stroke-width="1.05" stroke-linejoin="round"/>
       </svg>`;
     }
@@ -3852,6 +3934,19 @@ function playCompleteTone(){
 function playPhaseTone(){
   beep(1200,.4,cfg.snd);
 }
+function fitSingleLine(el){
+  if(!el)return;
+  el.style.fontSize='';
+  if(!el.textContent)return;
+  requestAnimationFrame(()=>{
+    if(!el||!el.clientWidth)return;
+    let sz=parseFloat(getComputedStyle(el).fontSize);
+    while(el.scrollWidth>el.clientWidth&&sz>12){
+      sz=Math.max(12,sz-1.5);
+      el.style.fontSize=sz+'px';
+    }
+  });
+}
 function startPhase(i){
   idx=i;const p=ph[i];
   $('#rf').style.strokeDashoffset=0;
@@ -3859,11 +3954,15 @@ function startPhase(i){
   end=performance.now()+p.d*1000;lastSec=null;
   $('#run').className=p.t;
   $('#lab').textContent=p.label;
-  $('#ex').textContent=p.ex||'';
+  const exEl=$('#ex');
+  exEl.textContent=p.ex||'';
+  fitSingleLine(exEl);
   $('#info').textContent=cfg.mode==='amrap'?`Runden: ${rounds}`:(p.info||'');
   const em=p.t!=='work';
-  $('#nx').className=em?'em':'';
-  $('#nx').textContent=p.nx?(p.t==='prep'?'Erste Übung: ':em?'Als Nächstes: ':'Danach: ')+p.nx:'';
+  const nxEl=$('#nx');
+  nxEl.className=em?'em':'';
+  nxEl.textContent=p.nx?(p.t==='prep'?'Erste Übung: ':em?'Als Nächstes: ':'Danach: ')+p.nx:'';
+  fitSingleLine(nxEl);
   let s;
   if(p.t==='prep')s='Mach dich bereit.'+(p.nx?' Erste Übung: '+p.nx:'');
   else if(p.t==='rest')s=(p.label==='SATZPAUSE'?'Satzpause':'Pause')+(p.nx?'. Als Nächstes: '+p.nx:'');
@@ -4389,7 +4488,7 @@ function preview(k){
 if(!VOICE_DISABLED)try{speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#v-set').hidden)renderSet();});}catch(e){}
 
 const THEMES=[['dark','Dunkel'],['light','Hell'],['auto','Auto']],NUMS=[['bold','Fett'],['thin','Digital'],['mono','Mono']],RATES=[[.9,'Langsam'],[1.05,'Normal'],[1.25,'Schnell']],PREPS=[0,5,10,15,20,30];
-const APP_VERSION='v0.9.2',APP_DATE='15.12.2026',APP_AUTHOR='Oliver';
+const APP_VERSION='v0.9.3',APP_DATE='15.12.2026',APP_AUTHOR='Oliver';
 
 function infoHtml(){
   const ic=($('#apple-icon')||{}).href||'';
@@ -4522,7 +4621,6 @@ function toggleSet(k){
   if(k==='intro')return;
   if(k==='beep'&&cfg.beep)preview(sndId());
 }
-$('#sback').onclick=()=>{if(sp.page==='main')closeSettings();else{sp.page='main';renderSet();window.scrollTo(0,0);}};
 /* Startanimation: 60 → 00 mit ablaufendem Icon-Ring & Untertitel, dann Explosion */
 (function(){
   const s=$('#splash');
