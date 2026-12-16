@@ -1,1 +1,52 @@
+name: Build Unsigned iOS IPA
 
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Abhängigkeiten installieren & Web-App bauen
+        run: |
+          npm install
+          npm install @capacitor/core @capacitor/cli @capacitor/ios @capacitor/haptics @capgo/capacitor-speech-synthesis
+          npm run build || (mkdir -p www && cp index.html www/index.html)
+
+      - name: Capacitor iOS-Projekt erzeugen & synchronisieren
+        run: |
+          npx cap add ios || true
+          npx cap sync ios
+
+      - name: Unsignierte iOS-App mit Xcode kompilieren
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Fertige .ipa-Datei verpacken
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r EMOM-Pro.ipa Payload
+
+      - name: EMOM-Pro.ipa als Download bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: EMOM-Pro-iOS
+          path: EMOM-Pro.ipa
