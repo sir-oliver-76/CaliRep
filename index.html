@@ -880,7 +880,10 @@ input[type=text]{
 .exh{font-weight:800;font-size:.9rem;margin-bottom:8px;letter-spacing:.03em}
 .sbtn{
   padding:12px 18px;font-size:.95rem;font-weight:800;
-  border-radius:13px;border:0;background:var(--acc);color:var(--on);
+  border-radius:13px;border:0;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 85%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 75%,#000));
+  color:var(--on);
+  box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 40%,transparent);
 }
 .wk-head{display:flex;flex-direction:column;gap:2px;padding:6px 4px 10px}
 .wk-title{font-weight:800;font-size:1.06rem;letter-spacing:.01em;color:var(--fg)}
@@ -1285,7 +1288,11 @@ button.wdel svg{width:16px;height:16px}
   background:var(--card);color:var(--mut);font-size:.82rem;font-weight:700;
 }
 .stabs button svg{width:20px;height:20px}
-.stabs button.on{background:var(--acc);color:var(--on)}
+.stabs button.on{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 85%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 75%,#000));
+  color:var(--on);
+  box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 40%,transparent);
+}
 .srow{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   width:100%;min-height:58px;padding:12px 14px;margin-bottom:6px;
@@ -1682,13 +1689,19 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   to{filter:drop-shadow(0 0 14px rgba(245,158,11,.82)) drop-shadow(0 0 24px rgba(254,240,138,.52))}
 }
 
-/* Unified Athlete Status Hero (Workouts Tab) – rahmenlos mit sanftem Akzent-Farbverlauf */
+/* Unified Athlete Status Hero (Workouts Tab) – rahmenlos mit dynamischem Stufen-Farbverlauf */
 #gam-athlete{
   margin:-10px -16px 14px;
   padding:20px 18px 16px;
   background:
-    radial-gradient(110% 90% at 18% 18%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 66%),
-    linear-gradient(180deg,color-mix(in srgb,var(--acc) 18%,transparent) 0%,color-mix(in srgb,var(--acc) 6%,transparent) 62%,transparent 100%);
+    radial-gradient(110% 90% at 18% 18%,color-mix(in srgb,var(--rank-c,var(--acc)) 30%,transparent),transparent 68%),
+    linear-gradient(180deg,color-mix(in srgb,var(--rank-c,var(--acc)) 22%,transparent) 0%,color-mix(in srgb,var(--rank-c,var(--acc)) 8%,transparent) 64%,transparent 100%);
+  transition:background .35s ease;
+}
+:root[data-theme="light"] #gam-athlete{
+  background:
+    radial-gradient(110% 90% at 18% 18%,color-mix(in srgb,var(--rank-c,var(--acc)) 22%,transparent),transparent 68%),
+    linear-gradient(180deg,color-mix(in srgb,var(--rank-c,var(--acc)) 14%,transparent) 0%,color-mix(in srgb,var(--rank-c,var(--acc)) 5%,transparent) 64%,transparent 100%);
 }
 .ath-card{
   width:100%;
@@ -1741,13 +1754,15 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   letter-spacing:.03em;
   line-height:1.05;
   text-transform:uppercase;
-  color:var(--acc);
+  color:color-mix(in srgb,var(--rank-c,var(--acc)) 88%,#fff);
+  text-shadow:0 1px 10px color-mix(in srgb,var(--rank-c,var(--acc)) 28%,transparent);
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
 }
 :root[data-theme="light"] .ath-rank{
-  color:color-mix(in srgb,var(--acc) 80%,#000);
+  color:color-mix(in srgb,var(--rank-c,var(--acc)) 72%,#000);
+  text-shadow:none;
 }
 .ath-lvl{
   font-size:.84rem;
@@ -1760,15 +1775,15 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 .ath-bar{
   height:9px;
   border-radius:999px;
-  background:color-mix(in srgb,var(--acc) 14%,color-mix(in srgb,var(--fg) 10%,transparent));
+  background:color-mix(in srgb,var(--rank-c,var(--acc)) 16%,color-mix(in srgb,var(--fg) 10%,transparent));
   overflow:hidden;
 }
 .ath-bar-fill{
   height:100%;
   width:0;
   border-radius:999px;
-  background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 76%,#ffffff));
-  box-shadow:0 0 12px color-mix(in srgb,var(--acc) 50%,transparent);
+  background:linear-gradient(90deg,var(--rank-c,var(--acc)),color-mix(in srgb,var(--rank-c,var(--acc)) 76%,#ffffff));
+  box-shadow:0 0 12px color-mix(in srgb,var(--rank-c,var(--acc)) 50%,transparent);
   transition:width .65s cubic-bezier(.22,1,.36,1);
 }
 .ath-sub{
@@ -1788,7 +1803,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   flex-wrap:wrap;
   gap:10px 12px;
   padding-top:12px;
-  border-top:1px solid color-mix(in srgb,var(--acc) 18%,transparent);
+  border-top:1px solid color-mix(in srgb,var(--rank-c,var(--acc)) 22%,transparent);
 }
 .ath-week{
   display:flex;
@@ -1815,11 +1830,11 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   opacity:1;
 }
 .ath-day.done .ath-day-lbl{
-  color:var(--acc);
+  color:color-mix(in srgb,var(--rank-c,var(--acc)) 88%,#fff);
   opacity:1;
 }
 :root[data-theme="light"] .ath-day.done .ath-day-lbl{
-  color:color-mix(in srgb,var(--acc) 80%,#000);
+  color:color-mix(in srgb,var(--rank-c,var(--acc)) 72%,#000);
 }
 .ath-day-dot{
   width:22px;
@@ -1833,10 +1848,10 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 .ath-day-dot svg{width:12px;height:12px;display:block}
 .ath-day.done .ath-day-dot{
-  background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 84%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 72%,#000));
-  border-color:color-mix(in srgb,var(--acc) 75%,#fff);
+  background:linear-gradient(145deg,var(--rank-c,var(--acc)),color-mix(in srgb,var(--rank-c,var(--acc)) 74%,#0b1020));
+  border-color:color-mix(in srgb,var(--rank-c,var(--acc)) 75%,#fff);
   color:#ffffff;
-  box-shadow:0 0 10px color-mix(in srgb,var(--acc) 48%,transparent);
+  box-shadow:0 0 10px color-mix(in srgb,var(--rank-c,var(--acc)) 46%,transparent);
 }
 .ath-day.today:not(.done) .ath-day-dot{
   background:color-mix(in srgb,var(--fg) 10%,transparent);
@@ -2749,6 +2764,12 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   <div id="v-work" hidden>
     <section id="gam-athlete" aria-label="Athleten-Status"></section>
 
+    <div class="wk-head">
+      <div class="wk-title">Deine Workouts</div>
+      <div class="wk-sub" id="wcount"></div>
+    </div>
+    <div id="wlist"></div>
+
     <section class="card">
       <div class="exh">Aktuelles Training speichern</div>
       <div class="row">
@@ -2756,12 +2777,6 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
         <button class="sbtn" id="wsave">Speichern</button>
       </div>
     </section>
-
-    <div class="wk-head">
-      <div class="wk-title">Deine Workouts</div>
-      <div class="wk-sub" id="wcount"></div>
-    </div>
-    <div id="wlist"></div>
 
     <button type="button" class="hist-entry-card" id="hist-open">
       <span class="hist-ico" aria-hidden="true">
@@ -2972,9 +2987,10 @@ const esc=s=>String(s).replace(/[&"<]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;'
 const names=()=>cfg.ex.map(s=>s.trim()).filter(Boolean);
 
 /* Homescreen Icon Generator (512x512 Canvas) */
-function makeAppIcon(){
+let _infoIconUrl='';
+function makeAppIconDataUrl(accent='#8b5cf6'){
   try{
-    const acc=cfg.acc||'#8b5cf6';
+    const acc=/^#[0-9a-f]{6}$/i.test(accent)?accent:'#8b5cf6';
     const c=document.createElement('canvas');
     c.width=512;c.height=512;
     const g=c.getContext('2d');
@@ -2984,11 +3000,16 @@ function makeAppIcon(){
     g.fillStyle=bg;
     g.fillRect(0,0,512,512);
 
-    const glow=g.createRadialGradient(256,220,20,256,220,230);
+    const glow=g.createRadialGradient(256,256,24,256,256,256);
     glow.addColorStop(0,acc+'66');
     glow.addColorStop(1,acc+'00');
     g.fillStyle=glow;
     g.fillRect(0,0,512,512);
+
+    g.save();
+    g.translate(256,256);
+    g.scale(1.14,1.14);
+    g.translate(-256,-226);
 
     g.lineWidth=18;
     g.strokeStyle='rgba(255,255,255,0.12)';
@@ -3019,12 +3040,19 @@ function makeAppIcon(){
     g.moveTo(266,248);g.lineTo(266,334);
     g.stroke();
 
-    g.fillStyle='#ffffff';
-    g.font='italic 900 72px system-ui, -apple-system, sans-serif';
-    g.textAlign='center';
-    g.fillText('EMOM',256,456);
+    g.restore();
 
-    const url=c.toDataURL('image/png');
+    return c.toDataURL('image/png');
+  }catch(e){return '';}
+}
+function getInfoIconUrl(){
+  if(!_infoIconUrl)_infoIconUrl=makeAppIconDataUrl('#8b5cf6');
+  return _infoIconUrl;
+}
+function makeAppIcon(){
+  try{
+    const url=makeAppIconDataUrl(cfg.acc||'#8b5cf6');
+    if(!url)return;
     const a=$('#apple-icon'),f=$('#fav-icon');
     if(a)a.href=url;
     if(f)f.href=url;
@@ -3327,10 +3355,38 @@ function render(){
   </div>`;
 
   h+='<button class="big" id="go"><span>▶</span><span>START</span></button>';
-  h+='<p class="tip">ⓘ Tipp: Bleib in Bewegung und nutze die Pausen aktiv!</p>';
+  h+=`<p class="tip">ⓘ Tipp: ${esc(pickWorkoutTip(false))}</p>`;
   $('#cfg').innerHTML=h;
   $('#go').onclick=startWorkout;
   save();
+}
+
+const WORKOUT_TIPS=[
+  'Bleib in Bewegung und nutze die Pausen aktiv!',
+  'Plane feste Rest Days ein – Erholung und Superkompensation machen dich stärker.',
+  'Saubere Technik geht immer vor Tempo – Qualität schlägt jede Hektik.',
+  'Starte nicht mit Vollgas in Runde 1 – wähle ein gleichmäßiges Pacing bis zum Schluss.',
+  'Halte in jeder Minute mindestens 15–20 Sekunden Pufferzeit zum Durchatmen frei.',
+  'Atme kontrolliert aus bei Belastung und halte deine Rumpfspannung stabil.',
+  'Wärme Gelenke und Schultern kurz auf, bevor du in intensive Sätze gehst.',
+  'Konstante Wiederholungszahlen in allen Runden bringen mehr als ein zu schneller Start.',
+  'Steigere Umfang oder Gewicht schrittweise von Woche zu Woche statt auf einmal.',
+  'Achte auch unter Ermüdung auf volle Bewegungsamplitude und saubere Ausführung.'
+];
+let lastTipIdx=-1,curTipIdx=-1;
+try{
+  const savedTip=parseInt(localStorage.getItem('emom-last-tip')||'-1',10);
+  if(Number.isInteger(savedTip)&&savedTip>=0&&savedTip<WORKOUT_TIPS.length)lastTipIdx=savedTip;
+}catch(e){}
+function pickWorkoutTip(forceChange=true){
+  if(!forceChange&&curTipIdx>=0&&curTipIdx<WORKOUT_TIPS.length)return WORKOUT_TIPS[curTipIdx];
+  if(WORKOUT_TIPS.length<=1){curTipIdx=0;return WORKOUT_TIPS[0]||'';}
+  let next;
+  do{next=Math.floor(Math.random()*WORKOUT_TIPS.length);}while(next===lastTipIdx);
+  lastTipIdx=next;
+  curTipIdx=next;
+  try{localStorage.setItem('emom-last-tip',String(next));}catch(e){}
+  return WORKOUT_TIPS[next];
 }
 
 function adj(k,d){
@@ -3445,7 +3501,7 @@ document.addEventListener('click',e=>{
   if(b.id==='sback'){triggerHaptic('medium');sp.page='main';renderSet();resetMainScroll();return;}
   const d=b.dataset;
   if(d.stoggle){triggerHaptic('tick');streakOpen=!streakOpen;renderStreak();}
-  else if(d.m){triggerHaptic('tick');if(cfg.mode!==d.m){activeWorkoutName='';if(d.m==='emom')cfg.emom=Object.assign({},DEF().emom);}cfg.mode=d.m;render();}
+  else if(d.m){triggerHaptic('tick');if(cfg.mode!==d.m){activeWorkoutName='';if(d.m==='emom')cfg.emom=Object.assign({},DEF().emom);}cfg.mode=d.m;pickWorkoutTip(true);render();}
   else if(d.k){triggerHaptic('medium');adj(d.k,+d.d);render();}
   else if(d.p){triggerHaptic('medium');cfg.rest.s=+d.p;render();}
   else if(d.x!==undefined){triggerHaptic('medium');cfg.ex.splice(+d.x,1);render();}
@@ -4374,7 +4430,8 @@ const GamificationEngine=(()=>{
     const state=load();
     const lv=calcLevelInfo(state.totalXp);
     const sv=getStreakView(state);
-    const rank=lv.rank;
+    const rankObj=(lv&&lv.rank)?lv.rank:RANKS[0];
+    const rankColor=(rankObj&&rankObj.color)?rankObj.color:'';
     const nextRank=getNextRank(lv.level);
     const lvDiff=nextRank?Math.max(1,nextRank.min-lv.level):0;
     const hintHtml=nextRank
@@ -4383,14 +4440,20 @@ const GamificationEngine=(()=>{
     const streakTxt=`${sv.active} ${sv.active===1?'Tag':'Tage'} Streak`;
     const shields=[0,1].map(i=>`<span class="ath-fr ${i<sv.freezes?'on':''}" title="Streak Freeze">${SHIELD_SVG}</span>`).join('');
     const weekHtml=renderWeekStrip(state);
-    el.style.setProperty('--rank-c',rank.color);
+    if(rankColor){
+      el.dataset.rank=String(rankObj.idx);
+      el.style.setProperty('--rank-c',rankColor);
+    }else{
+      delete el.dataset.rank;
+      el.style.removeProperty('--rank-c');
+    }
     el.innerHTML=`
-      <button type="button" class="ath-card" data-rankmodal="1" aria-label="Athleten-Status: ${esc(rank.name)}, Level ${lv.level}, ${streakTxt}. Tippen für alle Ränge">
+      <button type="button" class="ath-card" data-rankmodal="1" aria-label="Athleten-Status: ${esc(rankObj.name)}, Level ${lv.level}, ${streakTxt}. Tippen für alle Ränge">
         <div class="ath-main">
-          <div class="ath-emblem">${getRankBadgeSVG(rank.idx,92,'ath')}</div>
+          <div class="ath-emblem">${getRankBadgeSVG(rankObj.idx,92,'ath')}</div>
           <div class="ath-mid">
             <div class="ath-top">
-              <span class="ath-rank">${esc(rank.name)}</span>
+              <span class="ath-rank">${esc(rankObj.name)}</span>
               <span class="ath-lvl">Level ${lv.level}</span>
             </div>
             <div class="ath-bar" aria-label="XP-Fortschritt">
@@ -4828,6 +4891,7 @@ function stopAll(){
   try{speechSynthesis.cancel();}catch(e){}
   $('#run').hidden=true;$('#pause').style.display='';$('#skip').textContent='SKIP';$('#stop').textContent='STOPP';
   finished=false;
+  pickWorkoutTip(true);
   render();
 }
 function setPause(v){
@@ -4938,7 +5002,7 @@ $('#pclose').onclick=()=>{triggerHaptic('medium');closePick();};
 function showView(v){
   for(const k of ['train','work','set'])$('#v-'+k).hidden=k!==v;
   document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.view===v);b.setAttribute('aria-current',b.dataset.view===v?'page':'false');});
-  if(v==='train'){render();GamificationEngine.renderStatusBar();}
+  if(v==='train'){pickWorkoutTip(true);render();GamificationEngine.renderStatusBar();}
   if(v==='work'){GamificationEngine.renderAthleteCard();renderStreak();wRender();renderHistoryCount();}
   if(v==='set'){sp.page='main';renderSet();}
   resetMainScroll();
@@ -5842,10 +5906,10 @@ function preview(k){
 if(!VOICE_DISABLED)try{speechSynthesis.addEventListener('voiceschanged',()=>{if(!$('#v-set').hidden)renderSet();});}catch(e){}
 
 const THEMES=[['dark','Dunkel'],['light','Hell'],['auto','Auto']],NUMS=[['bold','Fett'],['thin','Digital'],['mono','Mono']],RATES=[[.9,'Langsam'],[1.05,'Normal'],[1.25,'Schnell']],PREPS=[0,5,10,15,20,30];
-const APP_VERSION='v1.0.4',APP_DATE='15.12.2026',APP_AUTHOR='Oliver';
+const APP_VERSION='0.9.1',APP_DATE='15.12.2026',APP_AUTHOR='Oliver';
 
 function infoHtml(){
-  const ic=($('#apple-icon')||{}).href||'';
+  const ic=getInfoIconUrl()||($('#apple-icon')||{}).href||'';
   const licVal=IS_PRO_VERSION?'PRO':'FREE';
   const licSub=IS_PRO_VERSION?'Alle Funktionen &amp; Designs freigeschaltet':'Basis-Modus aktiv';
   return `<div class="inf"><img src="${ic}" alt="" width="84" height="84"><span>EMOM – Every Minute On the Minute</span></div>`+
