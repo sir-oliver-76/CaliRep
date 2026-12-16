@@ -25,7 +25,10 @@ jobs:
       - name: Capacitor iOS-Projekt erzeugen & synchronisieren
         run: |
           npx cap add ios || true
-          sed -i '' "s/platform :ios, '.*'/platform :ios, '15.0'/g" ios/App/Podfile
+          sed -i '' "s/13\.0/16.0/g" ios/App/Podfile
+          sed -i '' "s/14\.0/16.0/g" ios/App/Podfile
+          sed -i '' "s/15\.0/16.0/g" ios/App/Podfile
+          cat ios/App/Podfile
           npx cap sync ios
 
       - name: Unsignierte iOS-App mit Xcode kompilieren
@@ -35,7 +38,7 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
-            IPHONEOS_DEPLOYMENT_TARGET=15.0 \
+            IPHONEOS_DEPLOYMENT_TARGET=16.0 \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
