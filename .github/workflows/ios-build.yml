@@ -28,12 +28,11 @@ jobs:
           sed -i '' "s/13\.0/16.0/g" ios/App/Podfile
           sed -i '' "s/14\.0/16.0/g" ios/App/Podfile
           sed -i '' "s/15\.0/16.0/g" ios/App/Podfile
-          cat ios/App/Podfile
           npx cap sync ios
 
       - name: Unsignierte iOS-App mit Xcode kompilieren
         run: |
-          xcodebuild -project ios/App/App.xcodeproj \
+          xcodebuild -workspace ios/App/App.xcworkspace \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
