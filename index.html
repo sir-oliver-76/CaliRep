@@ -5106,7 +5106,7 @@ function fmtStatDur(sec){
   if(mins<60)return `${Math.max(1,Math.round(mins))} Min`;
   return `${(s/3600).toFixed(1).replace('.',',')} Std`;
 }
-const STAT_PERIODS=[['year','Jahr'],['month','Monat'],['week','Woche'],['all','Gesamt']];
+const STAT_PERIODS=[['year','12M'],['month','Monat'],['week','Woche'],['all','Gesamt']];
 const STAT_MONTHS=['J','F','M','A','M','J','J','A','S','O','N','D'];
 const STAT_FULL_MONTHS=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 const STAT_DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
@@ -5242,13 +5242,19 @@ function attachStatChartScrub(){
 
 function statBuckets(period,now){
   const y=now.getFullYear(),m=now.getMonth();
-  if(period==='year'){
-    return STAT_MONTHS.map((lbl,idx)=>({
-      label:lbl,
-      fullLabel:STAT_FULL_MONTHS[idx],
-      sec:0,
-      match:d=>d.getFullYear()===y&&d.getMonth()===idx
-    }));
+  if(period==='year'||period==='all'){
+    const out=[];
+    for(let i=11;i>=0;i--){
+      const t=new Date(y,m-i,1);
+      const ty=t.getFullYear(),tm=t.getMonth();
+      out.push({
+        label:STAT_MONTHS[tm],
+        fullLabel:`${STAT_FULL_MONTHS[tm]} '${String(ty).slice(-2)}`,
+        sec:0,
+        match:d=>d.getFullYear()===ty&&d.getMonth()===tm
+      });
+    }
+    return out;
   }
   if(period==='month'){
     const daysInMonth=new Date(y,m+1,0).getDate();
@@ -5264,35 +5270,24 @@ function statBuckets(period,now){
     }
     return out;
   }
-  if(period==='week'){
-    const dow=(now.getDay()+6)%7;
-    const monday=new Date(y,m,now.getDate()-dow);
-    return STAT_DAYS.map((lbl,idx)=>{
-      const t=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+idx);
-      return {
-        label:lbl,
-        fullLabel:`${lbl} ${t.getDate()}.${t.getMonth()+1}.`,
-        sec:0,
-        match:d=>d.getFullYear()===t.getFullYear()&&d.getMonth()===t.getMonth()&&d.getDate()===t.getDate()
-      };
-    });
-  }
-  const out=[];
-  for(let i=11;i>=0;i--){
-    const t=new Date(y,m-i,1);
-    const ty=t.getFullYear(),tm=t.getMonth();
-    out.push({
-      label:STAT_MONTHS[tm],
-      fullLabel:`${STAT_FULL_MONTHS[tm]} '${String(ty).slice(-2)}`,
+  const dow=(now.getDay()+6)%7;
+  const monday=new Date(y,m,now.getDate()-dow);
+  return STAT_DAYS.map((lbl,idx)=>{
+    const t=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+idx);
+    return {
+      label:lbl,
+      fullLabel:`${lbl} ${t.getDate()}.${t.getMonth()+1}.`,
       sec:0,
-      match:d=>d.getFullYear()===ty&&d.getMonth()===tm
-    });
-  }
-  return out;
+      match:d=>d.getFullYear()===t.getFullYear()&&d.getMonth()===t.getMonth()&&d.getDate()===t.getDate()
+    };
+  });
 }
 function statInPeriod(d,period,now){
   if(period==='all')return true;
-  if(period==='year')return d.getFullYear()===now.getFullYear();
+  if(period==='year'){
+    const start=new Date(now.getFullYear(),now.getMonth()-11,1);
+    return d>=start;
+  }
   if(period==='month')return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();
   const dow=(now.getDay()+6)%7;
   const start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow);
@@ -5414,7 +5409,7 @@ function renderStatsModal(){
   if(!sheet)return;
   const list=loadHistory();
   const now=new Date();
-  const periodLbl=(STAT_PERIODS.find(p=>p[0]===statFilter.period)||STAT_PERIODS[0])[1];
+  const periodLbl=statFilter.period==='year'?'Letzte 12 Monate':(STAT_PERIODS.find(p=>p[0]===statFilter.period)||STAT_PERIODS[0])[1];
 
   const allExTotals=new Map();
   list.forEach(item=>{
