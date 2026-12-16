@@ -20,7 +20,6 @@ jobs:
       - name: Abhängigkeiten installieren & Web-App bauen
         run: |
           npm install
-          npm install @capacitor/core @capacitor/cli @capacitor/ios @capacitor/haptics @capgo/capacitor-speech-synthesis
           npm run build || (mkdir -p www && cp index.html www/index.html)
 
       - name: Capacitor iOS-Projekt erzeugen & synchronisieren
