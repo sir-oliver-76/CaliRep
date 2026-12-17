@@ -2609,41 +2609,60 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
         <svg viewBox="0 0 140 140" fill="none">
           <defs>
             <radialGradient id="emom-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="var(--acc)" stop-opacity=".34"/>
-              <stop offset="65%" stop-color="var(--acc)" stop-opacity=".1"/>
+              <stop offset="0%" stop-color="var(--acc)" stop-opacity=".38"/>
+              <stop offset="60%" stop-color="var(--acc)" stop-opacity=".12"/>
               <stop offset="100%" stop-color="var(--acc)" stop-opacity="0"/>
             </radialGradient>
-            <linearGradient id="emom-ring" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="var(--acc)" stop-opacity=".95"/>
-              <stop offset="55%" stop-color="var(--acc)" stop-opacity=".72"/>
-              <stop offset="100%" stop-color="var(--acc)" stop-opacity=".16"/>
+            <linearGradient id="emom-mask-top" gradientUnits="userSpaceOnUse" x1="121.5" y1="70" x2="30.55" y2="36.9">
+              <stop offset="0%" stop-color="#8c8c8c"/>
+              <stop offset="50%" stop-color="#454545"/>
+              <stop offset="100%" stop-color="#000000"/>
             </linearGradient>
-            <linearGradient id="emom-bar" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="var(--acc)" stop-opacity=".35"/>
-              <stop offset="50%" stop-color="var(--acc)" stop-opacity="1"/>
-              <stop offset="100%" stop-color="var(--acc)" stop-opacity=".35"/>
+            <linearGradient id="emom-mask-bot" gradientUnits="userSpaceOnUse" x1="33.58" y1="106.42" x2="121.5" y2="70">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="50%" stop-color="#c4c4c4"/>
+              <stop offset="100%" stop-color="#8c8c8c"/>
             </linearGradient>
-            <linearGradient id="emom-sil" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".92"/>
-              <stop offset="55%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".62"/>
-              <stop offset="100%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".16"/>
+            <mask id="emom-ring-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="140" height="140">
+              <rect x="0" y="0" width="140" height="70" fill="url(#emom-mask-top)" shape-rendering="crispEdges"/>
+              <rect x="0" y="70" width="140" height="70" fill="url(#emom-mask-bot)" shape-rendering="crispEdges"/>
+            </mask>
+            <linearGradient id="emom-arc-hi" gradientUnits="userSpaceOnUse" x1="33.58" y1="106.42" x2="112.19" y2="99.54">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity=".54"/>
+              <stop offset="35%" stop-color="#ffffff" stop-opacity=".28"/>
+              <stop offset="70%" stop-color="#ffffff" stop-opacity=".08"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="emom-sil" gradientUnits="userSpaceOnUse" x1="70" y1="39.5" x2="70" y2="104.2">
+              <stop offset="0%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".36"/>
+              <stop offset="28%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".92"/>
+              <stop offset="60%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".96"/>
+              <stop offset="100%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".98"/>
             </linearGradient>
           </defs>
-          <circle cx="72" cy="70" r="66" fill="url(#emom-glow)"/>
-          <circle cx="72" cy="70" r="60.5" stroke="var(--acc)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="18 10 4 10" stroke-linecap="round" transform="rotate(-70 72 70)"/>
-          <path d="M72 7.5V11M72 129V132.5M9.5 70H13M131 70H134.5" stroke="var(--acc)" stroke-opacity=".42" stroke-width="1.3" stroke-linecap="round"/>
-          <circle cx="72" cy="70" r="53" stroke="var(--acc)" stroke-opacity=".12" stroke-width="4.6"/>
-          <circle cx="72" cy="70" r="53" stroke="var(--acc)" stroke-opacity=".18" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="238 95" transform="rotate(-128 72 70)"/>
-          <circle cx="72" cy="70" r="53" stroke="url(#emom-ring)" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="238 95" transform="rotate(-128 72 70)"/>
-          <circle cx="72" cy="70" r="45.5" stroke="var(--acc)" stroke-opacity=".34" stroke-width="1.35" stroke-dasharray="12 6 2 6" stroke-linecap="round" transform="rotate(-15 72 70)"/>
-          <circle cx="72" cy="70" r="38.5" stroke="var(--acc)" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 5" stroke-linecap="round"/>
-          <line x1="40" y1="40" x2="104" y2="40" stroke="var(--acc)" stroke-opacity=".3" stroke-width="7.5" stroke-linecap="round"/>
-          <line x1="40" y1="40" x2="104" y2="40" stroke="url(#emom-bar)" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="52" y1="39.4" x2="92" y2="39.4" stroke="var(--acc)" stroke-opacity=".65" stroke-width="1" stroke-linecap="round"/>
-          <circle cx="72" cy="50.5" r="5.3" fill="url(#emom-sil)"/>
-          <path d="M57 40 L62.5 57.5 H81.5 L87 40" stroke="url(#emom-sil)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M64.5 57.5 H79.5 L76.6 78 H67.4 Z" fill="url(#emom-sil)"/>
-          <path d="M69.2 78 V103 M74.8 78 V103" stroke="url(#emom-sil)" stroke-width="4.1" stroke-linecap="round"/>
+          <circle cx="70" cy="70" r="64" fill="url(#emom-glow)"/>
+          <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".18" stroke-width="1.4"/>
+          <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".24" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
+          <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".95" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
+          <circle cx="70" cy="70" r="58.5" stroke="#ffffff" stroke-opacity=".42" stroke-width=".9" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
+          <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".24" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
+          <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
+          <circle cx="70" cy="70" r="58.5" stroke="#ffffff" stroke-opacity=".38" stroke-width=".9" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
+          <circle cx="70" cy="70" r="51.5" stroke="var(--acc)" stroke-opacity=".22" stroke-width="1.4"/>
+          <g mask="url(#emom-ring-mask)">
+            <path d="M 33.58 106.42 A 51.5 51.5 0 1 0 30.55 36.90" stroke="var(--acc)" stroke-opacity=".92" stroke-width="4.6" stroke-linecap="round"/>
+            <path d="M 33.58 106.42 A 51.5 51.5 0 0 0 112.19 99.54" stroke="url(#emom-arc-hi)" stroke-width="4.6" stroke-linecap="round"/>
+          </g>
+          <circle cx="70" cy="70" r="44.5" stroke="var(--acc)" stroke-opacity=".22" stroke-width="1.4"/>
+          <circle cx="70" cy="70" r="44.5" stroke="var(--acc)" stroke-opacity=".48" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="72 28 52 24 64 40" transform="rotate(-155 70 70)"/>
+          <circle cx="70" cy="70" r="38" stroke="var(--acc)" stroke-opacity=".42" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="3.2 5.33"/>
+          <line x1="35" y1="39.5" x2="105" y2="39.5" stroke="var(--acc)" stroke-opacity=".38" stroke-width="7.2" stroke-linecap="round"/>
+          <line x1="35" y1="39.5" x2="105" y2="39.5" stroke="var(--acc)" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="36.5" y1="38.7" x2="103.5" y2="38.7" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>
+          <circle cx="70" cy="49" r="5" fill="url(#emom-sil)"/>
+          <path d="M53.5 39.5 L58 55.2 H82 L86.5 39.5" stroke="url(#emom-sil)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M62.6 56.8 H77.4 L74.6 75.5 Q74.3 76.8 72.8 76.8 H67.2 Q65.7 76.8 65.4 75.5 Z" fill="url(#emom-sil)"/>
+          <path d="M67.2 78.8 V104.2 M72.8 78.8 V104.2" stroke="url(#emom-sil)" stroke-width="3.7" stroke-linecap="round"/>
         </svg>
       </div>
     </header>
@@ -5740,44 +5759,63 @@ function infoHtml(){
   const licVal=IS_PRO_VERSION?'PRO':'FREE';
   const licSub=IS_PRO_VERSION?'Alle Funktionen &amp; Designs freigeschaltet':'Basis-Modus aktiv';
   const proBadgeHtml=IS_PRO_VERSION?'<span class="pro-badge">PRO</span>':'';
-  const emblemHtml=`<svg viewBox="2 0 140 140" fill="none" aria-hidden="true">
+  const emblemHtml=`<svg viewBox="0 0 140 140" fill="none" aria-hidden="true">
     <defs>
       <radialGradient id="info-emom-glow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="var(--acc)" stop-opacity=".34"/>
-        <stop offset="65%" stop-color="var(--acc)" stop-opacity=".1"/>
+        <stop offset="0%" stop-color="var(--acc)" stop-opacity=".38"/>
+        <stop offset="60%" stop-color="var(--acc)" stop-opacity=".12"/>
         <stop offset="100%" stop-color="var(--acc)" stop-opacity="0"/>
       </radialGradient>
-      <linearGradient id="info-emom-ring" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="var(--acc)" stop-opacity=".95"/>
-        <stop offset="55%" stop-color="var(--acc)" stop-opacity=".72"/>
-        <stop offset="100%" stop-color="var(--acc)" stop-opacity=".16"/>
+      <linearGradient id="info-emom-mask-top" gradientUnits="userSpaceOnUse" x1="121.5" y1="70" x2="30.55" y2="36.9">
+        <stop offset="0%" stop-color="#8c8c8c"/>
+        <stop offset="50%" stop-color="#454545"/>
+        <stop offset="100%" stop-color="#000000"/>
       </linearGradient>
-      <linearGradient id="info-emom-bar" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="var(--acc)" stop-opacity=".35"/>
-        <stop offset="50%" stop-color="var(--acc)" stop-opacity="1"/>
-        <stop offset="100%" stop-color="var(--acc)" stop-opacity=".35"/>
+      <linearGradient id="info-emom-mask-bot" gradientUnits="userSpaceOnUse" x1="33.58" y1="106.42" x2="121.5" y2="70">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="50%" stop-color="#c4c4c4"/>
+        <stop offset="100%" stop-color="#8c8c8c"/>
       </linearGradient>
-      <linearGradient id="info-emom-sil" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".92"/>
-        <stop offset="55%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".62"/>
-        <stop offset="100%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".16"/>
+      <mask id="info-emom-ring-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="140" height="140">
+        <rect x="0" y="0" width="140" height="70" fill="url(#info-emom-mask-top)" shape-rendering="crispEdges"/>
+        <rect x="0" y="70" width="140" height="70" fill="url(#info-emom-mask-bot)" shape-rendering="crispEdges"/>
+      </mask>
+      <linearGradient id="info-emom-arc-hi" gradientUnits="userSpaceOnUse" x1="33.58" y1="106.42" x2="112.19" y2="99.54">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".54"/>
+        <stop offset="35%" stop-color="#ffffff" stop-opacity=".28"/>
+        <stop offset="70%" stop-color="#ffffff" stop-opacity=".08"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="info-emom-sil" gradientUnits="userSpaceOnUse" x1="70" y1="39.5" x2="70" y2="104.2">
+        <stop offset="0%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".36"/>
+        <stop offset="28%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".92"/>
+        <stop offset="60%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".96"/>
+        <stop offset="100%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".98"/>
       </linearGradient>
     </defs>
-    <circle cx="72" cy="70" r="66" fill="url(#info-emom-glow)"/>
-    <circle cx="72" cy="70" r="60.5" stroke="var(--acc)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="18 10 4 10" stroke-linecap="round" transform="rotate(-70 72 70)"/>
-    <path d="M72 7.5V11M72 129V132.5M9.5 70H13M131 70H134.5" stroke="var(--acc)" stroke-opacity=".42" stroke-width="1.3" stroke-linecap="round"/>
-    <circle cx="72" cy="70" r="53" stroke="var(--acc)" stroke-opacity=".12" stroke-width="4.6"/>
-    <circle cx="72" cy="70" r="53" stroke="var(--acc)" stroke-opacity=".18" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="238 95" transform="rotate(-128 72 70)"/>
-    <circle cx="72" cy="70" r="53" stroke="url(#info-emom-ring)" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="238 95" transform="rotate(-128 72 70)"/>
-    <circle cx="72" cy="70" r="45.5" stroke="var(--acc)" stroke-opacity=".34" stroke-width="1.35" stroke-dasharray="12 6 2 6" stroke-linecap="round" transform="rotate(-15 72 70)"/>
-    <circle cx="72" cy="70" r="38.5" stroke="var(--acc)" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 5" stroke-linecap="round"/>
-    <line x1="40" y1="40" x2="104" y2="40" stroke="var(--acc)" stroke-opacity=".3" stroke-width="7.5" stroke-linecap="round"/>
-    <line x1="40" y1="40" x2="104" y2="40" stroke="url(#info-emom-bar)" stroke-width="3.2" stroke-linecap="round"/>
-    <line x1="52" y1="39.4" x2="92" y2="39.4" stroke="var(--acc)" stroke-opacity=".65" stroke-width="1" stroke-linecap="round"/>
-    <circle cx="72" cy="50.5" r="5.3" fill="url(#info-emom-sil)"/>
-    <path d="M57 40 L62.5 57.5 H81.5 L87 40" stroke="url(#info-emom-sil)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M64.5 57.5 H79.5 L76.6 78 H67.4 Z" fill="url(#info-emom-sil)"/>
-    <path d="M69.2 78 V103 M74.8 78 V103" stroke="url(#info-emom-sil)" stroke-width="4.1" stroke-linecap="round"/>
+    <circle cx="70" cy="70" r="64" fill="url(#info-emom-glow)"/>
+    <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".18" stroke-width="1.4"/>
+    <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".24" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
+    <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".95" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
+    <circle cx="70" cy="70" r="58.5" stroke="#ffffff" stroke-opacity=".42" stroke-width=".9" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
+    <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".24" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
+    <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
+    <circle cx="70" cy="70" r="58.5" stroke="#ffffff" stroke-opacity=".38" stroke-width=".9" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
+    <circle cx="70" cy="70" r="51.5" stroke="var(--acc)" stroke-opacity=".22" stroke-width="1.4"/>
+    <g mask="url(#info-emom-ring-mask)">
+      <path d="M 33.58 106.42 A 51.5 51.5 0 1 0 30.55 36.90" stroke="var(--acc)" stroke-opacity=".92" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M 33.58 106.42 A 51.5 51.5 0 0 0 112.19 99.54" stroke="url(#info-emom-arc-hi)" stroke-width="4.6" stroke-linecap="round"/>
+    </g>
+    <circle cx="70" cy="70" r="44.5" stroke="var(--acc)" stroke-opacity=".22" stroke-width="1.4"/>
+    <circle cx="70" cy="70" r="44.5" stroke="var(--acc)" stroke-opacity=".48" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="72 28 52 24 64 40" transform="rotate(-155 70 70)"/>
+    <circle cx="70" cy="70" r="38" stroke="var(--acc)" stroke-opacity=".42" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="3.2 5.33"/>
+    <line x1="35" y1="39.5" x2="105" y2="39.5" stroke="var(--acc)" stroke-opacity=".38" stroke-width="7.2" stroke-linecap="round"/>
+    <line x1="35" y1="39.5" x2="105" y2="39.5" stroke="var(--acc)" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="36.5" y1="38.7" x2="103.5" y2="38.7" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="70" cy="49" r="5" fill="url(#info-emom-sil)"/>
+    <path d="M53.5 39.5 L58 55.2 H82 L86.5 39.5" stroke="url(#info-emom-sil)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M62.6 56.8 H77.4 L74.6 75.5 Q74.3 76.8 72.8 76.8 H67.2 Q65.7 76.8 65.4 75.5 Z" fill="url(#info-emom-sil)"/>
+    <path d="M67.2 78.8 V104.2 M72.8 78.8 V104.2" stroke="url(#info-emom-sil)" stroke-width="3.7" stroke-linecap="round"/>
   </svg>`;
   return `<div class="inf"><div class="inf-emblem" aria-hidden="true">${emblemHtml}</div><div class="inf-wordmark"><div class="inf-brand"><span class="inf-title">EMOM</span>${proBadgeHtml}</div><div class="inf-sub">EVERY MINUTE ON THE MINUTE</div></div></div>`+
     `<button class="srow srow-guide" data-go="guide"><span class="srow-txt"><span class="srow-lbl">Anleitung &amp; XP-System</span><small>Wie funktioniert’s?</small></span><i class="chev"></i></button>`+
