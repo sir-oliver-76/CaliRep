@@ -1268,8 +1268,40 @@ button.wdel svg{width:16px;height:16px}
   text-overflow:ellipsis;
 }
 .snote{padding:14px 4px;color:var(--mut);font-size:13.5px;text-align:center;line-height:1.4;text-transform:none}
-.inf{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 0 14px;font-size:1.25rem;font-weight:800}
-.inf img{border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.inf{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:16px 8px 18px}
+.inf-emblem{width:112px;height:112px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.inf-emblem svg{width:100%;height:100%;display:block}
+.inf-wordmark{display:flex;flex-direction:column;align-items:center;gap:4px}
+.inf-brand{display:inline-flex;align-items:flex-start;justify-content:center;gap:7px}
+.inf-title{
+  margin:0;display:inline-block;
+  font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important;
+  font-size:32px !important;font-weight:900 !important;font-style:italic !important;
+  transform:skewX(-8deg);transform-origin:center bottom;
+  letter-spacing:.04em !important;line-height:1 !important;text-transform:none !important;
+  color:#ffffff;text-shadow:0 4px 18px rgba(0,0,0,.32);
+}
+:root[data-theme="light"] .inf-title{color:#11131a;text-shadow:none}
+.inf-sub{
+  font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif !important;
+  font-size:10.5px !important;font-weight:800 !important;font-style:italic !important;
+  letter-spacing:.09em !important;line-height:1.2 !important;text-transform:uppercase !important;
+  color:var(--acc);
+}
+:root[data-theme="light"] .inf-sub{color:color-mix(in srgb,var(--acc) 82%,#000)}
+.inf .pro-badge{
+  margin-top:2px;
+  color:#eef2f7;
+  background:linear-gradient(135deg,rgba(248,250,252,.24),rgba(148,163,184,.14) 55%,rgba(226,232,240,.08));
+  border:1px solid rgba(226,232,240,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 8px rgba(0,0,0,.22);
+}
+:root[data-theme="light"] .inf .pro-badge{
+  color:#1e293b;
+  background:linear-gradient(135deg,#ffffff,#e2e8f0 55%,#cbd5e1);
+  border:1px solid rgba(100,116,139,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 4px rgba(15,23,42,.08);
+}
 .lic-pill{
   display:inline-flex;
   align-items:center;
@@ -2577,27 +2609,41 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
         <svg viewBox="0 0 140 140" fill="none">
           <defs>
             <radialGradient id="emom-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="var(--acc)" stop-opacity=".35"/>
+              <stop offset="0%" stop-color="var(--acc)" stop-opacity=".34"/>
+              <stop offset="65%" stop-color="var(--acc)" stop-opacity=".1"/>
               <stop offset="100%" stop-color="var(--acc)" stop-opacity="0"/>
             </radialGradient>
             <linearGradient id="emom-ring" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity=".42"/>
-              <stop offset="55%" stop-color="var(--acc)" stop-opacity=".78"/>
+              <stop offset="0%" stop-color="var(--acc)" stop-opacity=".95"/>
+              <stop offset="55%" stop-color="var(--acc)" stop-opacity=".72"/>
               <stop offset="100%" stop-color="var(--acc)" stop-opacity=".16"/>
             </linearGradient>
+            <linearGradient id="emom-bar" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--acc)" stop-opacity=".35"/>
+              <stop offset="50%" stop-color="var(--acc)" stop-opacity="1"/>
+              <stop offset="100%" stop-color="var(--acc)" stop-opacity=".35"/>
+            </linearGradient>
             <linearGradient id="emom-sil" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".85"/>
-              <stop offset="100%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".2"/>
+              <stop offset="0%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".92"/>
+              <stop offset="55%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".62"/>
+              <stop offset="100%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".16"/>
             </linearGradient>
           </defs>
-          <circle cx="72" cy="70" r="64" fill="url(#emom-glow)"/>
-          <circle cx="72" cy="70" r="52" stroke="url(#emom-ring)" stroke-width="5" stroke-linecap="round" stroke-dasharray="245 85" transform="rotate(-125 72 70)"/>
-          <circle cx="72" cy="70" r="42" stroke="var(--acc)" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="4 6"/>
-          <line x1="38" y1="38" x2="106" y2="38" stroke="var(--acc)" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="72" cy="49" r="5.5" fill="url(#emom-sil)"/>
-          <path d="M57 38 L62 56 H82 L87 38" stroke="url(#emom-sil)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M65 56 H79 L76.5 77 H67.5 Z" fill="url(#emom-sil)"/>
-          <path d="M69 77 V103 M75 77 V103" stroke="url(#emom-sil)" stroke-width="4.2" stroke-linecap="round"/>
+          <circle cx="72" cy="70" r="66" fill="url(#emom-glow)"/>
+          <circle cx="72" cy="70" r="60.5" stroke="var(--acc)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="18 10 4 10" stroke-linecap="round" transform="rotate(-70 72 70)"/>
+          <path d="M72 7.5V11M72 129V132.5M9.5 70H13M131 70H134.5" stroke="var(--acc)" stroke-opacity=".42" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="72" cy="70" r="53" stroke="var(--acc)" stroke-opacity=".12" stroke-width="4.6"/>
+          <circle cx="72" cy="70" r="53" stroke="var(--acc)" stroke-opacity=".18" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="238 95" transform="rotate(-128 72 70)"/>
+          <circle cx="72" cy="70" r="53" stroke="url(#emom-ring)" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="238 95" transform="rotate(-128 72 70)"/>
+          <circle cx="72" cy="70" r="45.5" stroke="var(--acc)" stroke-opacity=".34" stroke-width="1.35" stroke-dasharray="12 6 2 6" stroke-linecap="round" transform="rotate(-15 72 70)"/>
+          <circle cx="72" cy="70" r="38.5" stroke="var(--acc)" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 5" stroke-linecap="round"/>
+          <line x1="40" y1="40" x2="104" y2="40" stroke="var(--acc)" stroke-opacity=".3" stroke-width="7.5" stroke-linecap="round"/>
+          <line x1="40" y1="40" x2="104" y2="40" stroke="url(#emom-bar)" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="52" y1="39.4" x2="92" y2="39.4" stroke="var(--acc)" stroke-opacity=".65" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="72" cy="50.5" r="5.3" fill="url(#emom-sil)"/>
+          <path d="M57 40 L62.5 57.5 H81.5 L87 40" stroke="url(#emom-sil)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M64.5 57.5 H79.5 L76.6 78 H67.4 Z" fill="url(#emom-sil)"/>
+          <path d="M69.2 78 V103 M74.8 78 V103" stroke="url(#emom-sil)" stroke-width="4.1" stroke-linecap="round"/>
         </svg>
       </div>
     </header>
@@ -5691,10 +5737,49 @@ const THEMES=[['dark','Dunkel'],['light','Hell'],['auto','Auto']],NUMS=[['bold',
 const APP_VERSION='0.9.1',APP_DATE='15.12.2026',APP_AUTHOR='Oliver';
 
 function infoHtml(){
-  const ic=getInfoIconUrl()||($('#apple-icon')||{}).href||'';
   const licVal=IS_PRO_VERSION?'PRO':'FREE';
   const licSub=IS_PRO_VERSION?'Alle Funktionen &amp; Designs freigeschaltet':'Basis-Modus aktiv';
-  return `<div class="inf"><img src="${ic}" alt="" width="84" height="84"><span>EMOM – Every Minute On the Minute</span></div>`+
+  const proBadgeHtml=IS_PRO_VERSION?'<span class="pro-badge">PRO</span>':'';
+  const emblemHtml=`<svg viewBox="2 0 140 140" fill="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="info-emom-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--acc)" stop-opacity=".34"/>
+        <stop offset="65%" stop-color="var(--acc)" stop-opacity=".1"/>
+        <stop offset="100%" stop-color="var(--acc)" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="info-emom-ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="var(--acc)" stop-opacity=".95"/>
+        <stop offset="55%" stop-color="var(--acc)" stop-opacity=".72"/>
+        <stop offset="100%" stop-color="var(--acc)" stop-opacity=".16"/>
+      </linearGradient>
+      <linearGradient id="info-emom-bar" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="var(--acc)" stop-opacity=".35"/>
+        <stop offset="50%" stop-color="var(--acc)" stop-opacity="1"/>
+        <stop offset="100%" stop-color="var(--acc)" stop-opacity=".35"/>
+      </linearGradient>
+      <linearGradient id="info-emom-sil" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".92"/>
+        <stop offset="55%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".62"/>
+        <stop offset="100%" stop-color="var(--fg,#f4f5f8)" stop-opacity=".16"/>
+      </linearGradient>
+    </defs>
+    <circle cx="72" cy="70" r="66" fill="url(#info-emom-glow)"/>
+    <circle cx="72" cy="70" r="60.5" stroke="var(--acc)" stroke-opacity=".22" stroke-width="1" stroke-dasharray="18 10 4 10" stroke-linecap="round" transform="rotate(-70 72 70)"/>
+    <path d="M72 7.5V11M72 129V132.5M9.5 70H13M131 70H134.5" stroke="var(--acc)" stroke-opacity=".42" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="72" cy="70" r="53" stroke="var(--acc)" stroke-opacity=".12" stroke-width="4.6"/>
+    <circle cx="72" cy="70" r="53" stroke="var(--acc)" stroke-opacity=".18" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="238 95" transform="rotate(-128 72 70)"/>
+    <circle cx="72" cy="70" r="53" stroke="url(#info-emom-ring)" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="238 95" transform="rotate(-128 72 70)"/>
+    <circle cx="72" cy="70" r="45.5" stroke="var(--acc)" stroke-opacity=".34" stroke-width="1.35" stroke-dasharray="12 6 2 6" stroke-linecap="round" transform="rotate(-15 72 70)"/>
+    <circle cx="72" cy="70" r="38.5" stroke="var(--acc)" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 5" stroke-linecap="round"/>
+    <line x1="40" y1="40" x2="104" y2="40" stroke="var(--acc)" stroke-opacity=".3" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="40" y1="40" x2="104" y2="40" stroke="url(#info-emom-bar)" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="52" y1="39.4" x2="92" y2="39.4" stroke="var(--acc)" stroke-opacity=".65" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="72" cy="50.5" r="5.3" fill="url(#info-emom-sil)"/>
+    <path d="M57 40 L62.5 57.5 H81.5 L87 40" stroke="url(#info-emom-sil)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M64.5 57.5 H79.5 L76.6 78 H67.4 Z" fill="url(#info-emom-sil)"/>
+    <path d="M69.2 78 V103 M74.8 78 V103" stroke="url(#info-emom-sil)" stroke-width="4.1" stroke-linecap="round"/>
+  </svg>`;
+  return `<div class="inf"><div class="inf-emblem" aria-hidden="true">${emblemHtml}</div><div class="inf-wordmark"><div class="inf-brand"><span class="inf-title">EMOM</span>${proBadgeHtml}</div><div class="inf-sub">EVERY MINUTE ON THE MINUTE</div></div></div>`+
     `<button class="srow srow-guide" data-go="guide"><span class="srow-txt"><span class="srow-lbl">Anleitung &amp; XP-System</span><small>Wie funktioniert’s?</small></span><i class="chev"></i></button>`+
     `<div class="srow"><span>Lizenz &amp; Edition<small>${licSub}</small></span><span class="sv"><span class="pro-badge">${licVal}</span></span></div>`+
     [['Von',APP_AUTHOR],['Version',APP_VERSION],['Stand',APP_DATE]].map(([l,v])=>`<div class="srow"><span>${l}</span><span class="sv">${esc(v)}</span></div>`).join('')+
