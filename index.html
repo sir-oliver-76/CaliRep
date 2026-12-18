@@ -874,25 +874,42 @@ button.wdel.arm{
   width:auto;padding:0 11px;font-size:.78rem;font-weight:700;color:var(--fg);
 }
 button.wdel svg{width:16px;height:16px}
+.io-sub{
+  margin:-2px 0 10px;
+  font-size:.82rem;
+  line-height:1.4;
+  color:var(--mut);
+}
 .io-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:8px;
 }
+@media (max-width:360px){
+  .io-grid{grid-template-columns:1fr}
+}
 .io-btn{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
+  gap:7px;
   padding:12px 10px;
   border-radius:13px;
   border:0;
   background:var(--card2);
   color:var(--fg);
-  font-size:.88rem;
+  font-size:.84rem;
   font-weight:700;
+  text-align:center;
 }
 .io-btn svg{width:18px;height:18px;color:var(--acc);flex-shrink:0}
+.io-note{
+  margin:9px 0 0;
+  font-size:.75rem;
+  line-height:1.35;
+  color:var(--mut);
+  text-align:center;
+}
 .hist-entry-card{
   width:100%;
   margin-top:12px;
@@ -2033,8 +2050,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   .ath-foot-r{font-size:.69rem}
 }
 
-/* Workout Summary Modal, Rank Gallery Modal, History Modal & Stats Modal */
-#gam-modal,#rank-modal,#hist-modal,#stat-modal{
+/* Workout Summary Modal, Rank Gallery Modal, History Modal, Stats Modal & Import Preview Modal */
+#gam-modal,#rank-modal,#hist-modal,#stat-modal,#imp-modal{
   position:fixed;
   inset:0;
   z-index:10030;
@@ -2049,7 +2066,62 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 #hist-modal{z-index:10035}
 #stat-modal{z-index:10036}
 #rank-modal{z-index:10040}
-#gam-modal[hidden],#rank-modal[hidden],#hist-modal[hidden],#stat-modal[hidden]{display:none}
+#imp-modal{z-index:10042}
+#gam-modal[hidden],#rank-modal[hidden],#hist-modal[hidden],#stat-modal[hidden],#imp-modal[hidden]{display:none}
+.imp-file{
+  display:inline-block;
+  max-width:100%;
+  margin-top:6px;
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--card2);
+  color:var(--mut);
+  font-size:.73rem;
+  font-weight:700;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.imp-val-acc{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.imp-swatch{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--fg) 24%,transparent);
+  flex-shrink:0;
+}
+.imp-warn{
+  font-size:.76rem;
+  line-height:1.38;
+  color:var(--mut);
+  text-align:center;
+  margin:2px 2px 12px;
+}
+.imp-actions{
+  display:grid;
+  grid-template-columns:1fr 1.35fr;
+  gap:8px;
+}
+.imp-actions .gam-btn{
+  margin-top:0;
+  padding:13px 12px;
+  font-size:.9rem;
+  letter-spacing:.03em;
+}
+.imp-cancel{
+  width:100%;
+  padding:13px 12px;
+  border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);
+  border-radius:999px;
+  background:var(--card2);
+  color:var(--fg);
+  font-size:.9rem;
+  font-weight:800;
+}
 .stat-seg{
   display:grid;
   grid-template-columns:repeat(4,1fr);
@@ -3168,17 +3240,19 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
     </button>
 
     <section class="card" style="margin-top:12px">
-      <div class="exh">Backup &amp; Teilen</div>
+      <div class="exh">Fortschritt &amp; Daten sichern</div>
+      <p class="io-sub">Sichert XP, Level, Streaks, eigene Workouts und Design (inkl. Akzentfarbe) als Datei – nützlich vor dem Löschen von Browserdaten oder beim Gerätewechsel.</p>
       <div class="io-grid">
         <button class="io-btn" id="wexp">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>JSON exportieren</span>
+          <span>Stand speichern (.json)</span>
         </button>
         <button class="io-btn" id="wimp">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <span>JSON importieren</span>
+          <span>Stand laden (.json)</span>
         </button>
       </div>
+      <p class="io-note">Speicherung erfolgt lokal auf diesem Gerät.</p>
       <input type="file" id="wfile" accept=".json,application/json" hidden>
     </section>
   </div>
@@ -3233,6 +3307,10 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 
 <div id="stat-modal" hidden role="dialog" aria-modal="true" aria-labelledby="stat-mtitle">
   <div class="gam-sheet" id="stat-msheet"></div>
+</div>
+
+<div id="imp-modal" hidden role="dialog" aria-modal="true" aria-labelledby="imp-mtitle">
+  <div class="gam-sheet" id="imp-msheet"></div>
 </div>
 
 <div id="pick" hidden>
@@ -6578,194 +6656,360 @@ $('#wexp').onclick=()=>{
   }catch(e){toast('Export fehlgeschlagen');}
 };
 $('#wimp').onclick=()=>{triggerHaptic('medium');$('#wfile').click();};
+
+let pendingBackupImport=null;
+
+function parseBackupPayload(rawText){
+  const obj=JSON.parse(String(rawText||''));
+  if(!obj||typeof obj!=='object'||Array.isArray(obj))throw new Error('invalid');
+
+  const hasSnapshot=obj.storage&&typeof obj.storage==='object'&&!Array.isArray(obj.storage);
+  const hasHist=Array.isArray(obj.history);
+  const hasDesign=obj.design&&typeof obj.design==='object'&&!Array.isArray(obj.design);
+  const hasSnd=typeof obj.startSound==='string'||typeof obj.finalSound==='string';
+  const hasGam=obj.gamification&&typeof obj.gamification==='object'&&!Array.isArray(obj.gamification);
+  const hasHaptics=typeof obj.haptics==='boolean';
+  const bareRoot=(!hasSnapshot&&!obj.workouts&&!hasHist&&!hasGam&&!hasDesign&&!hasSnd&&!hasHaptics);
+  const src=(obj.workouts&&typeof obj.workouts==='object'&&!Array.isArray(obj.workouts))
+    ?obj.workouts
+    :(bareRoot&&Object.values(obj).some(v=>v&&typeof v==='object'&&!Array.isArray(v)&&v.mode)?obj:null);
+
+  if(!hasSnapshot&&!src&&!hasHist&&!hasDesign&&!hasSnd&&!hasGam&&!hasHaptics)throw new Error('invalid');
+
+  let validEntries=[];
+  if(hasSnapshot){
+    for(const [k,v] of Object.entries(obj.storage)){
+      if(!isAppStorageKey(k)||v===null||v===undefined)continue;
+      validEntries.push([k,v]);
+    }
+    if(!validEntries.length)throw new Error('empty-snapshot');
+  }
+
+  return {obj,hasSnapshot,src,hasHist,hasDesign,hasSnd,hasGam,hasHaptics,validEntries};
+}
+
+function formatBackupDate(rawIso){
+  if(!rawIso||typeof rawIso!=='string')return null;
+  const d=new Date(rawIso);
+  if(Number.isNaN(d.getTime()))return null;
+  try{
+    return d.toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  }catch(_){
+    return rawIso.slice(0,16).replace('T',' ');
+  }
+}
+
+function extractBackupPreview(parsed,fileName){
+  const {obj,hasSnapshot,src,hasHist,hasDesign,hasGam,validEntries}=parsed;
+  const entryMap=hasSnapshot?new Map(validEntries):null;
+  const readJson=k=>{
+    if(!entryMap||!entryMap.has(k))return null;
+    const raw=entryMap.get(k);
+    try{return typeof raw==='string'?JSON.parse(raw):raw;}catch(_){return null;}
+  };
+
+  const exportedLabel=formatBackupDate(obj.exportedAt)
+    ||(hasSnapshot
+      ?(obj.schemaVersion?`Snapshot (Schema v${Number(obj.schemaVersion)||2})`:'Snapshot-Backup')
+      :'Älteres Backup (v1)');
+
+  const gamObj=hasSnapshot?(readJson(GamificationEngine.STORAGE_KEY)||(hasGam?obj.gamification:null)):(hasGam?obj.gamification:null);
+  let xpTxt=null,streakTxt=null;
+  if(gamObj&&typeof gamObj==='object'&&!Array.isArray(gamObj)){
+    const totalXp=Number.isFinite(Number(gamObj.totalXp))?Math.max(0,Math.floor(Number(gamObj.totalXp))):null;
+    let level=Number.isFinite(Number(gamObj.level))?Math.max(1,Math.floor(Number(gamObj.level))):null;
+    if(level===null&&totalXp!==null&&typeof GamificationEngine.levelFromXp==='function'){
+      try{level=GamificationEngine.levelFromXp(totalXp).level;}catch(_){}
+    }
+    if(totalXp!==null&&level!==null)xpTxt=`${totalXp.toLocaleString('de-DE')} XP · Level ${level}`;
+    else if(totalXp!==null)xpTxt=`${totalXp.toLocaleString('de-DE')} XP`;
+    else if(level!==null)xpTxt=`Level ${level}`;
+
+    const stObj=gamObj.streak&&typeof gamObj.streak==='object'?gamObj.streak:null;
+    const curStreak=stObj&&Number.isFinite(Number(stObj.current))?Math.max(0,Math.floor(Number(stObj.current))):null;
+    if(curStreak!==null)streakTxt=`${curStreak} ${curStreak===1?'Tag':'Tage'}`;
+  }
+
+  let workoutCount=null;
+  const wObj=hasSnapshot?readJson('cal-workouts'):src;
+  if(wObj&&typeof wObj==='object'&&!Array.isArray(wObj)){
+    let wc=0;
+    for(const [wk,wv] of Object.entries(wObj)){
+      if(wk==='__proto__'||wk==='constructor'||wk==='prototype')continue;
+      if(wv&&typeof wv==='object'&&wv.mode)wc++;
+    }
+    workoutCount=wc;
+  }
+
+  let histCount=null;
+  const hArr=hasSnapshot?readJson(HISTORY_KEY):(hasHist?obj.history:null);
+  if(Array.isArray(hArr)){
+    histCount=hArr.filter(h=>h&&typeof h==='object'&&h.dateISO).length;
+  }
+
+  const dObj=hasSnapshot?(readJson('cal-timer2')||(hasDesign?obj.design:null)):(hasDesign?obj.design:null);
+  let themeLabel=null,accColor=null;
+  if(dObj&&typeof dObj==='object'&&!Array.isArray(dObj)){
+    const themeMap={dark:'Dunkel',light:'Hell',auto:'Auto'};
+    if(typeof dObj.theme==='string'&&themeMap[dObj.theme])themeLabel=themeMap[dObj.theme];
+    if(typeof dObj.acc==='string'&&/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(dObj.acc.trim())){
+      accColor=dObj.acc.trim().toLowerCase();
+    }
+  }
+
+  return {
+    fileName:String(fileName||'backup.json'),
+    exportedLabel,
+    xpTxt,
+    streakTxt,
+    workoutCount,
+    histCount,
+    themeLabel,
+    accColor,
+    keyCount:hasSnapshot?validEntries.length:null
+  };
+}
+
+function closeImportPreview(){
+  pendingBackupImport=null;
+  const modal=$('#imp-modal');
+  if(modal)modal.hidden=true;
+}
+
+function openImportPreview(parsed,fileName){
+  const info=extractBackupPreview(parsed,fileName);
+  pendingBackupImport=parsed;
+  const rows=[];
+  rows.push(`<div class="gam-row"><small>Export-Datum</small><b>${esc(info.exportedLabel)}</b></div>`);
+  if(info.xpTxt)rows.push(`<div class="gam-row"><small>XP &amp; Level</small><b>${esc(info.xpTxt)}</b></div>`);
+  if(info.streakTxt)rows.push(`<div class="gam-row"><small>Streak</small><b>${esc(info.streakTxt)}</b></div>`);
+  if(info.workoutCount!==null)rows.push(`<div class="gam-row"><small>Gespeicherte Workouts</small><b>${info.workoutCount}</b></div>`);
+  if(info.histCount!==null)rows.push(`<div class="gam-row"><small>Trainingshistorie</small><b>${info.histCount} ${info.histCount===1?'Eintrag':'Einträge'}</b></div>`);
+  if(info.themeLabel||info.accColor){
+    const accPart=info.accColor
+      ?`<span class="imp-val-acc"><i class="imp-swatch" style="background:${esc(info.accColor)}"></i>${esc(info.themeLabel?`${info.themeLabel} · ${info.accColor}`:info.accColor)}</span>`
+      :esc(info.themeLabel);
+    rows.push(`<div class="gam-row"><small>Theme &amp; Akzentfarbe</small><b>${accPart}</b></div>`);
+  }
+  if(info.keyCount!==null){
+    rows.push(`<div class="gam-row"><small>Enthaltene Einträge</small><b>${info.keyCount} Keys</b></div>`);
+  }
+
+  const sheet=$('#imp-msheet');
+  sheet.innerHTML=`
+    <div class="gam-mhead">
+      <div class="gam-mico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <h2 class="gam-mtitle" id="imp-mtitle">Stand wiederherstellen?</h2>
+      <div class="gam-msub">Bitte prüfe die Vorschau der ausgewählten Datei.</div>
+      <span class="imp-file">${esc(info.fileName)}</span>
+    </div>
+    <div class="gam-card">${rows.join('')}</div>
+    <div class="imp-warn">Beim Wiederherstellen wird der aktuelle Stand auf diesem Gerät durch die Daten aus dieser Datei ersetzt.</div>
+    <div class="imp-actions">
+      <button type="button" class="imp-cancel" id="imp-cancel">Abbrechen</button>
+      <button type="button" class="gam-btn" id="imp-confirm">Jetzt wiederherstellen</button>
+    </div>
+  `;
+  $('#imp-modal').hidden=false;
+  $('#imp-cancel').onclick=()=>{triggerHaptic('light');closeImportPreview();};
+  $('#imp-confirm').onclick=()=>{
+    const toApply=pendingBackupImport;
+    closeImportPreview();
+    if(toApply)applyBackupPayload(toApply);
+  };
+}
+
+function applyBackupPayload(parsed){
+  try{
+    const {obj,hasSnapshot,src,hasHist,hasDesign,hasGam,hasHaptics,validEntries}=parsed;
+    let restoredKeys=0;
+    let count=0,histCount=0,gamImported=false,designApplied=false;
+
+    if(hasSnapshot){
+      try{
+        for(const k of listAppStorageKeys()){
+          localStorage.removeItem(k);
+        }
+      }catch(err){}
+
+      let parsedCfgFromSnapshot=null;
+      let parsedGamFromSnapshot=null;
+      for(const [k,v] of validEntries){
+        const rawStr=typeof v==='string'?v:JSON.stringify(v);
+        try{
+          if(k==='cal-timer2'){
+            parsedCfgFromSnapshot=sanitizeCfgBackup(JSON.parse(rawStr));
+            localStorage.setItem(k,JSON.stringify(parsedCfgFromSnapshot));
+          }else if(k==='cal-workouts'){
+            const rawW=JSON.parse(rawStr);
+            const nextW={};
+            if(rawW&&typeof rawW==='object'&&!Array.isArray(rawW)){
+              for(const [wk,wv] of Object.entries(rawW)){
+                if(wk==='__proto__'||wk==='constructor'||wk==='prototype')continue;
+                if(wv&&typeof wv==='object'&&wv.mode){
+                  nextW[wk]=sanitizeWorkoutBackupItem(wv);
+                  count++;
+                }
+              }
+            }
+            W=nextW;
+            localStorage.setItem(k,JSON.stringify(nextW));
+          }else if(k===HISTORY_KEY){
+            const rawH=JSON.parse(rawStr);
+            const nextH=Array.isArray(rawH)
+              ?rawH.filter(h=>h&&typeof h==='object'&&h.dateISO).map(sanitizeHistoryBackupEntry).sort((a,b)=>new Date(b.dateISO)-new Date(a.dateISO))
+              :[];
+            histCount=nextH.length;
+            localStorage.setItem(k,JSON.stringify(nextH));
+          }else if(k===GamificationEngine.STORAGE_KEY){
+            parsedGamFromSnapshot=JSON.parse(rawStr);
+          }else{
+            localStorage.setItem(k,rawStr);
+          }
+          restoredKeys++;
+        }catch(err){
+          localStorage.setItem(k,rawStr);
+          restoredKeys++;
+        }
+      }
+
+      if(parsedCfgFromSnapshot){
+        cfg=parsedCfgFromSnapshot;
+        designApplied=true;
+      }else{
+        cfg=sanitizeCfgBackup(hasDesign?obj.design:{});
+        if(hasDesign)designApplied=true;
+        localStorage.setItem('cal-timer2',JSON.stringify(cfg));
+      }
+
+      if(hasDesign&&!parsedCfgFromSnapshot){
+        cfg=sanitizeCfgBackup(Object.assign({},cfg,obj.design,{pc:Object.assign({},cfg.pc,obj.design.pc)}));
+        localStorage.setItem('cal-timer2',JSON.stringify(cfg));
+        designApplied=true;
+      }
+
+      if(parsedGamFromSnapshot){
+        GamificationEngine.replaceState(parsedGamFromSnapshot);
+        gamImported=true;
+      }else if(hasGam){
+        GamificationEngine.replaceState(obj.gamification);
+        gamImported=true;
+      }else if(hasHist){
+        GamificationEngine.importState(null,loadHistory());
+        gamImported=true;
+      }
+
+      try{
+        localStorage.setItem('cal-v0113-ui','1');
+        localStorage.setItem('cal-v092-emom','1');
+        localStorage.setItem(PRESETS_KEY,'1');
+      }catch(err){}
+
+      const hapVal=localStorage.getItem('emom_haptics');
+      if(hapVal!==null)HapticEngine.setEnabled(hapVal!=='false'&&hapVal!=='0',true);
+    }else{
+      if(src){
+        for(const [k,v] of Object.entries(src)){
+          if(k==='__proto__'||k==='constructor'||k==='prototype')continue;
+          if(v&&typeof v==='object'&&v.mode){
+            W[k]=sanitizeWorkoutBackupItem(v);
+            count++;
+          }
+        }
+      }
+      if(hasDesign){
+        cfg=sanitizeCfgBackup(Object.assign({},cfg,obj.design,{pc:Object.assign({},cfg.pc,obj.design.pc)}));
+        designApplied=true;
+      }
+      if(Array.isArray(obj.customEx)){
+        for(const ex of obj.customEx){
+          const t=String(ex||'').trim();
+          if(t&&!cfg.customEx.some(x=>x.toLowerCase()===t.toLowerCase()))cfg.customEx.push(t);
+        }
+      }
+      if(obj.startSound&&START_SOUNDS.some(t=>t[0]===obj.startSound)){
+        cfg.startSnd=obj.startSound;
+        try{localStorage.setItem(START_SND_KEY,cfg.startSnd);}catch(err){}
+      }
+      if(obj.finalSound&&FINAL_SOUNDS.some(t=>t[0]===obj.finalSound)){
+        cfg.finalSnd=obj.finalSound;
+        try{localStorage.setItem(FINAL_SND_KEY,cfg.finalSnd);}catch(err){}
+      }
+      if(hasHaptics)HapticEngine.setEnabled(obj.haptics,true);
+      if(hasHist){
+        const cur=loadHistory();
+        const seenIds=new Set(cur.map(x=>x.id).filter(Boolean));
+        const seenKeys=new Set(cur.map(x=>(x.dateISO||'')+'|'+(x.title||'')));
+        for(const h of obj.history){
+          if(!h||typeof h!=='object'||!h.dateISO)continue;
+          const hk=(h.dateISO||'')+'|'+(h.title||'');
+          if((h.id&&seenIds.has(h.id))||seenKeys.has(hk))continue;
+          const entry=sanitizeHistoryBackupEntry(h);
+          cur.push(entry);
+          seenIds.add(entry.id);
+          seenKeys.add(hk);
+          histCount++;
+        }
+        if(histCount)saveHistory(cur.sort((a,b)=>new Date(b.dateISO)-new Date(a.dateISO)));
+      }
+      if(hasGam||hasHist){
+        const allHist=loadHistory();
+        const st=GamificationEngine.importState(hasGam?obj.gamification:null,allHist);
+        if(st)gamImported=true;
+      }
+      save();
+      saveW();
+    }
+
+    applyTheme();
+    render();
+    wRender();
+    GamificationEngine.renderStatusBar();
+    GamificationEngine.renderAthleteCard();
+    renderHistoryCount();
+    if(!$('#v-set').hidden)renderSet();
+    triggerHaptic('success');
+
+    const summaryMsg=hasSnapshot
+      ?`Backup eingespielt: ${restoredKeys} Keys (XP, Streak & Design aktiv)`
+      :[
+        count?`${count} Workout${count===1?'':'s'}`:'',
+        histCount?`${histCount} Historieneintrag${histCount===1?'':'e'}`:'',
+        gamImported?'XP & Streak':'',
+        designApplied?'Design & Akzentfarbe':''
+      ].filter(Boolean).join(', ')+' importiert';
+    toast(summaryMsg||'Backup importiert',1800);
+    setTimeout(()=>{try{location.reload();}catch(err){}},650);
+  }catch(err){
+    toast('Wiederherstellung fehlgeschlagen – aktueller Stand bleibt unverändert',3200);
+  }
+}
+
+$('#imp-modal').addEventListener('click',e=>{
+  if(e.target.id==='imp-modal'){triggerHaptic('light');closeImportPreview();}
+});
+document.addEventListener('keydown',e=>{
+  const im=$('#imp-modal');
+  if(e.key==='Escape'&&im&&!im.hidden)closeImportPreview();
+});
+
 $('#wfile').onchange=e=>{
   const file=e.target.files&&e.target.files[0];
   e.target.value='';
   if(!file)return;
   const reader=new FileReader();
+  reader.onerror=()=>{
+    toast('Datei konnte nicht gelesen werden – aktueller Stand bleibt unverändert',3200);
+  };
   reader.onload=()=>{
     try{
-      const obj=JSON.parse(String(reader.result||'{}'));
-      if(!obj||typeof obj!=='object'||Array.isArray(obj))throw new Error('invalid');
-
-      const hasSnapshot=obj.storage&&typeof obj.storage==='object'&&!Array.isArray(obj.storage);
-      const src=(obj.workouts&&typeof obj.workouts==='object'&&!Array.isArray(obj.workouts))
-        ?obj.workouts
-        :(!hasSnapshot&&!Array.isArray(obj.history)&&!obj.gamification&&!obj.design&&!obj.startSound&&!obj.finalSound&&typeof obj.haptics!=='boolean'?obj:null);
-      const hasHist=Array.isArray(obj.history);
-      const hasDesign=obj.design&&typeof obj.design==='object'&&!Array.isArray(obj.design);
-      const hasSnd=typeof obj.startSound==='string'||typeof obj.finalSound==='string';
-      const hasGam=obj.gamification&&typeof obj.gamification==='object'&&!Array.isArray(obj.gamification);
-      const hasHaptics=typeof obj.haptics==='boolean';
-
-      if(!hasSnapshot&&!src&&!hasHist&&!hasDesign&&!hasSnd&&!hasGam&&!hasHaptics)throw new Error('invalid');
-
-      let restoredKeys=0;
-      let count=0,histCount=0,gamImported=false,designApplied=false;
-
-      if(hasSnapshot){
-        const validEntries=[];
-        for(const [k,v] of Object.entries(obj.storage)){
-          if(!isAppStorageKey(k)||v===null||v===undefined)continue;
-          validEntries.push([k,v]);
-        }
-        if(!validEntries.length)throw new Error('empty-snapshot');
-
-        try{
-          for(const k of listAppStorageKeys()){
-            localStorage.removeItem(k);
-          }
-        }catch(err){}
-
-        let parsedCfgFromSnapshot=null;
-        let parsedGamFromSnapshot=null;
-        for(const [k,v] of validEntries){
-          const rawStr=typeof v==='string'?v:JSON.stringify(v);
-          try{
-            if(k==='cal-timer2'){
-              parsedCfgFromSnapshot=sanitizeCfgBackup(JSON.parse(rawStr));
-              localStorage.setItem(k,JSON.stringify(parsedCfgFromSnapshot));
-            }else if(k==='cal-workouts'){
-              const rawW=JSON.parse(rawStr);
-              const nextW={};
-              if(rawW&&typeof rawW==='object'&&!Array.isArray(rawW)){
-                for(const [wk,wv] of Object.entries(rawW)){
-                  if(wk==='__proto__'||wk==='constructor'||wk==='prototype')continue;
-                  if(wv&&typeof wv==='object'&&wv.mode){
-                    nextW[wk]=sanitizeWorkoutBackupItem(wv);
-                    count++;
-                  }
-                }
-              }
-              W=nextW;
-              localStorage.setItem(k,JSON.stringify(nextW));
-            }else if(k===HISTORY_KEY){
-              const rawH=JSON.parse(rawStr);
-              const nextH=Array.isArray(rawH)
-                ?rawH.filter(h=>h&&typeof h==='object'&&h.dateISO).map(sanitizeHistoryBackupEntry).sort((a,b)=>new Date(b.dateISO)-new Date(a.dateISO))
-                :[];
-              histCount=nextH.length;
-              localStorage.setItem(k,JSON.stringify(nextH));
-            }else if(k===GamificationEngine.STORAGE_KEY){
-              parsedGamFromSnapshot=JSON.parse(rawStr);
-            }else{
-              localStorage.setItem(k,rawStr);
-            }
-            restoredKeys++;
-          }catch(err){
-            localStorage.setItem(k,rawStr);
-            restoredKeys++;
-          }
-        }
-
-        if(parsedCfgFromSnapshot){
-          cfg=parsedCfgFromSnapshot;
-          designApplied=true;
-        }else{
-          cfg=sanitizeCfgBackup(hasDesign?obj.design:{});
-          if(hasDesign)designApplied=true;
-          localStorage.setItem('cal-timer2',JSON.stringify(cfg));
-        }
-
-        if(hasDesign&&!parsedCfgFromSnapshot){
-          cfg=sanitizeCfgBackup(Object.assign({},cfg,obj.design,{pc:Object.assign({},cfg.pc,obj.design.pc)}));
-          localStorage.setItem('cal-timer2',JSON.stringify(cfg));
-          designApplied=true;
-        }
-
-        if(parsedGamFromSnapshot){
-          GamificationEngine.replaceState(parsedGamFromSnapshot);
-          gamImported=true;
-        }else if(hasGam){
-          GamificationEngine.replaceState(obj.gamification);
-          gamImported=true;
-        }else if(hasHist){
-          GamificationEngine.importState(null,loadHistory());
-          gamImported=true;
-        }
-
-        try{
-          localStorage.setItem('cal-v0113-ui','1');
-          localStorage.setItem('cal-v092-emom','1');
-          localStorage.setItem(PRESETS_KEY,'1');
-        }catch(err){}
-
-        const hapVal=localStorage.getItem('emom_haptics');
-        if(hapVal!==null)HapticEngine.setEnabled(hapVal!=='false'&&hapVal!=='0',true);
-      }else{
-        if(src){
-          for(const [k,v] of Object.entries(src)){
-            if(k==='__proto__'||k==='constructor'||k==='prototype')continue;
-            if(v&&typeof v==='object'&&v.mode){
-              W[k]=sanitizeWorkoutBackupItem(v);
-              count++;
-            }
-          }
-        }
-        if(hasDesign){
-          cfg=sanitizeCfgBackup(Object.assign({},cfg,obj.design,{pc:Object.assign({},cfg.pc,obj.design.pc)}));
-          designApplied=true;
-        }
-        if(Array.isArray(obj.customEx)){
-          for(const ex of obj.customEx){
-            const t=String(ex||'').trim();
-            if(t&&!cfg.customEx.some(x=>x.toLowerCase()===t.toLowerCase()))cfg.customEx.push(t);
-          }
-        }
-        if(obj.startSound&&START_SOUNDS.some(t=>t[0]===obj.startSound)){
-          cfg.startSnd=obj.startSound;
-          try{localStorage.setItem(START_SND_KEY,cfg.startSnd);}catch(err){}
-        }
-        if(obj.finalSound&&FINAL_SOUNDS.some(t=>t[0]===obj.finalSound)){
-          cfg.finalSnd=obj.finalSound;
-          try{localStorage.setItem(FINAL_SND_KEY,cfg.finalSnd);}catch(err){}
-        }
-        if(hasHaptics)HapticEngine.setEnabled(obj.haptics,true);
-        if(hasHist){
-          const cur=loadHistory();
-          const seenIds=new Set(cur.map(x=>x.id).filter(Boolean));
-          const seenKeys=new Set(cur.map(x=>(x.dateISO||'')+'|'+(x.title||'')));
-          for(const h of obj.history){
-            if(!h||typeof h!=='object'||!h.dateISO)continue;
-            const hk=(h.dateISO||'')+'|'+(h.title||'');
-            if((h.id&&seenIds.has(h.id))||seenKeys.has(hk))continue;
-            const entry=sanitizeHistoryBackupEntry(h);
-            cur.push(entry);
-            seenIds.add(entry.id);
-            seenKeys.add(hk);
-            histCount++;
-          }
-          if(histCount)saveHistory(cur.sort((a,b)=>new Date(b.dateISO)-new Date(a.dateISO)));
-        }
-        if(hasGam||hasHist){
-          const allHist=loadHistory();
-          const st=GamificationEngine.importState(hasGam?obj.gamification:null,allHist);
-          if(st)gamImported=true;
-        }
-        save();
-        saveW();
-      }
-
-      applyTheme();
-      render();
-      wRender();
-      GamificationEngine.renderStatusBar();
-      GamificationEngine.renderAthleteCard();
-      renderHistoryCount();
-      if(!$('#v-set').hidden)renderSet();
-      triggerHaptic('success');
-
-      const summaryMsg=hasSnapshot
-        ?`Backup eingespielt: ${restoredKeys} Keys (XP, Streak & Design aktiv)`
-        :[
-          count?`${count} Workout${count===1?'':'s'}`:'',
-          histCount?`${histCount} Historieneintrag${histCount===1?'':'e'}`:'',
-          gamImported?'XP & Streak':'',
-          designApplied?'Design & Akzentfarbe':''
-        ].filter(Boolean).join(', ')+' importiert';
-      toast(summaryMsg||'Backup importiert',1800);
-      setTimeout(()=>{try{location.reload();}catch(err){}},650);
-    }catch(err){toast('Ungültige JSON-Datei');}
+      const parsed=parseBackupPayload(reader.result);
+      openImportPreview(parsed,file.name);
+    }catch(err){
+      toast('Ungültige JSON-Datei – aktueller Stand bleibt unverändert',3200);
+    }
   };
   reader.readAsText(file);
 };
