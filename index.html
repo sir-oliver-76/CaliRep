@@ -119,7 +119,27 @@ main#setup{
   background:radial-gradient(125% 58% at 50% 0%,color-mix(in srgb,var(--acc) 20%,var(--bg)),var(--bg) 56%);
 }
 :root[data-theme="light"] main#setup{
-  background:radial-gradient(125% 58% at 50% 0%,color-mix(in srgb,var(--acc) 11%,var(--bg)),var(--bg) 56%);
+  position:relative;
+  background:
+    radial-gradient(115% 44% at 50% 0%,color-mix(in srgb,var(--acc) 22%,var(--bg)) 0%,color-mix(in srgb,var(--acc) 9%,var(--bg)) 34%,var(--bg) 68%),
+    linear-gradient(180deg,color-mix(in srgb,var(--acc) 12%,var(--bg)) 0%,var(--bg) 48%);
+}
+:root[data-theme="light"] main#setup::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:320px;
+  pointer-events:none;
+  z-index:0;
+  border-top:1px solid color-mix(in srgb,var(--acc) 24%,rgba(255,255,255,.65));
+  background:
+    radial-gradient(ellipse 95% 80% at 50% -18%,color-mix(in srgb,var(--acc) 28%,transparent) 0%,color-mix(in srgb,var(--acc) 10%,transparent) 48%,transparent 78%),
+    radial-gradient(circle 165px at calc(100% - 76px) 154px,color-mix(in srgb,var(--acc) 16%,transparent) 0%,transparent 74%),
+    linear-gradient(180deg,rgba(255,255,255,.32) 0%,color-mix(in srgb,var(--acc) 5%,transparent) 46%,transparent 100%);
+}
+:root[data-theme="light"] main#setup > *{
+  position:relative;
+  z-index:1;
 }
 #v-train,#v-work{padding-top:10px}
 
@@ -147,7 +167,9 @@ main#setup{
 :root[data-theme="light"] #nav{
   background:#e6e9ef;
   background-color:#e6e9ef;
-  border-bottom:1px solid var(--border);
+  background-image:linear-gradient(180deg,color-mix(in srgb,var(--acc) 11%,#e6e9ef) 0%,#e6e9ef 100%);
+  border-bottom:1px solid color-mix(in srgb,var(--acc) 16%,var(--border));
+  box-shadow:0 4px 16px color-mix(in srgb,var(--acc) 7%,rgba(15,23,42,.06));
 }
 @media all and (display-mode:standalone){
   html,body{background:#0b0c12;background-color:#0b0c12;}
