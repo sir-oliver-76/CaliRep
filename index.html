@@ -677,6 +677,7 @@ main#setup{
   flex-shrink:0;
   box-shadow:0 0 14px color-mix(in srgb,var(--acc) 20%,transparent);
 }
+.sum-xp-pill .emom-ico-bolt{width:14px;height:14px}
 :root[data-theme="light"] .sum-xp-pill{color:color-mix(in srgb,var(--acc) 80%,#000)}
 .sum-xp-pill.zero{
   background:var(--card2);
@@ -787,7 +788,7 @@ input[type=text]{
   white-space:nowrap;
 }
 .wk-xp{
-  display:inline-flex;align-items:center;
+  display:inline-flex;align-items:center;gap:4px;
   padding:6px 11px;border-radius:999px;
   background:color-mix(in srgb,var(--acc) 18%,var(--card2));
   border:1px solid color-mix(in srgb,var(--acc) 36%,transparent);
@@ -796,6 +797,7 @@ input[type=text]{
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
+.wk-xp .emom-ico-bolt{width:12px;height:12px}
 :root[data-theme="light"] .wk-xp{color:color-mix(in srgb,var(--acc) 80%,#000)}
 .wk-xp.zero{
   background:var(--card2);
@@ -1036,6 +1038,20 @@ button.wdel svg{width:16px;height:16px}
   word-break:break-word;
   text-align:center;
 }
+.emom-ico{
+  display:inline-block;
+  vertical-align:middle;
+  flex-shrink:0;
+  pointer-events:none;
+}
+.run-xp-inline{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  white-space:nowrap;
+  vertical-align:baseline;
+}
+.run-xp-inline .emom-ico-bolt{width:.92em;height:.92em}
 #run.done #nx:empty,#run.done #tot:empty{display:none}
 #nx{
   width:100%;
@@ -1596,12 +1612,16 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   transition:width .55s cubic-bezier(.22,1,.36,1);
 }
 .gam-xp-txt{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
   font-size:.72rem;
   font-weight:700;
   color:var(--mut);
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
+.gam-xp-txt .emom-ico-bolt{width:12px;height:12px;color:var(--acc)}
 
 /* Pulsing gold aura for EMOM-Legende emblem */
 .rank-emblem{display:block;overflow:visible}
@@ -1672,6 +1692,8 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   min-width:0;
 }
 .ath-rank{
+  flex:1 1 0%;
+  min-width:0;
   font-size:1.38rem;
   font-weight:900;
   font-style:italic;
@@ -1689,6 +1711,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   text-shadow:none;
 }
 .ath-lvl{
+  flex-shrink:0;
   font-size:.84rem;
   font-weight:800;
   color:var(--fg);
@@ -1715,17 +1738,30 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   align-items:center;
   justify-content:space-between;
   gap:8px;
+  min-width:0;
   font-size:.76rem;
   font-weight:700;
   color:var(--mut);
   font-variant-numeric:tabular-nums;
+  white-space:nowrap;
 }
+.ath-xp-val{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.ath-xp-val .emom-ico-bolt{width:12px;height:12px;color:var(--rank-c,var(--acc))}
 .ath-foot{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  flex-wrap:wrap;
-  gap:10px 12px;
+  flex-wrap:nowrap;
+  gap:10px;
+  min-width:0;
   padding-top:12px;
   border-top:1px solid color-mix(in srgb,var(--rank-c,var(--acc)) 22%,transparent);
 }
@@ -1802,26 +1838,39 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   display:flex;
   flex-direction:column;
   align-items:flex-end;
+  justify-content:center;
   gap:4px;
-  margin-left:auto;
+  flex:1 1 0%;
   min-width:0;
 }
 .ath-foot-l{
   display:flex;
   align-items:center;
   justify-content:flex-end;
-  gap:7px;
+  gap:6px;
+  width:100%;
+  max-width:100%;
   min-width:0;
+  white-space:nowrap;
 }
 .ath-streak{
   display:inline-flex;
   align-items:center;
   gap:5px;
-  font-size:.82rem;
+  min-width:0;
+  overflow:hidden;
+  font-size:.8rem;
   font-weight:700;
+  line-height:1.15;
   color:var(--fg);
   opacity:.92;
   font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.ath-streak span{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
   white-space:nowrap;
 }
 .ath-streak svg{width:15px;height:15px;color:var(--rank-c,var(--acc));flex-shrink:0}
@@ -1831,10 +1880,11 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   display:inline-flex;
   align-items:center;
   gap:3px;
+  flex-shrink:0;
 }
 .ath-fr{
-  width:17px;
-  height:17px;
+  width:16px;
+  height:16px;
   display:grid;
   place-items:center;
   color:var(--mut);
@@ -1846,26 +1896,46 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 }
 .ath-fr svg{width:13px;height:13px}
 .ath-foot-r{
-  display:inline-flex;
+  display:flex;
   align-items:center;
-  gap:4px;
-  font-size:.74rem;
+  justify-content:flex-end;
+  gap:3px;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  font-size:.73rem;
   font-weight:700;
+  line-height:1.2;
   color:var(--mut);
   white-space:nowrap;
+}
+.ath-foot-r-txt{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.ath-foot-chev{
+  flex-shrink:0;
+  opacity:.8;
 }
 .ath-foot-r b{
   color:var(--fg);
   font-weight:800;
 }
+@media (max-width:420px){
+  .ath-week{gap:4px}
+  .ath-day-dot{width:21px;height:21px}
+}
 @media (max-width:365px){
   .ath-main{gap:11px}
   .ath-emblem{width:103px;height:82px}
   .ath-rank{font-size:1.22rem}
-  .ath-week{gap:4px}
-  .ath-day-dot{width:20px;height:20px}
-  .ath-foot-meta{width:100%;align-items:flex-start;margin-left:0}
-  .ath-foot-l{justify-content:flex-start}
+  .ath-foot{gap:8px}
+  .ath-week{gap:3px}
+  .ath-day-dot{width:19px;height:19px}
+  .ath-streak{font-size:.75rem}
+  .ath-foot-r{font-size:.69rem}
 }
 
 /* Workout Summary Modal, Rank Gallery Modal, History Modal & Stats Modal */
@@ -1966,6 +2036,13 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   overflow:hidden;
   text-overflow:ellipsis;
 }
+.stat-kpi-xp{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+.stat-kpi-xp .emom-ico-bolt{width:14px;height:14px;color:var(--acc)}
 .stat-kpi small{
   display:block;
   margin-top:3px;
@@ -2236,6 +2313,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
 .hist-xp{
   display:inline-flex;
   align-items:center;
+  gap:4px;
   padding:6px 11px;
   border-radius:999px;
   background:color-mix(in srgb,var(--acc) 18%,var(--card));
@@ -2247,6 +2325,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   white-space:nowrap;
   flex-shrink:0;
 }
+.hist-xp .emom-ico-bolt{width:12px;height:12px}
 :root[data-theme="light"] .hist-xp{color:color-mix(in srgb,var(--acc) 80%,#000)}
 .hist-xp.zero{
   background:var(--card);
@@ -2609,6 +2688,12 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   box-shadow:0 0 12px color-mix(in srgb,var(--acc) 50%,transparent);
   transition:width .85s cubic-bezier(.22,1,.36,1);
 }
+.gam-row-xp{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.gam-row-xp .emom-ico-bolt{width:14px;height:14px}
 .gam-prog-foot{
   display:flex;
   justify-content:space-between;
@@ -2618,6 +2703,12 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   margin-top:6px;
   font-variant-numeric:tabular-nums;
 }
+.gam-prog-xp{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.gam-prog-xp .emom-ico-bolt{width:12px;height:12px;color:var(--acc)}
 .gam-streak-box{
   display:flex;
   align-items:center;
@@ -3140,13 +3231,31 @@ function exIcon(name){
   return s+'<circle cx="12" cy="5" r="1.8" fill="currentColor" stroke="none"/><path d="M7 10.5L12 8.5L17 10.5M12 8.5V14.5L9 20.5M12 14.5L15 20.5"/></svg>';
 }
 
-const ICONS={
+const SYMBOL_KEY_WHITELIST=Object.freeze(['flame','bolt']);
+const APP_SYMBOL_SVGS=Object.freeze({
+  flame:'<svg class="emom-ico emom-ico-flame" data-icon="flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.4 3.2-1.2 5.3-3 7.2C7.4 10.9 6 12.7 6 15.2A6 6 0 0 0 18 15c0-3.3-2.1-6.1-4.3-8.4-.7-.8-1.4-2.3-1.7-4.6zm0 16.5a2.8 2.8 0 0 1-2.8-2.8c0-1.4.9-2.4 2.1-3.6.5-.5 1-1.1 1.3-1.8.8 1.2 2.2 2.9 2.2 5.2 0 1.7-1.2 3-2.8 3z"/></svg>',
+  bolt:'<svg class="emom-ico emom-ico-bolt" data-icon="bolt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2L4.5 13.5H11L9.8 22L19.5 10.5H13L13.2 2Z"/></svg>'
+});
+function normalizeSymbolKey(key,fallback='bolt'){
+  const fb=SYMBOL_KEY_WHITELIST.includes(fallback)?fallback:'bolt';
+  if(typeof key!=='string')return fb;
+  const raw=key.trim().toLowerCase();
+  const norm=raw==='blitz'?'bolt':raw;
+  return SYMBOL_KEY_WHITELIST.includes(norm)?norm:fb;
+}
+function getSymbolSvg(key,fallback='bolt'){
+  return APP_SYMBOL_SVGS[normalizeSymbolKey(key,fallback)];
+}
+
+const ICONS=Object.freeze({
   loop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M10 2h4"/></svg>',
   pause:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
-  grip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="7" x2="19" y2="7"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="17" x2="19" y2="17"/></svg>'
-};
+  grip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="7" x2="19" y2="7"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="17" x2="19" y2="17"/></svg>',
+  flame:APP_SYMBOL_SVGS.flame,
+  bolt:APP_SYMBOL_SVGS.bolt
+});
 
 const LIMITS={
   emom:{d:[1,20,1],iv:[10,300,5],re:[0,120,5],rs:[0,300,5]},
@@ -3278,7 +3387,7 @@ function render(){
         <b>XP-Belohnung</b>
         <small>${esc(xpNote)}</small>
       </div>
-      <span class="sum-xp-pill ${xpEst.totalEarned>0?'':'zero'}">+ ${xpEst.totalEarned} XP</span>
+      <span class="sum-xp-pill ${xpEst.totalEarned>0?'':'zero'}">${getSymbolSvg('bolt','bolt')}<span>+ ${xpEst.totalEarned} XP</span></span>
     </div>
   </div>`;
 
@@ -3788,7 +3897,8 @@ const GamificationEngine=(()=>{
     {idx:5,min:50,max:Infinity,name:'EMOM-Legende',color:'#f59e0b'}
   ];
 
-  const FLAME_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.4 3.2-1.2 5.3-3 7.2C7.4 10.9 6 12.7 6 15.2A6 6 0 0 0 18 15c0-3.3-2.1-6.1-4.3-8.4-.7-.8-1.4-2.3-1.7-4.6zm0 16.5a2.8 2.8 0 0 1-2.8-2.8c0-1.4.9-2.4 2.1-3.6.5-.5 1-1.1 1.3-1.8.8 1.2 2.2 2.9 2.2 5.2 0 1.7-1.2 3-2.8 3z"/></svg>';
+  const FLAME_SVG=getSymbolSvg('flame','flame');
+  const BOLT_SVG=getSymbolSvg('bolt','bolt');
   const SHIELD_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/></svg>';
   const TROPHY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4M8 20h8"/></svg>';
 
@@ -4035,6 +4145,56 @@ const GamificationEngine=(()=>{
     };
   }
 
+  function sanitizeStreak(rawStreak,fallback){
+    const s=Object.assign({},fallback);
+    if(rawStreak&&typeof rawStreak==='object'){
+      if(rawStreak.current!==undefined)s.current=Math.max(0,Math.round(Number(rawStreak.current)||0));
+      if(rawStreak.best!==undefined)s.best=Math.max(s.current,Math.round(Number(rawStreak.best)||0));
+      if(typeof rawStreak.lastWorkoutAt==='string'&&rawStreak.lastWorkoutAt)s.lastWorkoutAt=rawStreak.lastWorkoutAt;
+      if(typeof rawStreak.lastWorkoutDay==='string'&&rawStreak.lastWorkoutDay)s.lastWorkoutDay=rawStreak.lastWorkoutDay;
+      if(rawStreak.freezes!==undefined)s.freezes=Math.max(0,Math.min(MAX_FREEZES,Math.round(Number(rawStreak.freezes)||0)));
+      s.maxFreezes=MAX_FREEZES;
+      if(rawStreak.totalWorkoutDays!==undefined)s.totalWorkoutDays=Math.max(0,Math.round(Number(rawStreak.totalWorkoutDays)||0));
+      if(Array.isArray(rawStreak.activeDays))s.activeDays=rawStreak.activeDays.map(x=>typeof x==='string'?x.trim():'').filter(Boolean).slice(-90);
+    }
+    return s;
+  }
+
+  function sanitizeDaily(rawDaily,fallback){
+    const d=Object.assign({},fallback);
+    if(rawDaily&&typeof rawDaily==='object'){
+      if(typeof rawDaily.date==='string'&&rawDaily.date)d.date=rawDaily.date;
+      if(rawDaily.trackedSeconds!==undefined)d.trackedSeconds=Math.max(0,Math.round(Number(rawDaily.trackedSeconds)||0));
+      if(rawDaily.workoutsCompleted!==undefined)d.workoutsCompleted=Math.max(0,Math.round(Number(rawDaily.workoutsCompleted)||0));
+      if(rawDaily.xpEarned!==undefined)d.xpEarned=Math.max(0,Math.round(Number(rawDaily.xpEarned)||0));
+      if(typeof rawDaily.firstBonusAwarded==='boolean')d.firstBonusAwarded=rawDaily.firstBonusAwarded;
+    }
+    return d;
+  }
+
+  function sanitizeStats(rawStats,fallback){
+    const st=Object.assign({},fallback);
+    if(rawStats&&typeof rawStats==='object'){
+      if(rawStats.totalWorkouts!==undefined)st.totalWorkouts=Math.max(0,Math.round(Number(rawStats.totalWorkouts)||0));
+      if(rawStats.totalMinutes!==undefined)st.totalMinutes=Math.max(0,Math.round(Number(rawStats.totalMinutes)||0));
+      if(rawStats.totalXpEarned!==undefined)st.totalXpEarned=Math.max(0,Math.round(Number(rawStats.totalXpEarned)||0));
+    }
+    return st;
+  }
+
+  function sanitizeGamHistory(rawHist){
+    if(!Array.isArray(rawHist))return [];
+    return rawHist.filter(h=>h&&typeof h==='object'&&typeof h.at==='string').slice(-30).map(h=>({
+      at:h.at,
+      mode:typeof h.mode==='string'?h.mode:'emom',
+      durationSec:Math.max(0,Math.round(Number(h.durationSec)||0)),
+      plannedSec:Math.max(0,Math.round(Number(h.plannedSec)||0)),
+      xp:Math.max(0,Math.round(Number(h.xp)||0)),
+      xpStatus:typeof h.xpStatus==='string'?h.xpStatus:'full',
+      rounds:Math.max(0,Math.round(Number(h.rounds)||0))
+    }));
+  }
+
   function load(){
     const base=defaultState();
     try{
@@ -4042,14 +4202,11 @@ const GamificationEngine=(()=>{
       if(raw&&typeof raw==='object'){
         base.totalXp=Math.max(0,Number(raw.totalXp)||0);
         base.level=Math.max(1,Number(raw.level)||1);
-        base.updatedAt=raw.updatedAt||base.updatedAt;
-        if(raw.streak&&typeof raw.streak==='object'){
-          base.streak=Object.assign(base.streak,raw.streak);
-          if(!Array.isArray(base.streak.activeDays))base.streak.activeDays=[];
-        }
-        if(raw.daily&&typeof raw.daily==='object')base.daily=Object.assign(base.daily,raw.daily);
-        if(raw.stats&&typeof raw.stats==='object')base.stats=Object.assign(base.stats,raw.stats);
-        if(Array.isArray(raw.history))base.history=raw.history.slice(-30);
+        base.updatedAt=typeof raw.updatedAt==='string'&&raw.updatedAt?raw.updatedAt:base.updatedAt;
+        base.streak=sanitizeStreak(raw.streak,base.streak);
+        base.daily=sanitizeDaily(raw.daily,base.daily);
+        base.stats=sanitizeStats(raw.stats,base.stats);
+        base.history=sanitizeGamHistory(raw.history);
       }
     }catch(e){}
     const today=localDayKey();
@@ -4406,7 +4563,7 @@ const GamificationEngine=(()=>{
         <div class="gam-xp-track" aria-label="XP-Fortschritt">
           <div class="gam-xp-fill" style="width:${lv.pct}%"></div>
         </div>
-        <span class="gam-xp-txt">${lv.currentXp} / ${lv.nextXp} XP</span>
+        <span class="gam-xp-txt">${BOLT_SVG}<span>${lv.currentXp} / ${lv.nextXp} XP</span></span>
       </div>`;
   }
 
@@ -4484,7 +4641,7 @@ const GamificationEngine=(()=>{
               <div class="ath-bar-fill" style="width:${lv.pct}%"></div>
             </div>
             <div class="ath-sub">
-              <span>${lv.currentXp} / ${lv.nextXp} XP</span>
+              <span class="ath-xp-val">${BOLT_SVG}<span>${lv.currentXp} / ${lv.nextXp} XP</span></span>
               <span>${lv.pct}%</span>
             </div>
           </div>
@@ -4499,7 +4656,7 @@ const GamificationEngine=(()=>{
               </span>
               <div class="ath-freezes" title="Verfügbare Streak Freezes">${shields}</div>
             </div>
-            <span class="ath-foot-r">${hintHtml} ›</span>
+            <span class="ath-foot-r"><span class="ath-foot-r-txt">${hintHtml}</span><span class="ath-foot-chev" aria-hidden="true">›</span></span>
           </div>
         </div>
       </button>`;
@@ -4581,7 +4738,7 @@ const GamificationEngine=(()=>{
         <div class="gam-row pos"><span>Reduzierte Basis-XP <small>(${multNote})</small></span><b>+${res.baseXp} XP</b></div>
         <div class="gam-warn">Nur ${pctDone} % der Sollzeit (${fmt(res.workoutSec)} / ${fmt(res.plannedSec)} Min.) – Abschluss- und Tages-Bonus entfallen.</div>
         ${res.capReached?'<div class="gam-warn">Hinweis: Tageslimit von 60 Min. anteilig erreicht.</div>':''}
-        <div class="gam-row tot"><span>Gesamt verdient</span><b>+${res.totalEarned} XP</b></div>`;
+        <div class="gam-row tot"><span>Gesamt verdient</span><b class="gam-row-xp">${BOLT_SVG}<span>+${res.totalEarned} XP</span></b></div>`;
     }else{
       const mins=(res.eligibleSec/60).toFixed(1).replace('.0','');
       const multNote=res.intensityMultiplier>1?`${mins} Min · 1,2× Intervall-Boost`:`${mins} Min · 10 XP/Min`;
@@ -4590,7 +4747,7 @@ const GamificationEngine=(()=>{
         <div class="gam-row pos"><span>Abschluss-Bonus</span><b>+${res.completionBonus} XP</b></div>
         ${res.firstOfDayBonus?`<div class="gam-row pos"><span>Tages-Erster-Bonus <small>(2× Abschluss)</small></span><b>+${res.firstOfDayBonus} XP</b></div>`:''}
         ${res.capReached?'<div class="gam-warn">Hinweis: Tageslimit von 60 Min. anteilig erreicht.</div>':''}
-        <div class="gam-row tot"><span>Gesamt verdient</span><b>+${res.totalEarned} XP</b></div>`;
+        <div class="gam-row tot"><span>Gesamt verdient</span><b class="gam-row-xp">${BOLT_SVG}<span>+${res.totalEarned} XP</span></b></div>`;
     }
 
     const shields=[0,1].map(i=>`<span class="gam-sh ${i<res.streak.freezes?'on':''}" aria-label="Streak Freeze">${SHIELD_SVG}</span>`).join('');
@@ -4627,7 +4784,7 @@ const GamificationEngine=(()=>{
         </div>
         <div class="gam-prog-track"><div class="gam-prog-fill" id="gam-mfill" style="width:${startPct}%"></div></div>
         <div class="gam-prog-foot">
-          <span>${lv.currentXp} / ${lv.nextXp} XP</span>
+          <span class="gam-prog-xp">${BOLT_SVG}<span>${lv.currentXp} / ${lv.nextXp} XP</span></span>
           <span>Noch ${Math.max(0,lv.nextXp-lv.currentXp)} XP bis Lv. ${lv.level+1}</span>
         </div>
       </div>
@@ -4664,16 +4821,16 @@ const GamificationEngine=(()=>{
   function exportState(){
     const st=load();
     return {
-      xp:st.totalXp,
-      streak:st.streak.current,
-      bestStreak:st.streak.best,
+      xp:Math.max(0,Math.round(Number(st.totalXp)||0)),
+      streak:Math.max(0,Math.round(Number(st.streak.current)||0)),
+      bestStreak:Math.max(0,Math.round(Number(st.streak.best)||0)),
       lastWorkoutDate:st.streak.lastWorkoutAt||st.streak.lastWorkoutDay||null,
       lastWorkoutDay:st.streak.lastWorkoutDay||null,
-      freezes:st.streak.freezes,
-      totalWorkoutDays:st.streak.totalWorkoutDays,
-      activeDays:Array.isArray(st.streak.activeDays)?[...st.streak.activeDays]:[],
-      stats:Object.assign({},st.stats),
-      daily:Object.assign({},st.daily)
+      freezes:Math.max(0,Math.min(MAX_FREEZES,Math.round(Number(st.streak.freezes)||0))),
+      totalWorkoutDays:Math.max(0,Math.round(Number(st.streak.totalWorkoutDays)||0)),
+      activeDays:Array.isArray(st.streak.activeDays)?st.streak.activeDays.map(String).filter(Boolean):[],
+      stats:sanitizeStats(st.stats,defaultState().stats),
+      daily:sanitizeDaily(st.daily,defaultState().daily)
     };
   }
 
@@ -4693,7 +4850,7 @@ const GamificationEngine=(()=>{
         const parsed=/^\d{4}-\d{2}-\d{2}$/.test(String(rawDate))?new Date(String(rawDate)+'T12:00:00'):new Date(rawDate);
         if(!Number.isNaN(parsed.getTime())){
           st.streak.lastWorkoutAt=parsed.toISOString();
-          st.streak.lastWorkoutDay=gamObj.lastWorkoutDay||localDayKey(parsed.getTime());
+          st.streak.lastWorkoutDay=typeof gamObj.lastWorkoutDay==='string'&&gamObj.lastWorkoutDay?gamObj.lastWorkoutDay:localDayKey(parsed.getTime());
         }
       }else if(gamObj.lastWorkoutDay){
         st.streak.lastWorkoutDay=String(gamObj.lastWorkoutDay);
@@ -4706,8 +4863,10 @@ const GamificationEngine=(()=>{
         const merged=new Set([...(st.streak.activeDays||[]),...gamObj.activeDays.map(String).filter(Boolean)]);
         st.streak.activeDays=[...merged].sort().slice(-90);
       }
-      if(gamObj.stats&&typeof gamObj.stats==='object')st.stats=Object.assign(st.stats,gamObj.stats);
-      if(gamObj.daily&&typeof gamObj.daily==='object'&&gamObj.daily.date===localDayKey())st.daily=Object.assign(st.daily,gamObj.daily);
+      st.stats=sanitizeStats(gamObj.stats,st.stats);
+      if(gamObj.daily&&typeof gamObj.daily==='object'&&gamObj.daily.date===localDayKey()){
+        st.daily=sanitizeDaily(gamObj.daily,st.daily);
+      }
     }else if(hist.length){
       const sumXp=hist.reduce((acc,h)=>acc+Math.max(0,Math.round(Number(h&&h.xpEarned)||0)),0);
       st.totalXp=sumXp;
@@ -4741,11 +4900,44 @@ const GamificationEngine=(()=>{
     return st;
   }
 
+  function replaceState(gamObj){
+    const base=defaultState();
+    if(gamObj&&typeof gamObj==='object'){
+      const rawXp=gamObj.totalXp!==undefined?gamObj.totalXp:gamObj.xp;
+      if(rawXp!==undefined)base.totalXp=Math.max(0,Math.round(Number(rawXp)||0));
+      if(typeof gamObj.updatedAt==='string'&&gamObj.updatedAt)base.updatedAt=gamObj.updatedAt;
+      if(gamObj.streak&&typeof gamObj.streak==='object'){
+        base.streak=sanitizeStreak(gamObj.streak,base.streak);
+      }else{
+        base.streak=sanitizeStreak({
+          current:gamObj.streak,
+          best:gamObj.bestStreak,
+          lastWorkoutAt:gamObj.lastWorkoutDate||gamObj.lastWorkoutAt,
+          lastWorkoutDay:gamObj.lastWorkoutDay,
+          freezes:gamObj.freezes,
+          totalWorkoutDays:gamObj.totalWorkoutDays,
+          activeDays:gamObj.activeDays
+        },base.streak);
+      }
+      base.daily=sanitizeDaily(gamObj.daily,base.daily);
+      base.stats=sanitizeStats(gamObj.stats,base.stats);
+      base.history=sanitizeGamHistory(gamObj.history);
+    }
+    const lv=calcLevelInfo(base.totalXp);
+    base.level=lv.level;
+    persist(base);
+    return base;
+  }
+
   return {
     RANKS,
+    STORAGE_KEY,
+    ICONS:{flame:FLAME_SVG,bolt:BOLT_SVG,shield:SHIELD_SVG,trophy:TROPHY_SVG},
+    getSymbolSvg,
     load,
     exportState,
     importState,
+    replaceState,
     xpForNextLevel,
     calcLevelInfo,
     getRank,
@@ -5048,7 +5240,7 @@ function finish(){
   if(notFulfilled){
     $('#info').textContent=`Ist ${fmt(activeSec)} / Soll ${fmt(plannedSec)} · Zeit nicht eingehalten · 0 XP`;
   }else if(gamResult.xpStatus==='reduced'){
-    $('#info').textContent=`Ist ${fmt(activeSec)} / Soll ${fmt(plannedSec)} · +${gamResult.totalEarned} XP`;
+    $('#info').innerHTML=`Ist ${esc(fmt(activeSec))} / Soll ${esc(fmt(plannedSec))} · <span class="run-xp-inline">${getSymbolSvg('bolt','bolt')}<span>+${Math.max(0,Number(gamResult.totalEarned)||0)} XP</span></span>`;
   }else{
     $('#info').textContent='Dauer '+fmt(activeSec)+(cfg.mode==='amrap'?' · '+rounds+' Runden':'');
   }
@@ -5197,7 +5389,7 @@ function showView(v){
   resetMainScroll();
 }
 let tt=null;
-function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200);}
+function toast(t,ms=2200){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),ms);}
 
 /* Workouts & JSON Export/Import */
 const PRESET_WORKOUTS={
@@ -5296,7 +5488,7 @@ function openHistoryModal(){
         <div class="hist-meta">${esc(metaTxt)}</div>
         ${badgeHtml}
       </div>
-      <span class="hist-xp ${xp>0?'':'zero'}">+ ${xp} XP</span>
+      <span class="hist-xp ${xp>0?'':'zero'}">${getSymbolSvg('bolt','bolt')}<span>+ ${xp} XP</span></span>
     </div>`;
   }).join(''):`<div class="hist-empty"><b>Noch keine abgeschlossenen Workouts</b><small>Schließe ein Training regulär ab, um deine Einheiten hier zu sehen.</small></div>`;
 
@@ -5751,7 +5943,7 @@ function renderStatsModal(){
   const kpiHtml=`<div class="stat-kpis">
     <div class="stat-kpi"><b>${esc(fmtStatDur(totalSec))}</b><small>Trainingszeit</small></div>
     <div class="stat-kpi"><b>${totalCount}</b><small>${countLabel}</small></div>
-    <div class="stat-kpi"><b>${totalXp}</b><small>Gesammelte XP</small></div>
+    <div class="stat-kpi"><b><span class="stat-kpi-xp">${getSymbolSvg('bolt','bolt')}<span>${totalXp}</span></span></b><small>Gesammelte XP</small></div>
   </div>`;
   const chartHtml=buildStatCurveSVG(buckets,chartSeries,singleCol);
   const listHtml=visibleRows.length?visibleRows.map(r=>{
@@ -5886,7 +6078,7 @@ function wRender(){
       <div class="wk-foot">
         <div class="wk-pills">
           <span class="wk-pill">${esc(d.pill)}</span>
-          <span class="wk-xp ${d.xp>0?'':'zero'}">+ ${d.xp} XP</span>
+          <span class="wk-xp ${d.xp>0?'':'zero'}">${getSymbolSvg('bolt','bolt')}<span>+ ${d.xp} XP</span></span>
         </div>
         <button type="button" class="wk-start" data-ws="${esc(n)}">Starten</button>
       </div>
@@ -5917,31 +6109,210 @@ $('#wsave').onclick=()=>{
   activeWorkoutName=n;
   saveW();wRender();toast('„'+n+'“ '+(upd?'aktualisiert':'gespeichert'));
 };
+const BACKUP_SCHEMA_VERSION=2;
+const KNOWN_APP_STORAGE_KEYS=Object.freeze([
+  'cal-timer2',
+  'emom-gamification-v1',
+  'emom_workout_history',
+  'cal-workouts',
+  'emom_haptics',
+  'emom_start_sound',
+  'emom_final_sound',
+  'emom-last-tip',
+  'cal-workouts-presets-v3',
+  'cal-workouts-presets-v1',
+  'cal-v0113-ui',
+  'cal-v092-emom'
+]);
+const isAppStorageKey=k=>typeof k==='string'&&k!=='__proto__'&&k!=='constructor'&&k!=='prototype'&&(KNOWN_APP_STORAGE_KEYS.includes(k)||/^(emom[-_]|cal-)/i.test(k));
+const cleanHexColor=(v,fb)=>{
+  if(typeof v!=='string')return fb;
+  const s=v.trim();
+  return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(s)?s:fb;
+};
+function sanitizeCfgBackup(raw){
+  const def=DEF();
+  const s=raw&&typeof raw==='object'?raw:{};
+  const numOr=(val,fb)=>{const n=Number(val);return Number.isFinite(n)?n:fb;};
+  const clamp=(val,fb,min,max)=>Math.max(min,Math.min(max,numOr(val,fb)));
+  const out={
+    font:typeof s.font==='string'&&FONTS.some(f=>f[0]===s.font)?s.font:def.font,
+    vol:clamp(s.vol,def.vol,0,1),
+    tick:typeof s.tick==='boolean'?s.tick:def.tick,
+    snd:typeof s.snd==='string'&&s.snd?s.snd:def.snd,
+    startSnd:typeof s.startSnd==='string'&&START_SOUNDS.some(t=>t[0]===s.startSnd)?s.startSnd:def.startSnd,
+    finalSnd:typeof s.finalSnd==='string'&&FINAL_SOUNDS.some(t=>t[0]===s.finalSnd)?s.finalSnd:def.finalSnd,
+    layout:typeof s.layout==='string'&&LAYOUTS.some(l=>l[0]===s.layout)?s.layout:def.layout,
+    voiceName:typeof s.voiceName==='string'?s.voiceName:'',
+    rate:clamp(s.rate,def.rate,0.5,2.0),
+    theme:s.theme==='dark'||s.theme==='light'||s.theme==='auto'?s.theme:def.theme,
+    acc:cleanHexColor(s.acc,def.acc),
+    num:s.num==='bold'||s.num==='thin'||s.num==='mono'?s.num:def.num,
+    intro:typeof s.intro==='boolean'?s.intro:def.intro,
+    wakelock:typeof s.wakelock==='boolean'?s.wakelock:def.wakelock,
+    pc:{
+      work:cleanHexColor(s.pc&&s.pc.work,def.pc.work),
+      rest:cleanHexColor(s.pc&&s.pc.rest,def.pc.rest),
+      prep:cleanHexColor(s.pc&&s.pc.prep,def.pc.prep)
+    },
+    mode:Object.prototype.hasOwnProperty.call(MODES,s.mode)?String(s.mode):def.mode,
+    prep:Math.round(clamp(s.prep,def.prep,0,60)),
+    voice:VOICE_DISABLED?false:Boolean(s.voice),
+    beep:typeof s.beep==='boolean'?s.beep:def.beep,
+    ex:Array.isArray(s.ex)?s.ex.map(x=>String(x||'').trim()).filter(Boolean):def.ex,
+    customEx:Array.isArray(s.customEx)?s.customEx.map(x=>String(x||'').trim()).filter(Boolean):[],
+    emom:{
+      d:Math.round(clamp(s.emom&&s.emom.d,def.emom.d,1,20)),
+      iv:Math.round(clamp(s.emom&&s.emom.iv,def.emom.iv,10,300)),
+      re:Math.round(clamp(s.emom&&s.emom.re,def.emom.re,0,120)),
+      rs:Math.round(clamp(s.emom&&s.emom.rs,def.emom.rs,0,300))
+    },
+    tab:{
+      d:Math.round(clamp(s.tab&&s.tab.d,def.tab.d,1,20)),
+      w:Math.round(clamp(s.tab&&s.tab.w,def.tab.w,5,300)),
+      re:Math.round(clamp(s.tab&&s.tab.re,def.tab.re,0,120)),
+      rs:Math.round(clamp(s.tab&&s.tab.rs,def.tab.rs,0,300))
+    },
+    amrap:{
+      m:Math.round(clamp(s.amrap&&s.amrap.m,def.amrap.m,1,60))
+    },
+    rest:{
+      s:Math.round(clamp(s.rest&&s.rest.s,def.rest.s,10,600))
+    }
+  };
+  return out;
+}
+function sanitizeWorkoutBackupItem(v){
+  const def=DEF();
+  const mode=Object.prototype.hasOwnProperty.call(MODES,v.mode)?String(v.mode):'emom';
+  const numOr=(val,fb)=>{const n=Number(val);return Number.isFinite(n)?n:fb;};
+  const cleanNum=(val,fb,min,max)=>Math.max(min,Math.min(max,Math.round(numOr(val,fb))));
+  const cleanEx=Array.isArray(v.ex)?v.ex.map(x=>String(x||'').trim()).filter(Boolean):[];
+  const em=v.emom&&typeof v.emom==='object'?v.emom:{};
+  const tb=v.tab&&typeof v.tab==='object'?v.tab:{};
+  const am=v.amrap&&typeof v.amrap==='object'?v.amrap:{};
+  const rs=v.rest&&typeof v.rest==='object'?v.rest:{};
+  return {
+    mode,
+    ex:cleanEx,
+    emom:{d:cleanNum(em.d,def.emom.d,1,20),iv:cleanNum(em.iv,def.emom.iv,10,300),re:cleanNum(em.re,def.emom.re,0,120),rs:cleanNum(em.rs,def.emom.rs,0,300)},
+    tab:{d:cleanNum(tb.d,def.tab.d,1,20),w:cleanNum(tb.w,def.tab.w,5,300),re:cleanNum(tb.re,def.tab.re,0,120),rs:cleanNum(tb.rs,def.tab.rs,0,300)},
+    amrap:{m:cleanNum(am.m,def.amrap.m,1,60)},
+    rest:{s:cleanNum(rs.s,def.rest.s,10,600)}
+  };
+}
+function sanitizeHistoryBackupEntry(h){
+  const dur=Math.max(0,Math.round(Number(h.durationSec)||0));
+  const planned=Math.max(0,Math.round(Number(h.plannedSec)||0));
+  const xpStatus=typeof h.xpStatus==='string'&&['full','reduced','too_short','incomplete_zero','rest_only'].includes(h.xpStatus)?h.xpStatus:undefined;
+  const entry={
+    id:String(h.id||(Date.now()+'-'+Math.random().toString(36).slice(2,7))),
+    title:String(h.title||'EMOM Training'),
+    mode:Object.prototype.hasOwnProperty.call(MODES,h.mode)?String(h.mode):'emom',
+    dateISO:String(h.dateISO),
+    durationSec:dur,
+    durationFormatted:String(h.durationFormatted||fmt(dur)),
+    rounds:Math.max(1,Math.round(Number(h.rounds)||1)),
+    xpEarned:Math.max(0,Math.round(Number(h.xpEarned)||0)),
+    exercises:Array.isArray(h.exercises)?h.exercises.filter(x=>x&&x.name).map(x=>({name:String(x.name),totalWorkSeconds:Math.max(0,Math.round(Number(x.totalWorkSeconds)||0)),sets:Math.max(1,Math.round(Number(x.sets)||1))})):undefined
+  };
+  if(planned>0)entry.plannedSec=planned;
+  if(xpStatus)entry.xpStatus=xpStatus;
+  if(typeof h.xpReason==='string'&&h.xpReason)entry.xpReason=h.xpReason;
+  if(h.skippedCount!==undefined)entry.skippedCount=Math.max(0,Math.round(Number(h.skippedCount)||0));
+  return entry;
+}
+function listAppStorageKeys(){
+  const keys=new Set();
+  try{
+    for(const k of Object.keys(localStorage)){
+      if(isAppStorageKey(k))keys.add(k);
+    }
+  }catch(e){}
+  try{
+    const len=Number(localStorage.length)||0;
+    for(let i=0;i<len;i++){
+      const k=localStorage.key(i);
+      if(isAppStorageKey(k))keys.add(k);
+    }
+  }catch(e){}
+  return [...keys];
+}
+function buildFullStorageSnapshot(){
+  save();
+  saveW();
+  const storage={};
+  const allKeys=new Set([...KNOWN_APP_STORAGE_KEYS,...listAppStorageKeys()]);
+  for(const k of allKeys){
+    if(!isAppStorageKey(k))continue;
+    try{
+      const raw=localStorage.getItem(k);
+      if(raw!==null)storage[k]=raw;
+    }catch(e){}
+  }
+  const cleanWorkouts={};
+  for(const [k,v] of Object.entries(W)){
+    if(v&&typeof v==='object'&&v.mode)cleanWorkouts[k]=sanitizeWorkoutBackupItem(v);
+  }
+  const cleanCfg=sanitizeCfgBackup(cfg);
+  const cleanHistory=loadHistory().map(sanitizeHistoryBackupEntry);
+  const gamState=GamificationEngine.load();
+  const gamExport=GamificationEngine.exportState();
+  const lv=GamificationEngine.calcLevelInfo(gamState.totalXp);
+
+  storage['cal-timer2']=JSON.stringify(cleanCfg);
+  storage['cal-workouts']=JSON.stringify(cleanWorkouts);
+  storage[HISTORY_KEY]=JSON.stringify(cleanHistory);
+  storage[GamificationEngine.STORAGE_KEY]=JSON.stringify(gamState);
+  storage['emom_haptics']=HapticEngine.isEnabled()?'true':'false';
+  storage[START_SND_KEY]=startSndId();
+  storage[FINAL_SND_KEY]=finalSndId();
+
+  return {
+    app:'EMOM Pro',
+    schemaVersion:BACKUP_SCHEMA_VERSION,
+    version:APP_VERSION,
+    exportedAt:new Date().toISOString(),
+    storage,
+    design:{
+      theme:cleanCfg.theme,
+      acc:cleanCfg.acc,
+      layout:cleanCfg.layout,
+      font:cleanCfg.font,
+      num:cleanCfg.num,
+      intro:cleanCfg.intro,
+      pc:Object.assign({},cleanCfg.pc)
+    },
+    gamification:{
+      ...gamExport,
+      totalXp:gamState.totalXp,
+      level:lv.level,
+      rank:lv.rank.name,
+      streak:gamState.streak
+    },
+    workouts:cleanWorkouts,
+    customEx:[...cleanCfg.customEx],
+    history:cleanHistory,
+    startSound:startSndId(),
+    finalSound:finalSndId(),
+    haptics:HapticEngine.isEnabled()
+  };
+}
 $('#wexp').onclick=()=>{
   try{
     triggerHaptic('medium');
-    const data={
-      app:'EMOM',
-      version:APP_VERSION,
-      exportedAt:new Date().toISOString(),
-      workouts:W,
-      customEx:cfg.customEx||[],
-      history:loadHistory(),
-      gamification:GamificationEngine.exportState(),
-      startSound:startSndId(),
-      finalSound:finalSndId(),
-      haptics:HapticEngine.isEnabled()
-    };
+    const data=buildFullStorageSnapshot();
+    const keyCount=Object.keys(data.storage).length;
     const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
     a.href=url;
-    a.download=`emom-workouts-${dayKey()}.json`;
+    a.download=`emom-pro-backup-${dayKey()}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
-    toast('JSON-Datei exportiert');
+    toast(`Backup gespeichert: ${keyCount} Keys inkl. XP, Streak & Akzentfarbe`,3400);
   }catch(e){toast('Export fehlgeschlagen');}
 };
 $('#wimp').onclick=()=>{triggerHaptic('medium');$('#wfile').click();};
@@ -5953,83 +6324,185 @@ $('#wfile').onchange=e=>{
   reader.onload=()=>{
     try{
       const obj=JSON.parse(String(reader.result||'{}'));
-      const src=obj&&typeof obj.workouts==='object'?obj.workouts:(obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:null);
-      const hasHist=obj&&Array.isArray(obj.history);
-      const hasSnd=obj&&(typeof obj.startSound==='string'||typeof obj.finalSound==='string');
-      const hasGam=obj&&obj.gamification&&typeof obj.gamification==='object';
-      const hasHaptics=obj&&typeof obj.haptics==='boolean';
-      if(!src&&!hasHist&&!hasSnd&&!hasGam&&!hasHaptics)throw new Error('invalid');
-      let count=0,histCount=0,gamImported=false;
-      if(src){
-        for(const [k,v] of Object.entries(src)){
-          if(v&&typeof v==='object'&&v.mode){
-            W[k]=JSON.parse(JSON.stringify(v));
-            count++;
+      if(!obj||typeof obj!=='object'||Array.isArray(obj))throw new Error('invalid');
+
+      const hasSnapshot=obj.storage&&typeof obj.storage==='object'&&!Array.isArray(obj.storage);
+      const src=(obj.workouts&&typeof obj.workouts==='object'&&!Array.isArray(obj.workouts))
+        ?obj.workouts
+        :(!hasSnapshot&&!Array.isArray(obj.history)&&!obj.gamification&&!obj.design&&!obj.startSound&&!obj.finalSound&&typeof obj.haptics!=='boolean'?obj:null);
+      const hasHist=Array.isArray(obj.history);
+      const hasDesign=obj.design&&typeof obj.design==='object'&&!Array.isArray(obj.design);
+      const hasSnd=typeof obj.startSound==='string'||typeof obj.finalSound==='string';
+      const hasGam=obj.gamification&&typeof obj.gamification==='object'&&!Array.isArray(obj.gamification);
+      const hasHaptics=typeof obj.haptics==='boolean';
+
+      if(!hasSnapshot&&!src&&!hasHist&&!hasDesign&&!hasSnd&&!hasGam&&!hasHaptics)throw new Error('invalid');
+
+      let restoredKeys=0;
+      let count=0,histCount=0,gamImported=false,designApplied=false;
+
+      if(hasSnapshot){
+        const validEntries=[];
+        for(const [k,v] of Object.entries(obj.storage)){
+          if(!isAppStorageKey(k)||v===null||v===undefined)continue;
+          validEntries.push([k,v]);
+        }
+        if(!validEntries.length)throw new Error('empty-snapshot');
+
+        try{
+          for(const k of listAppStorageKeys()){
+            localStorage.removeItem(k);
+          }
+        }catch(err){}
+
+        let parsedCfgFromSnapshot=null;
+        let parsedGamFromSnapshot=null;
+        for(const [k,v] of validEntries){
+          const rawStr=typeof v==='string'?v:JSON.stringify(v);
+          try{
+            if(k==='cal-timer2'){
+              parsedCfgFromSnapshot=sanitizeCfgBackup(JSON.parse(rawStr));
+              localStorage.setItem(k,JSON.stringify(parsedCfgFromSnapshot));
+            }else if(k==='cal-workouts'){
+              const rawW=JSON.parse(rawStr);
+              const nextW={};
+              if(rawW&&typeof rawW==='object'&&!Array.isArray(rawW)){
+                for(const [wk,wv] of Object.entries(rawW)){
+                  if(wk==='__proto__'||wk==='constructor'||wk==='prototype')continue;
+                  if(wv&&typeof wv==='object'&&wv.mode){
+                    nextW[wk]=sanitizeWorkoutBackupItem(wv);
+                    count++;
+                  }
+                }
+              }
+              W=nextW;
+              localStorage.setItem(k,JSON.stringify(nextW));
+            }else if(k===HISTORY_KEY){
+              const rawH=JSON.parse(rawStr);
+              const nextH=Array.isArray(rawH)
+                ?rawH.filter(h=>h&&typeof h==='object'&&h.dateISO).map(sanitizeHistoryBackupEntry).sort((a,b)=>new Date(b.dateISO)-new Date(a.dateISO))
+                :[];
+              histCount=nextH.length;
+              localStorage.setItem(k,JSON.stringify(nextH));
+            }else if(k===GamificationEngine.STORAGE_KEY){
+              parsedGamFromSnapshot=JSON.parse(rawStr);
+            }else{
+              localStorage.setItem(k,rawStr);
+            }
+            restoredKeys++;
+          }catch(err){
+            localStorage.setItem(k,rawStr);
+            restoredKeys++;
           }
         }
-      }
-      if(Array.isArray(obj.customEx)){
-        for(const ex of obj.customEx){
-          const t=String(ex||'').trim();
-          if(t&&!cfg.customEx.some(x=>x.toLowerCase()===t.toLowerCase()))cfg.customEx.push(t);
+
+        if(parsedCfgFromSnapshot){
+          cfg=parsedCfgFromSnapshot;
+          designApplied=true;
+        }else{
+          cfg=sanitizeCfgBackup(hasDesign?obj.design:{});
+          if(hasDesign)designApplied=true;
+          localStorage.setItem('cal-timer2',JSON.stringify(cfg));
+        }
+
+        if(hasDesign&&!parsedCfgFromSnapshot){
+          cfg=sanitizeCfgBackup(Object.assign({},cfg,obj.design,{pc:Object.assign({},cfg.pc,obj.design.pc)}));
+          localStorage.setItem('cal-timer2',JSON.stringify(cfg));
+          designApplied=true;
+        }
+
+        if(parsedGamFromSnapshot){
+          GamificationEngine.replaceState(parsedGamFromSnapshot);
+          gamImported=true;
+        }else if(hasGam){
+          GamificationEngine.replaceState(obj.gamification);
+          gamImported=true;
+        }else if(hasHist){
+          GamificationEngine.importState(null,loadHistory());
+          gamImported=true;
+        }
+
+        try{
+          localStorage.setItem('cal-v0113-ui','1');
+          localStorage.setItem('cal-v092-emom','1');
+          localStorage.setItem(PRESETS_KEY,'1');
+        }catch(err){}
+
+        const hapVal=localStorage.getItem('emom_haptics');
+        if(hapVal!==null)HapticEngine.setEnabled(hapVal!=='false'&&hapVal!=='0',true);
+      }else{
+        if(src){
+          for(const [k,v] of Object.entries(src)){
+            if(k==='__proto__'||k==='constructor'||k==='prototype')continue;
+            if(v&&typeof v==='object'&&v.mode){
+              W[k]=sanitizeWorkoutBackupItem(v);
+              count++;
+            }
+          }
+        }
+        if(hasDesign){
+          cfg=sanitizeCfgBackup(Object.assign({},cfg,obj.design,{pc:Object.assign({},cfg.pc,obj.design.pc)}));
+          designApplied=true;
+        }
+        if(Array.isArray(obj.customEx)){
+          for(const ex of obj.customEx){
+            const t=String(ex||'').trim();
+            if(t&&!cfg.customEx.some(x=>x.toLowerCase()===t.toLowerCase()))cfg.customEx.push(t);
+          }
+        }
+        if(obj.startSound&&START_SOUNDS.some(t=>t[0]===obj.startSound)){
+          cfg.startSnd=obj.startSound;
+          try{localStorage.setItem(START_SND_KEY,cfg.startSnd);}catch(err){}
+        }
+        if(obj.finalSound&&FINAL_SOUNDS.some(t=>t[0]===obj.finalSound)){
+          cfg.finalSnd=obj.finalSound;
+          try{localStorage.setItem(FINAL_SND_KEY,cfg.finalSnd);}catch(err){}
+        }
+        if(hasHaptics)HapticEngine.setEnabled(obj.haptics,true);
+        if(hasHist){
+          const cur=loadHistory();
+          const seenIds=new Set(cur.map(x=>x.id).filter(Boolean));
+          const seenKeys=new Set(cur.map(x=>(x.dateISO||'')+'|'+(x.title||'')));
+          for(const h of obj.history){
+            if(!h||typeof h!=='object'||!h.dateISO)continue;
+            const hk=(h.dateISO||'')+'|'+(h.title||'');
+            if((h.id&&seenIds.has(h.id))||seenKeys.has(hk))continue;
+            const entry=sanitizeHistoryBackupEntry(h);
+            cur.push(entry);
+            seenIds.add(entry.id);
+            seenKeys.add(hk);
+            histCount++;
+          }
+          if(histCount)saveHistory(cur.sort((a,b)=>new Date(b.dateISO)-new Date(a.dateISO)));
+        }
+        if(hasGam||hasHist){
+          const allHist=loadHistory();
+          const st=GamificationEngine.importState(hasGam?obj.gamification:null,allHist);
+          if(st)gamImported=true;
         }
         save();
+        saveW();
       }
-      if(obj.startSound&&START_SOUNDS.some(t=>t[0]===obj.startSound)){
-        cfg.startSnd=obj.startSound;
-        try{localStorage.setItem(START_SND_KEY,cfg.startSnd);}catch(err){}
-        save();
-      }
-      if(obj.finalSound&&FINAL_SOUNDS.some(t=>t[0]===obj.finalSound)){
-        cfg.finalSnd=obj.finalSound;
-        try{localStorage.setItem(FINAL_SND_KEY,cfg.finalSnd);}catch(err){}
-        save();
-      }
-      if(hasHaptics){
-        HapticEngine.setEnabled(obj.haptics,true);
-      }
-      if(hasHist){
-        const cur=loadHistory();
-        const seenIds=new Set(cur.map(x=>x.id).filter(Boolean));
-        const seenKeys=new Set(cur.map(x=>(x.dateISO||'')+'|'+(x.title||'')));
-        for(const h of obj.history){
-          if(!h||typeof h!=='object'||!h.dateISO)continue;
-          const hk=(h.dateISO||'')+'|'+(h.title||'');
-          if((h.id&&seenIds.has(h.id))||seenKeys.has(hk))continue;
-          const entry={
-            id:String(h.id||(Date.now()+'-'+Math.random().toString(36).slice(2,7))),
-            title:String(h.title||'EMOM Training'),
-            mode:String(h.mode||'emom'),
-            dateISO:String(h.dateISO),
-            durationSec:Math.max(0,Number(h.durationSec)||0),
-            durationFormatted:String(h.durationFormatted||fmt(Math.max(0,Number(h.durationSec)||0))),
-            rounds:Math.max(1,Number(h.rounds)||1),
-            xpEarned:Math.max(0,Number(h.xpEarned)||0),
-            exercises:Array.isArray(h.exercises)?h.exercises.filter(x=>x&&x.name).map(x=>({name:String(x.name),totalWorkSeconds:Math.max(0,Number(x.totalWorkSeconds)||0),sets:Math.max(1,Number(x.sets)||1)})):undefined
-          };
-          cur.push(entry);
-          seenIds.add(entry.id);
-          seenKeys.add(hk);
-          histCount++;
-        }
-        if(histCount)saveHistory(cur.sort((a,b)=>new Date(b.dateISO)-new Date(a.dateISO)));
-      }
-      if(hasGam||hasHist){
-        const allHist=loadHistory();
-        const st=GamificationEngine.importState(hasGam?obj.gamification:null,allHist);
-        if(st)gamImported=true;
-      }
-      saveW();wRender();
+
+      applyTheme();
+      render();
+      wRender();
       GamificationEngine.renderStatusBar();
       GamificationEngine.renderAthleteCard();
+      renderHistoryCount();
       if(!$('#v-set').hidden)renderSet();
       triggerHaptic('success');
-      const parts=[];
-      if(count)parts.push(`${count} Workout${count===1?'':'s'}`);
-      if(histCount)parts.push(`${histCount} Historieneintrag${histCount===1?'':'e'}`);
-      if(gamImported&&!count&&!histCount)parts.push('XP & Streak');
-      if(hasHaptics&&!count&&!histCount&&!gamImported)parts.push('Einstellungen');
-      toast(parts.length?parts.join(' & ')+' importiert':'Keine neuen Daten gefunden');
+
+      const summaryMsg=hasSnapshot
+        ?`Backup eingespielt: ${restoredKeys} Keys (XP, Streak & Design aktiv)`
+        :[
+          count?`${count} Workout${count===1?'':'s'}`:'',
+          histCount?`${histCount} Historieneintrag${histCount===1?'':'e'}`:'',
+          gamImported?'XP & Streak':'',
+          designApplied?'Design & Akzentfarbe':''
+        ].filter(Boolean).join(', ')+' importiert';
+      toast(summaryMsg||'Backup importiert',1800);
+      setTimeout(()=>{try{location.reload();}catch(err){}},650);
     }catch(err){toast('Ungültige JSON-Datei');}
   };
   reader.readAsText(file);
@@ -6241,7 +6714,7 @@ function guideHtml(){
 
     <details class="gcard" open>
       <summary>
-        <span class="gsum-l"><span class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>XP-Verdienste &amp; Ränge</span></span>
+        <span class="gsum-l"><span class="gico">${getSymbolSvg('bolt','bolt')}</span><span>XP-Verdienste &amp; Ränge</span></span>
         <i class="gchev" aria-hidden="true"></i>
       </summary>
       <div class="gbody">
@@ -6263,7 +6736,7 @@ function guideHtml(){
 
     <details class="gcard" open>
       <summary>
-        <span class="gsum-l"><span class="gico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.4 3.2-1.2 5.3-3 7.2C7.4 10.9 6 12.7 6 15.2A6 6 0 0 0 18 15c0-3.3-2.1-6.1-4.3-8.4-.7-.8-1.4-2.3-1.7-4.6zm0 16.5a2.8 2.8 0 0 1-2.8-2.8c0-1.4.9-2.4 2.1-3.6.5-.5 1-1.1 1.3-1.8.8 1.2 2.2 2.9 2.2 5.2 0 1.7-1.2 3-2.8 3z"/></svg></span><span>Streaks &amp; Ruhetags-Schutz</span></span>
+        <span class="gsum-l"><span class="gico">${getSymbolSvg('flame','flame')}</span><span>Streaks &amp; Ruhetags-Schutz</span></span>
         <i class="gchev" aria-hidden="true"></i>
       </summary>
       <div class="gbody">
