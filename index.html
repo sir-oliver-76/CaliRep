@@ -208,7 +208,7 @@ main#setup{
   justify-content:space-between;
   min-height:118px;
 }
-.hero-txt{position:relative;z-index:2;max-width:68%}
+.hero-txt{position:relative;z-index:2;width:100%;max-width:calc(100% - 140px)}
 .hero-brand{
   display:flex;
   align-items:flex-start;
@@ -274,16 +274,23 @@ main#setup{
 }
 .hero-desc{
   font-size:.86rem;
-  line-height:1.38;
-  min-height:2.76em;
+  line-height:1.4;
+  min-height:2.8em;
   color:var(--mut);
   margin:0;
   display:flex;
+  flex-direction:column;
   align-items:flex-start;
+  gap:2px;
 }
-.hero-desc.single-line{
-  white-space:nowrap;
+.hero-line{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:1px 6px;
 }
+.hero-unit{white-space:nowrap}
+.hero-sep{opacity:.55}
 .hero-art{
   position:absolute;
   right:-4px;
@@ -298,6 +305,21 @@ main#setup{
   z-index:1;
 }
 .hero-art svg{width:100%;height:100%}
+@keyframes hero-spin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.hero-art .hero-ring{
+  transform-box:view-box;
+  transform-origin:center;
+  will-change:transform;
+}
+.hero-art .hero-ring-outer{animation:hero-spin 45s linear infinite}
+.hero-art .hero-ring-mid{animation:hero-spin 60s linear infinite}
+.hero-art .hero-ring-inner{animation:hero-spin 30s linear infinite reverse}
+@media (prefers-reduced-motion:reduce){
+  .hero-art .hero-ring{animation:none;will-change:auto}
+}
 
 /* Mode Tabs – rahmenlos */
 .tabs{
@@ -995,6 +1017,26 @@ button.wdel svg{width:16px;height:16px}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   flex-shrink:0;
 }
+#run.done .run-meta{
+  height:auto;
+  min-height:clamp(102px,16.5vh,134px);
+  max-height:none;
+  overflow:visible;
+}
+#run.done #info{
+  height:auto;
+  min-height:clamp(24px,4vh,34px);
+  max-height:none;
+  max-width:100%;
+  padding:2px 8px;
+  line-height:1.3;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  word-break:break-word;
+  text-align:center;
+}
+#run.done #nx:empty,#run.done #tot:empty{display:none}
 #nx{
   width:100%;
   height:clamp(32px,5.6vh,46px);
@@ -1041,6 +1083,15 @@ button.wdel svg{width:16px;height:16px}
 }
 #mute{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #mute small{font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.wake-ind{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:16px;
+  font-size:.68rem;font-weight:700;letter-spacing:.03em;
+  opacity:.72;line-height:1;
+  flex-shrink:0;
+}
+.wake-ind[hidden]{display:none}
+.wake-ind svg{width:12px;height:12px;flex-shrink:0}
 
 /* Layout Variants */
 [data-layout=minimal] #run:is(.prep,.work,.rest,.done){
@@ -2202,6 +2253,34 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   border-color:color-mix(in srgb,var(--fg) 10%,transparent);
   color:var(--mut);
 }
+.hist-badge{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  height:auto;
+  max-width:100%;
+  margin-top:3px;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:.7rem;
+  font-weight:700;
+  line-height:1.3;
+  white-space:normal;
+  word-break:break-word;
+  text-align:left;
+}
+.hist-badge.warn{
+  background:rgba(248,113,113,.14);
+  border:1px solid rgba(248,113,113,.32);
+  color:#fca5a5;
+}
+.hist-badge.partial{
+  background:rgba(251,191,36,.14);
+  border:1px solid rgba(251,191,36,.32);
+  color:#fcd34d;
+}
+:root[data-theme="light"] .hist-badge.warn{color:#b91c1c;background:rgba(220,38,38,.09);border-color:rgba(220,38,38,.24)}
+:root[data-theme="light"] .hist-badge.partial{color:#b45309;background:rgba(217,119,6,.10);border-color:rgba(217,119,6,.26)}
 .hist-empty{
   padding:28px 14px;
   text-align:center;
@@ -2279,6 +2358,10 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   color:var(--mut);
   margin-top:4px;
   font-weight:600;
+  line-height:1.3;
+  max-width:100%;
+  white-space:normal;
+  word-break:break-word;
 }
 .gam-rankup{
   display:inline-flex;
@@ -2466,7 +2549,40 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
   color:var(--mut);
   line-height:1.35;
   padding:4px 0;
+  max-width:100%;
+  white-space:normal;
+  word-break:break-word;
 }
+.gam-anticheat{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  height:auto;
+  max-width:100%;
+  margin-top:8px;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.02em;
+  line-height:1.3;
+  white-space:normal;
+  word-break:break-word;
+  text-align:center;
+}
+.gam-anticheat.warn{
+  background:rgba(248,113,113,.14);
+  border:1px solid rgba(248,113,113,.34);
+  color:#fca5a5;
+}
+.gam-anticheat.partial{
+  background:rgba(251,191,36,.14);
+  border:1px solid rgba(251,191,36,.34);
+  color:#fcd34d;
+}
+:root[data-theme="light"] .gam-anticheat.warn{color:#b91c1c;background:rgba(220,38,38,.09);border-color:rgba(220,38,38,.24)}
+:root[data-theme="light"] .gam-anticheat.partial{color:#b45309;background:rgba(217,119,6,.10);border-color:rgba(217,119,6,.26)}
 .gam-prog-head{
   display:flex;
   align-items:center;
@@ -2636,20 +2752,26 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
           </defs>
           <circle cx="70" cy="70" r="64" fill="url(#emom-glow)"/>
           <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".18" stroke-width="1.4"/>
-          <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".24" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
-          <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".95" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
-          <circle cx="70" cy="70" r="58.5" stroke="#ffffff" stroke-opacity=".42" stroke-width=".9" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
-          <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".24" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
-          <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
-          <circle cx="70" cy="70" r="58.5" stroke="#ffffff" stroke-opacity=".38" stroke-width=".9" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
+          <g class="hero-ring hero-ring-outer">
+            <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".24" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
+            <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".95" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
+            <circle cx="70" cy="70" r="58.5" stroke="#ffffff" stroke-opacity=".42" stroke-width=".9" stroke-linecap="round" stroke-dasharray="100 268" transform="rotate(-90 70 70)"/>
+            <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".24" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
+            <circle cx="70" cy="70" r="58.5" stroke="var(--acc)" stroke-opacity=".92" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
+            <circle cx="70" cy="70" r="58.5" stroke="#ffffff" stroke-opacity=".38" stroke-width=".9" stroke-linecap="round" stroke-dasharray="86 282" transform="rotate(90 70 70)"/>
+          </g>
           <circle cx="70" cy="70" r="51.5" stroke="var(--acc)" stroke-opacity=".22" stroke-width="1.4"/>
           <g mask="url(#emom-ring-mask)">
             <path d="M 33.58 106.42 A 51.5 51.5 0 1 0 30.55 36.90" stroke="var(--acc)" stroke-opacity=".92" stroke-width="4.6" stroke-linecap="round"/>
             <path d="M 33.58 106.42 A 51.5 51.5 0 0 0 112.19 99.54" stroke="url(#emom-arc-hi)" stroke-width="4.6" stroke-linecap="round"/>
           </g>
           <circle cx="70" cy="70" r="44.5" stroke="var(--acc)" stroke-opacity=".22" stroke-width="1.4"/>
-          <circle cx="70" cy="70" r="44.5" stroke="var(--acc)" stroke-opacity=".48" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="72 28 52 24 64 40" transform="rotate(-155 70 70)"/>
-          <circle cx="70" cy="70" r="38" stroke="var(--acc)" stroke-opacity=".42" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="3.2 5.33"/>
+          <g class="hero-ring hero-ring-mid">
+            <circle cx="70" cy="70" r="44.5" stroke="var(--acc)" stroke-opacity=".48" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="72 28 52 24 64 40" transform="rotate(-155 70 70)"/>
+          </g>
+          <g class="hero-ring hero-ring-inner">
+            <circle cx="70" cy="70" r="38" stroke="var(--acc)" stroke-opacity=".42" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="3.2 5.33"/>
+          </g>
           <line x1="35" y1="39.5" x2="105" y2="39.5" stroke="var(--acc)" stroke-opacity=".38" stroke-width="7.2" stroke-linecap="round"/>
           <line x1="35" y1="39.5" x2="105" y2="39.5" stroke="var(--acc)" stroke-width="3.6" stroke-linecap="round"/>
           <line x1="36.5" y1="38.7" x2="103.5" y2="38.7" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>
@@ -2753,6 +2875,7 @@ input[type=color]{width:56px;height:42px;padding:2px;border:0;border-radius:10px
     <button id="mute" aria-label="Stimme"></button>
     <button id="stop">STOPP</button>
   </div>
+  <div id="wake-ind" class="wake-ind" aria-live="polite" hidden></div>
 </div>
 
 <div id="gam-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gam-mtitle">
@@ -2796,7 +2919,7 @@ const START_SND_KEY='emom_start_sound';
 const FINAL_SND_KEY='emom_final_sound';
 const DEF=()=>({
   font:'grotesk',vol:1,tick:false,snd:'orig',startSnd:'classic',finalSnd:'tada_modern',layout:'ring',voiceName:'',rate:1.05,
-  theme:'dark',acc:'#8b5cf6',num:'bold',intro:true,
+  theme:'dark',acc:'#8b5cf6',num:'bold',intro:true,wakelock:true,
   pc:{work:'#22C55E',rest:'#F43F5E',prep:'#F59E0B'},
   mode:'emom',prep:10,voice:false,beep:true,
   ex:['Squats','Liegestütze','Klimmzüge','Dips'],
@@ -3064,12 +3187,23 @@ function render(){
   $('#tabs').innerHTML=Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" class="${k===cfg.mode?'on':''}">${v}</button>`).join('');
   const c=cfg[cfg.mode],E=names(),hd=$('#hdesc');
   let desc='';
-  if(cfg.mode==='emom')desc=`${E.length} Übungen, ${c.iv} s Arbeit${c.re?`, ${c.re} s Pause`:''} – ${c.d} Durchgänge.`;
-  else if(cfg.mode==='tab')desc=`Intervall: ${c.w} s Arbeit, ${c.re} s Pause – ${c.d} Durchgänge.`;
-  else if(cfg.mode==='amrap')desc=`So viele Runden wie möglich in ${c.m} Minuten.`;
-  else desc=`Einmaliger Countdown für Satzpausen.`;
-  hd.textContent=desc;
-  hd.classList.toggle('single-line',cfg.mode==='rest');
+  const line=(...parts)=>`<span class="hero-line">${parts.join('')}</span>`;
+  const unit=t=>`<span class="hero-unit">${t}</span>`;
+  const sep='<span class="hero-sep" aria-hidden="true">·</span>';
+  if(cfg.mode==='emom'){
+    const exTxt=`${E.length} ${E.length===1?'Übung':'Übungen'}`;
+    const line1=c.re?line(unit(exTxt),sep,unit(`${c.iv} Sek`),sep,unit(`${c.re} s Pause`)):line(unit(exTxt),sep,unit(`${c.iv} Sek`));
+    const line2=line(unit(`${c.d} ${c.d===1?'Durchgang':'Durchgänge'}`));
+    desc=line1+line2;
+  }else if(cfg.mode==='tab'){
+    desc=line(unit(`${c.w} Sek Arbeit`),sep,unit(`${c.re} Sek Pause`))+line(unit(`${c.d} ${c.d===1?'Durchgang':'Durchgänge'}`));
+  }else if(cfg.mode==='amrap'){
+    const exTxt=`${E.length} ${E.length===1?'Übung':'Übungen'}`;
+    desc=line(unit(exTxt),sep,unit('Max. Runden'))+line(unit(`${c.m} ${c.m===1?'Minute':'Minuten'}`));
+  }else{
+    desc=line(unit('Einmaliger Countdown'))+line(unit('Satzpausen'));
+  }
+  hd.innerHTML=desc;
 
   let h='<section class="card">';
   if(cfg.mode==='emom'||cfg.mode==='tab'){
@@ -3633,8 +3767,15 @@ function say(t,force){
 /* GamificationEngine: Gekapseltes XP-, Level-, Rang- & 48h-Streak-System (Offline-First) */
 const GamificationEngine=(()=>{
   const STORAGE_KEY='emom-gamification-v1';
-  const MIN_WORKOUT_SEC=180;   // Anti-Cheat: mindestens 3 Minuten Gesamtdauer
-  const DAILY_CAP_SEC=3600;    // Anti-Cheat: maximal 60 Minuten XP-fähige Zeit pro Tag
+  const ANTI_CHEAT={
+    minWorkoutSec:180,     // Mindestdauer: 3 Minuten (180s) tatsächliche Trainingszeit
+    fullMinRatio:0.90,     // >= 90 % Sollzeit (und >= 180s) => volle XP
+    partialMinRatio:0.50,  // 50 %–89 % Sollzeit (und >= 180s) => reduzierte XP
+    partialXpFactor:0.50,  // Faktor für reduzierte XP bei stark verkürztem/übersprungenem Training
+    dailyCapSec:3600       // Maximal 60 Minuten XP-fähige Zeit pro Tag
+  };
+  const MIN_WORKOUT_SEC=ANTI_CHEAT.minWorkoutSec;
+  const DAILY_CAP_SEC=ANTI_CHEAT.dailyCapSec;
   const STREAK_WINDOW_MS=48*3600*1000; // 48-Stunden-Fenster (1 Ruhetag ohne Verlust)
   const MAX_FREEZES=2;
 
@@ -3988,29 +4129,30 @@ const GamificationEngine=(()=>{
     return false;
   }
 
-  function computeXpBreakdown({mode,phases,totalSec,config,state}){
-    const workoutSec=computeWorkoutSeconds(phases,totalSec);
+  function computePlannedXpPreview({mode,phases,totalSec,config,state}){
+    const plannedSec=computeWorkoutSeconds(phases,totalSec);
     const isRestOnly=mode==='rest';
-    const meetsMinDuration=!isRestOnly&&workoutSec>=MIN_WORKOUT_SEC;
+    const meetsMinDuration=!isRestOnly&&plannedSec>=ANTI_CHEAT.minWorkoutSec;
     let baseXp=0,completionBonus=0,firstOfDayBonus=0,totalEarned=0;
     let eligibleSec=0,capReached=false,intensityMultiplier=1;
 
     if(meetsMinDuration){
-      const remainingCapSec=Math.max(0,DAILY_CAP_SEC-state.daily.trackedSeconds);
-      eligibleSec=Math.min(workoutSec,remainingCapSec);
-      capReached=remainingCapSec===0||eligibleSec<workoutSec;
-
+      const remainingCapSec=Math.max(0,ANTI_CHEAT.dailyCapSec-state.daily.trackedSeconds);
+      eligibleSec=Math.min(plannedSec,remainingCapSec);
+      capReached=remainingCapSec===0||eligibleSec<plannedSec;
       if(eligibleSec>0){
         intensityMultiplier=isShortIntervalWorkout(mode,config)?1.2:1.0;
         baseXp=Math.round((eligibleSec/60)*10*intensityMultiplier);
-        const isFirstToday=state.daily.workoutsCompleted===0;
+        const firstBonusUsed=Boolean(state.daily.firstBonusAwarded)||(state.daily.workoutsCompleted>0);
         completionBonus=50;
-        firstOfDayBonus=isFirstToday?50:0;
+        firstOfDayBonus=firstBonusUsed?0:50;
         totalEarned=baseXp+completionBonus+firstOfDayBonus;
       }
     }
     return {
-      workoutSec,
+      workoutSec:plannedSec,
+      plannedSec,
+      actualSec:plannedSec,
       isRestOnly,
       meetsMinDuration,
       eligibleSec,
@@ -4023,22 +4165,92 @@ const GamificationEngine=(()=>{
     };
   }
 
-  function estimateWorkoutXp({mode,phases,totalSec,config}){
-    const state=load();
-    return computeXpBreakdown({mode,phases,totalSec,config,state});
+  function evaluateWorkoutCompletion({mode,phases,totalSec,actualSec,skipCount,skippedSec,config,state}){
+    const plannedSec=computeWorkoutSeconds(phases,totalSec);
+    const realSec=(actualSec!==undefined&&actualSec!==null)
+      ?Math.max(0,Math.min(plannedSec||0,Math.round(Number(actualSec)||0)))
+      :plannedSec;
+    const isRestOnly=mode==='rest';
+    const completionRatio=plannedSec>0?Math.min(1,realSec/plannedSec):0;
+    let xpStatus='full',xpReason='';
+    let meetsMinDuration=false;
+    let baseXp=0,completionBonus=0,firstOfDayBonus=0,totalEarned=0;
+    let eligibleSec=0,capReached=false,intensityMultiplier=1;
+
+    if(isRestOnly){
+      xpStatus='rest_only';
+    }else if(realSec<ANTI_CHEAT.minWorkoutSec){
+      xpStatus='too_short';
+      xpReason='Zeit nicht eingehalten · 0 XP';
+    }else if(completionRatio<ANTI_CHEAT.partialMinRatio){
+      xpStatus='incomplete_zero';
+      xpReason='Zeit nicht eingehalten · 0 XP';
+    }else{
+      meetsMinDuration=true;
+      const isFull=completionRatio>=ANTI_CHEAT.fullMinRatio;
+      xpStatus=isFull?'full':'reduced';
+      xpReason=isFull?'':'Unvollständig';
+      const remainingCapSec=Math.max(0,ANTI_CHEAT.dailyCapSec-state.daily.trackedSeconds);
+      eligibleSec=Math.min(realSec,remainingCapSec);
+      capReached=remainingCapSec===0||eligibleSec<realSec;
+      if(eligibleSec>0){
+        intensityMultiplier=isShortIntervalWorkout(mode,config)?1.2:1.0;
+        const rawBase=Math.round((eligibleSec/60)*10*intensityMultiplier);
+        if(isFull){
+          baseXp=rawBase;
+          const firstBonusUsed=Boolean(state.daily.firstBonusAwarded)||(state.daily.workoutsCompleted>0);
+          completionBonus=50;
+          firstOfDayBonus=firstBonusUsed?0:50;
+          totalEarned=baseXp+completionBonus+firstOfDayBonus;
+        }else{
+          baseXp=Math.round(rawBase*ANTI_CHEAT.partialXpFactor);
+          completionBonus=0;
+          firstOfDayBonus=0;
+          totalEarned=baseXp;
+        }
+      }
+    }
+    return {
+      workoutSec:realSec,
+      plannedSec,
+      actualSec:realSec,
+      completionRatio,
+      skipCount:Math.max(0,Number(skipCount)||0),
+      skippedSec:Math.max(0,Math.round(Number(skippedSec)||0)),
+      isRestOnly,
+      meetsMinDuration,
+      xpStatus,
+      xpReason,
+      eligibleSec,
+      capReached,
+      intensityMultiplier,
+      baseXp,
+      completionBonus,
+      firstOfDayBonus,
+      totalEarned
+    };
   }
 
-  function recordCompletedWorkout({mode,phases,totalSec,config,rounds}){
+  function estimateWorkoutXp({mode,phases,totalSec,config}){
+    const state=load();
+    return computePlannedXpPreview({mode,phases,totalSec,config,state});
+  }
+
+  function recordCompletedWorkout({mode,phases,totalSec,actualSec,skipCount,skippedSec,config,rounds}){
     const now=Date.now();
     const today=localDayKey(now);
     const state=load();
     const prevLevelInfo=calcLevelInfo(state.totalXp);
 
-    const xp=computeXpBreakdown({mode,phases,totalSec,config,state});
+    const xp=evaluateWorkoutCompletion({mode,phases,totalSec,actualSec,skipCount,skippedSec,config,state});
     const {
       workoutSec,
+      plannedSec,
+      completionRatio,
       isRestOnly,
       meetsMinDuration,
+      xpStatus,
+      xpReason,
       eligibleSec,
       capReached,
       intensityMultiplier,
@@ -4055,7 +4267,10 @@ const GamificationEngine=(()=>{
         state.daily.xpEarned+=totalEarned;
       }
 
-      state.daily.workoutsCompleted+=1;
+      if(xpStatus==='full'){
+        state.daily.workoutsCompleted+=1;
+        if(firstOfDayBonus>0)state.daily.firstBonusAwarded=true;
+      }
       state.totalXp+=totalEarned;
       state.stats.totalWorkouts+=1;
       state.stats.totalMinutes+=Math.round(workoutSec/60);
@@ -4110,14 +4325,18 @@ const GamificationEngine=(()=>{
         at:new Date(now).toISOString(),
         mode,
         durationSec:workoutSec,
+        plannedSec,
         xp:totalEarned,
+        xpStatus,
         rounds:rounds||0
       });
       if(state.history.length>30)state.history=state.history.slice(-30);
     }else if(isRestOnly){
       streakStatusNote='Reiner Pausen-Timer zählt nicht für XP oder Streak.';
+    }else if(xpStatus==='incomplete_zero'){
+      streakStatusNote='Unter 50 % der Soll-Zeit abgeschlossen · 0 XP (Anti-Cheat).';
     }else{
-      streakStatusNote='Workouts unter 3 Minuten geben keine XP (Anti-Cheat).';
+      streakStatusNote='Unter 3 Minuten aktive Trainingszeit · 0 XP (Anti-Cheat).';
     }
 
     const nextLevelInfo=calcLevelInfo(state.totalXp);
@@ -4127,8 +4346,15 @@ const GamificationEngine=(()=>{
     return {
       mode,
       workoutSec,
+      plannedSec,
+      actualSec:workoutSec,
+      completionRatio,
+      skipCount:xp.skipCount,
+      skippedSec:xp.skippedSec,
       isRestOnly,
       meetsMinDuration,
+      xpStatus,
+      xpReason,
       eligibleSec,
       capReached,
       intensityMultiplier,
@@ -4335,12 +4561,27 @@ const GamificationEngine=(()=>{
     sheet.style.setProperty('--rank-c',rank.color);
 
     let breakdownHtml='';
+    let statusBadgeHtml='';
+    const pctDone=res.plannedSec>0?Math.round((res.completionRatio||0)*100):0;
     if(res.isRestOnly){
       breakdownHtml='<div class="gam-warn">Pausen-Timer abgeschlossen. Für XP und Streak wähle EMOM, Intervall oder AMRAP.</div>';
-    }else if(!res.meetsMinDuration){
-      breakdownHtml=`<div class="gam-warn">Workout dauerte ${fmt(res.workoutSec)} Min. Mindestens <b>3:00 Min.</b> nötig, um XP zu sammeln (Anti-Cheat).</div>`;
+    }else if(res.xpStatus==='too_short'){
+      statusBadgeHtml='<div class="gam-anticheat warn">Zeit nicht eingehalten · 0 XP</div>';
+      breakdownHtml=`<div class="gam-warn">Aktive Trainingszeit: <b>${fmt(res.workoutSec)} Min.</b> (Soll: ${fmt(res.plannedSec)} Min.). Mindestens <b>3:00 Min.</b> echte Zeit nötig, um XP zu sammeln.</div>`;
+    }else if(res.xpStatus==='incomplete_zero'){
+      statusBadgeHtml='<div class="gam-anticheat warn">Zeit nicht eingehalten · 0 XP</div>';
+      breakdownHtml=`<div class="gam-warn">Nur <b>${fmt(res.workoutSec)}</b> von <b>${fmt(res.plannedSec)} Min.</b> (${pctDone} %) absolviert. Bei starkem Überspringen (&lt; 50 % Sollzeit) werden <b>0 XP</b> vergeben.</div>`;
     }else if(res.totalEarned===0&&res.capReached){
       breakdownHtml='<div class="gam-warn">Starkes Pensum! Dein Tageslimit von <b>60 Minuten</b> für XP ist heute bereits ausgeschöpft.</div>';
+    }else if(res.xpStatus==='reduced'){
+      statusBadgeHtml='<div class="gam-anticheat partial">Unvollständig · Reduzierte XP</div>';
+      const mins=(res.eligibleSec/60).toFixed(1).replace('.0','');
+      const multNote=res.intensityMultiplier>1?`${mins} Min · 1,2× Boost · 50 % Faktor`:`${mins} Min · 50 % Faktor`;
+      breakdownHtml=`
+        <div class="gam-row pos"><span>Reduzierte Basis-XP <small>(${multNote})</small></span><b>+${res.baseXp} XP</b></div>
+        <div class="gam-warn">Nur ${pctDone} % der Sollzeit (${fmt(res.workoutSec)} / ${fmt(res.plannedSec)} Min.) – Abschluss- und Tages-Bonus entfallen.</div>
+        ${res.capReached?'<div class="gam-warn">Hinweis: Tageslimit von 60 Min. anteilig erreicht.</div>':''}
+        <div class="gam-row tot"><span>Gesamt verdient</span><b>+${res.totalEarned} XP</b></div>`;
     }else{
       const mins=(res.eligibleSec/60).toFixed(1).replace('.0','');
       const multNote=res.intensityMultiplier>1?`${mins} Min · 1,2× Intervall-Boost`:`${mins} Min · 10 XP/Min`;
@@ -4358,15 +4599,21 @@ const GamificationEngine=(()=>{
     const headIco=showBadgeHead
       ?`<div class="gam-mico rankup">${getRankBadgeSVG(rank.idx,96,'mod')}</div>`
       :`<div class="gam-mico">${TROPHY_SVG}</div>`;
-    const headTitle=res.rankUp
-      ?'Neuer Rang freigeschaltet!'
-      :(res.leveledUp?'Neues Level erreicht!':'Workout abgeschlossen!');
+    const headTitle=(res.xpStatus==='too_short'||res.xpStatus==='incomplete_zero')
+      ?'Workout unvollständig'
+      :(res.xpStatus==='reduced'
+        ?'Workout teilweise beendet'
+        :(res.rankUp?'Neuer Rang freigeschaltet!':(res.leveledUp?'Neues Level erreicht!':'Workout abgeschlossen!')));
+    const subDur=(res.plannedSec&&res.workoutSec!==res.plannedSec)
+      ?`${MODES[res.mode]||''} · Ist ${fmt(res.workoutSec)} / Soll ${fmt(res.plannedSec)} Min.`
+      :`${MODES[res.mode]||''} · ${fmt(res.workoutSec)} Min.`;
 
     sheet.innerHTML=`
       <div class="gam-mhead">
         ${headIco}
         <h2 class="gam-mtitle" id="gam-mtitle">${headTitle}</h2>
-        <div class="gam-msub">${MODES[res.mode]||''} · ${fmt(res.workoutSec)} Min.</div>
+        <div class="gam-msub">${subDur}</div>
+        ${statusBadgeHtml}
         ${res.rankUp?`<div class="gam-rankup">NEUER RANG: ${esc(rank.name.toUpperCase())}!</div>`:''}
         ${res.leveledUp?`<div class="gam-lvlup">★ LEVEL UP! Lv. ${prev.level} → Lv. ${lv.level} ★</div>`:''}
       </div>
@@ -4531,26 +4778,100 @@ document.addEventListener('click',e=>{
 });
 
 /* Timer-Engine */
-let ph=[],idx=0,end=0,paused=false,remMs=0,iv=null,lastSec=null,total=0,rounds=0,finished=false,justStartedInitial=false;
-const WakeLockManager=(()=>{
-  let wakeLockSentinel=null,acquiring=false;
-  const isActive=()=>Boolean(iv&&!paused&&!finished);
-  async function acquireWakeLock(){
-    try{
-      if('wakeLock' in navigator&&isActive()&&!acquiring){
-        if(wakeLockSentinel&&!wakeLockSentinel.released)return;
-        acquiring=true;
-        const s=await navigator.wakeLock.request('screen');
-        acquiring=false;
-        if(!isActive()){
-          try{await s.release();}catch(e){}
-          return;
-        }
-        wakeLockSentinel=s;
-        s.addEventListener('release',()=>{if(wakeLockSentinel===s)wakeLockSentinel=null;});
+let ph=[],idx=0,end=0,paused=false,remMs=0,iv=null,lastSec=null,total=0,rounds=0,finished=false,justStartedInitial=false,workoutTiming=null;
+function flushPhaseTiming(completedNaturally){
+  if(!workoutTiming)return;
+  const p=ph[idx];
+  const nowPerf=performance.now();
+  const nowWall=Date.now();
+  if(p&&p.t!=='prep'){
+    const phaseCapMs=Math.max(0,(Number(p.d)||0)*1000);
+    const remainingCapMs=Math.max(0,phaseCapMs-(workoutTiming.phaseAccumulatedMs||0));
+    let perfSeg=0,wallSeg=0;
+    if(completedNaturally){
+      perfSeg=remainingCapMs;
+      wallSeg=remainingCapMs;
+    }else{
+      if(workoutTiming.phaseActiveSince!==null){
+        perfSeg=Math.max(0,Math.min(remainingCapMs,nowPerf-workoutTiming.phaseActiveSince));
       }
-    }catch(e){acquiring=false;}
+      if(workoutTiming.unpausedSinceWall!==null){
+        wallSeg=Math.max(0,Math.min(remainingCapMs,nowWall-workoutTiming.unpausedSinceWall));
+      }
+    }
+    workoutTiming.phaseAccumulatedMs=(workoutTiming.phaseAccumulatedMs||0)+perfSeg;
+    workoutTiming.activeElapsedMs+=perfSeg;
+    workoutTiming.wallUnpausedMs+=wallSeg;
   }
+  workoutTiming.phaseActiveSince=null;
+  workoutTiming.unpausedSinceWall=null;
+}
+const WakeLockManager=(()=>{
+  let wakeLockSentinel=null,acquiring=false,unavailable=false;
+  const SUN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  const isSupported=()=>Boolean(typeof navigator!=='undefined'&&'wakeLock' in navigator&&navigator.wakeLock&&typeof navigator.wakeLock.request==='function');
+  const isEnabled=()=>cfg.wakelock!==false;
+  const isActive=()=>Boolean(iv&&!paused&&!finished&&isEnabled());
+  const hasLock=()=>Boolean(wakeLockSentinel&&!wakeLockSentinel.released);
+
+  function updateIndicator(){
+    const el=$('#wake-ind');
+    if(!el)return;
+    if(!iv||finished){
+      el.hidden=true;
+      el.innerHTML='';
+      return;
+    }
+    el.hidden=false;
+    if(!isSupported()){
+      el.innerHTML=`${SUN_SVG}<span>Display an nicht unterstützt</span>`;
+    }else if(!isEnabled()){
+      el.innerHTML=`${SUN_SVG}<span>Display an: Aus</span>`;
+    }else if(paused){
+      el.innerHTML=`${SUN_SVG}<span>Display an pausiert</span>`;
+    }else if(hasLock()){
+      el.innerHTML=`${SUN_SVG}<span>Display bleibt an</span>`;
+    }else if(unavailable){
+      el.innerHTML=`${SUN_SVG}<span>Display an nicht verfügbar</span>`;
+    }else{
+      el.innerHTML=`${SUN_SVG}<span>Display an aktiv …</span>`;
+    }
+  }
+
+  async function acquireWakeLock(){
+    if(!isSupported()||!isActive()){
+      updateIndicator();
+      return;
+    }
+    if(hasLock()||acquiring){
+      updateIndicator();
+      return;
+    }
+    try{
+      acquiring=true;
+      unavailable=false;
+      const s=await navigator.wakeLock.request('screen');
+      acquiring=false;
+      if(!isActive()){
+        try{await s.release();}catch(e){}
+        updateIndicator();
+        return;
+      }
+      wakeLockSentinel=s;
+      try{
+        s.addEventListener('release',()=>{
+          if(wakeLockSentinel===s)wakeLockSentinel=null;
+          updateIndicator();
+        });
+      }catch(e){}
+      updateIndicator();
+    }catch(e){
+      acquiring=false;
+      unavailable=true;
+      updateIndicator();
+    }
+  }
+
   async function releaseWakeLock(){
     try{
       if(wakeLockSentinel){
@@ -4558,14 +4879,25 @@ const WakeLockManager=(()=>{
         wakeLockSentinel=null;
         await s.release();
       }
-    }catch(e){wakeLockSentinel=null;}
+    }catch(e){
+      wakeLockSentinel=null;
+    }
+    updateIndicator();
   }
+
+  function sync(){
+    if(isActive())return acquireWakeLock();
+    return releaseWakeLock();
+  }
+
   document.addEventListener('visibilitychange',()=>{
     try{
       if(document.visibilityState==='visible'&&isActive())acquireWakeLock();
+      else updateIndicator();
     }catch(e){}
   });
-  return {acquireWakeLock,releaseWakeLock};
+
+  return {isSupported,isEnabled,hasLock,acquireWakeLock,releaseWakeLock,sync,updateIndicator};
 })();
 function lock(){return WakeLockManager.acquireWakeLock();}
 function unlock(){return WakeLockManager.releaseWakeLock();}
@@ -4597,6 +4929,16 @@ function startPhase(i){
   $('#rf').style.strokeDashoffset=0;
   [...$('#bar').children].forEach((u,k)=>{u.firstChild.style.width=k<i?'100%':'0';});
   end=performance.now()+p.d*1000;lastSec=null;
+  if(workoutTiming){
+    workoutTiming.phaseAccumulatedMs=0;
+    if(p.t!=='prep'&&!paused){
+      workoutTiming.phaseActiveSince=performance.now();
+      workoutTiming.unpausedSinceWall=Date.now();
+    }else{
+      workoutTiming.phaseActiveSince=null;
+      workoutTiming.unpausedSinceWall=null;
+    }
+  }
   $('#run').className=p.t;
   $('#lab').textContent=p.label;
   const exEl=$('#ex');
@@ -4647,44 +4989,78 @@ function tick(){
   if(sec===60&&p.d>=150&&p.t==='work')say('Noch eine Minute');
   if(cfg.mode==='amrap'&&p.d>=240&&sec===Math.round(p.d/2))say('Halbzeit');
 }
-function next(){if(idx+1<ph.length)startPhase(idx+1);else finish();}
+function next(wasSkipped){
+  const cur=ph[idx];
+  flushPhaseTiming(!wasSkipped);
+  if(wasSkipped&&workoutTiming&&cur&&cur.t!=='prep'){
+    workoutTiming.skipCount+=1;
+    const phaseCapMs=Math.max(0,(Number(cur.d)||0)*1000);
+    workoutTiming.skippedSec+=Math.max(0,(phaseCapMs-(workoutTiming.phaseAccumulatedMs||0))/1000);
+  }
+  if(idx+1<ph.length)startPhase(idx+1);
+  else finish();
+}
 function finish(){
   clearInterval(iv);iv=null;finished=true;unlock();
+  const actualSec=workoutTiming
+    ?Math.max(0,Math.min(Math.round(workoutTiming.activeElapsedMs/1000),Math.round(workoutTiming.wallUnpausedMs/1000)))
+    :total;
+  const skipCount=workoutTiming?workoutTiming.skipCount:0;
+  const skippedSec=workoutTiming?Math.round(workoutTiming.skippedSec):0;
+  workoutTiming=null;
   const gamResult=GamificationEngine.recordCompletedWorkout({
     mode:cfg.mode,
     phases:ph,
     totalSec:total,
+    actualSec,
+    skipCount,
+    skippedSec,
     config:cfg,
     rounds
   });
-  const activeSec=gamResult.workoutSec||total;
+  const activeSec=gamResult.workoutSec;
+  const plannedSec=gamResult.plannedSec||total;
   const modeFallback=cfg.mode==='emom'?'EMOM Training':cfg.mode==='tab'?'Intervall-Training':cfg.mode==='amrap'?'AMRAP Zirkel':'Pausen-Timer';
   const wRounds=cfg.mode==='amrap'?rounds:(cfg.mode==='rest'?1:((cfg[cfg.mode]&&cfg[cfg.mode].d)||1));
+  const validForStats=gamResult.xpStatus==='full'||gamResult.xpStatus==='reduced';
   appendHistory({
     id:Date.now()+'-'+Math.random().toString(36).slice(2,7),
     title:activeWorkoutName||modeFallback,
     mode:cfg.mode,
     dateISO:new Date().toISOString(),
     durationSec:activeSec,
+    plannedSec,
     durationFormatted:fmt(activeSec),
     rounds:wRounds,
     xpEarned:gamResult.totalEarned||0,
-    exercises:computeWorkoutExercises(ph,cfg.mode,rounds)
+    xpStatus:gamResult.xpStatus,
+    xpReason:gamResult.xpReason||'',
+    skippedCount:skipCount,
+    exercises:validForStats?computeWorkoutExercises(ph,cfg.mode,rounds):[]
   });
   GamificationEngine.renderStatusBar();
   GamificationEngine.renderAthleteCard();
-  $('#run').className='done';$('#lab').textContent='GESCHAFFT';$('#ex').textContent='';$('#time').textContent='0:00';
+  const notFulfilled=gamResult.xpStatus==='too_short'||gamResult.xpStatus==='incomplete_zero';
+  $('#run').className='done';
+  $('#lab').textContent=notFulfilled?'UNVOLLSTÄNDIG':(gamResult.xpStatus==='reduced'?'TEILWEISE':'GESCHAFFT');
+  $('#ex').textContent='';$('#time').textContent='0:00';
   [...$('#bar').children].forEach(u=>{u.firstChild.style.width='100%';});
-  $('#info').textContent='Dauer '+fmt(total)+(cfg.mode==='amrap'?' · '+rounds+' Runden':'');
+  if(notFulfilled){
+    $('#info').textContent=`Ist ${fmt(activeSec)} / Soll ${fmt(plannedSec)} · Zeit nicht eingehalten · 0 XP`;
+  }else if(gamResult.xpStatus==='reduced'){
+    $('#info').textContent=`Ist ${fmt(activeSec)} / Soll ${fmt(plannedSec)} · +${gamResult.totalEarned} XP`;
+  }else{
+    $('#info').textContent='Dauer '+fmt(activeSec)+(cfg.mode==='amrap'?' · '+rounds+' Runden':'');
+  }
   $('#nx').textContent='';$('#tot').textContent='';$('#plus').hidden=true;
   $('#pause').style.display='none';$('#skip').textContent='NOCHMAL';$('#stop').textContent='ZURÜCK';
   playFinalSound();
-  say('Geschafft! Gut gemacht.');
+  say(notFulfilled?'Workout beendet.':'Geschafft! Gut gemacht.');
   triggerHaptic('success');
   GamificationEngine.openSummaryModal(gamResult);
 }
 function stopAll(){
-  clearInterval(iv);iv=null;unlock();
+  clearInterval(iv);iv=null;workoutTiming=null;unlock();
   try{speechSynthesis.cancel();}catch(e){}
   $('#run').hidden=true;$('#pause').style.display='';$('#skip').textContent='SKIP';$('#stop').textContent='STOPP';
   finished=false;
@@ -4694,11 +5070,17 @@ function stopAll(){
 function setPause(v){
   if(finished)return;
   if(v&&!paused){
+    flushPhaseTiming(false);
     paused=true;remMs=end-performance.now();$('#pause').textContent='WEITER';
     try{speechSynthesis.cancel();}catch(e){}
     WakeLockManager.releaseWakeLock();
   }else if(!v&&paused){
     paused=false;end=performance.now()+remMs;$('#pause').textContent='PAUSE';
+    const cur=ph[idx];
+    if(workoutTiming&&cur&&cur.t!=='prep'){
+      workoutTiming.phaseActiveSince=performance.now();
+      workoutTiming.unpausedSinceWall=Date.now();
+    }
     WakeLockManager.acquireWakeLock();
   }
 }
@@ -4707,6 +5089,16 @@ function startWorkout(){
   triggerHaptic('medium');
   if(!VOICE_DISABLED)try{speechSynthesis.getVoices();}catch(e){}
   ph=build();total=ph.reduce((a,x)=>a+x.d,0);rounds=0;paused=false;finished=false;justStartedInitial=false;
+  workoutTiming={
+    startedAtWall:Date.now(),
+    unpausedSinceWall:null,
+    wallUnpausedMs:0,
+    phaseActiveSince:null,
+    phaseAccumulatedMs:0,
+    activeElapsedMs:0,
+    skipCount:0,
+    skippedSec:0
+  };
   $('#bar').innerHTML=ph.map(p=>`<u class="${p.t}" style="flex:${p.d}"><i></i></u>`).join('');
   $('#pause').textContent='PAUSE';setMute();
   $('#pause').style.display='';$('#skip').textContent='SKIP';$('#stop').textContent='STOPP';
@@ -4717,7 +5109,7 @@ function startWorkout(){
   WakeLockManager.acquireWakeLock();
 }
 $('#pause').onclick=()=>{triggerHaptic('medium');setPause(!paused);};
-$('#skip').onclick=()=>{if(finished){startWorkout();return;}triggerHaptic('medium');paused=false;$('#pause').textContent='PAUSE';WakeLockManager.acquireWakeLock();next();};
+$('#skip').onclick=()=>{if(finished){startWorkout();return;}triggerHaptic('medium');if(paused)paused=false;$('#pause').textContent='PAUSE';WakeLockManager.acquireWakeLock();next(true);};
 const VOICE_ICON=off=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 8.5h8M8 11.5h5"/>${off?'<path d="M3 21 21 3" stroke-width="2.8"/>':''}</svg>`;
 function setMute(){
   const b=$('#mute');
@@ -4885,12 +5277,24 @@ function openHistoryModal(){
     const r=Number(item.rounds)||1;
     const roundLbl=m==='amrap'?`${r} ${r===1?'Runde':'Runden'}`:(m==='rest'?'Satzpause':`${r} ${r===1?'Durchgang':'Durchgänge'}`);
     const dur=item.durationFormatted||fmt(Number(item.durationSec)||0);
+    const plannedDur=Number(item.plannedSec)||0;
     const xp=Math.max(0,Number(item.xpEarned)||0);
+    const st=item.xpStatus||'';
+    const metaTxt=(plannedDur>0&&(st==='too_short'||st==='incomplete_zero'||st==='reduced'))
+      ?`Ist ${dur} / Soll ${fmt(plannedDur)} Min · ${roundLbl}`
+      :`${dur} Min · ${roundLbl}`;
+    let badgeHtml='';
+    if(st==='too_short'||st==='incomplete_zero'){
+      badgeHtml=`<span class="hist-badge warn">${esc(item.xpReason||'Zeit nicht eingehalten · 0 XP')}</span>`;
+    }else if(st==='reduced'){
+      badgeHtml=`<span class="hist-badge partial">${esc(item.xpReason||'Unvollständig')}</span>`;
+    }
     return `<div class="hist-item">
       <div class="hist-main">
         <div class="hist-title">${esc(item.title||'EMOM Training')}</div>
         <div class="hist-date">${esc(fmtHistoryDate(item.dateISO))}</div>
-        <div class="hist-meta">${esc(dur)} Min · ${esc(roundLbl)}</div>
+        <div class="hist-meta">${esc(metaTxt)}</div>
+        ${badgeHtml}
       </div>
       <span class="hist-xp ${xp>0?'':'zero'}">+ ${xp} XP</span>
     </div>`;
@@ -5936,7 +6340,14 @@ function renderSet(){
         +tog('intro',cfg.intro,'Startanimation')
         +'<button class="srow rst" data-act="dreset"><span>Design zurücksetzen</span></button>';
     }else if(sp.tab==='info')h+=infoHtml();
-    else h+=goRow('prep','Vorbereitung',cfg.prep?cfg.prep+' s':'Aus')+tog('haptics',HapticEngine.isEnabled(),'Haptisches Feedback','Taptic Engine & Vibration bei Taps');
+    else{
+      const wlSup=WakeLockManager.isSupported();
+      h+=goRow('prep','Vorbereitung',cfg.prep?cfg.prep+' s':'Aus')
+        +tog('haptics',HapticEngine.isEnabled(),'Haptisches Feedback','Taptic Engine & Vibration bei Taps')
+        +(wlSup
+          ?tog('wakelock',cfg.wakelock!==false,'Display an','Bildschirm bleibt während des Trainings aktiv')
+          :tog('wakelock',false,'Display an','Wird von diesem Browser/Gerät nicht unterstützt',true,'Nicht unterstützt'));
+    }
   }else if(p==='guide')h+=guideHtml();
   else if(p==='sound')h+=soundPageHtml();
   else if(p==='voice'){
@@ -5961,6 +6372,13 @@ function toggleSet(k){
   if(k==='haptics'){
     HapticEngine.setEnabled(!HapticEngine.isEnabled());
     renderSet();
+    return;
+  }
+  if(k==='wakelock'){
+    if(!WakeLockManager.isSupported())return;
+    triggerHaptic('medium');
+    cfg.wakelock=cfg.wakelock===false?true:false;
+    save();renderSet();WakeLockManager.sync();
     return;
   }
   triggerHaptic('medium');
