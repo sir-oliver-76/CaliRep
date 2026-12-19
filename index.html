@@ -1305,6 +1305,11 @@ button.wdel svg{width:16px;height:16px}
   color:var(--acc);
 }
 .srow.vol svg{width:22px;height:22px;flex-shrink:0;pointer-events:none}
+.srow.vol.vol-card{flex-direction:column;align-items:stretch;gap:6px;padding:12px 14px 10px}
+.srow.vol .vol-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.srow.vol .vol-head>span:first-child{min-width:0}
+.srow.vol .vol-head small{line-height:1.35}
+.srow.vol .vol-ctrl{display:flex;align-items:center;gap:8px}
 .srow.vol input{
   flex:1;min-width:0;height:38px;margin:0;
   accent-color:var(--acc);
@@ -4079,21 +4084,35 @@ document.addEventListener('click',e=>{
   else if(d.nm){triggerHaptic('medium');cfg.num=d.nm;applyTheme();renderSet();save();}
   else if(d.sw){triggerHaptic('medium');cfg.acc=d.sw;applyTheme();renderSet();save();}
   else if(d.rt){triggerHaptic('medium');cfg.rate=+d.rt;renderSet();save();}
-  else if(d.sn){triggerHaptic('medium');cfg.startSnd=startSndId(d.sn);renderSet();save();playStartSound('preview',cfg.startSnd,true);}
-  else if(d.sstart){triggerHaptic('medium');cfg.startSnd=startSndId(d.sstart);try{localStorage.setItem(START_SND_KEY,cfg.startSnd);}catch(err){}renderSet();save();playStartSound('preview',cfg.startSnd,true);}
-  else if(d.sfinal){triggerHaptic('medium');cfg.finalSnd=finalSndId(d.sfinal);try{localStorage.setItem(FINAL_SND_KEY,cfg.finalSnd);}catch(err){}renderSet();save();playFinalSound(cfg.finalSnd,true);}
+  else if(d.sn){unlockAudio();triggerHaptic('medium');cfg.startSnd=startSndId(d.sn);renderSet();save();playStartSound('preview',cfg.startSnd,true);}
+  else if(d.sstart){unlockAudio();triggerHaptic('medium');cfg.startSnd=startSndId(d.sstart);try{localStorage.setItem(START_SND_KEY,cfg.startSnd);}catch(err){}renderSet();save();playStartSound('preview',cfg.startSnd,true);}
+  else if(d.sfinal){unlockAudio();triggerHaptic('medium');cfg.finalSnd=finalSndId(d.sfinal);try{localStorage.setItem(FINAL_SND_KEY,cfg.finalSnd);}catch(err){}renderSet();save();playFinalSound(cfg.finalSnd,true);}
   else if(d.stest){
+    unlockAudio();
     triggerHaptic('medium');
     const parts=d.stest.split(':');
     if(parts[0]==='start')playStartSound('preview',parts[1],true);
     else if(parts[0]==='final')playFinalSound(parts[1],true);
   }
-  else if(d.tp){triggerHaptic('medium');playStartSound('preview',d.tp,true);}
+  else if(d.tp){unlockAudio();triggerHaptic('medium');playStartSound('preview',d.tp,true);}
   else if(d.lay){triggerHaptic('medium');cfg.layout=d.lay;applyTheme();renderSet();save();}
   else if(d.volstep!==undefined){
+    unlockAudio();
     triggerHaptic('medium');
     const cur=Math.round((cfg.vol==null?1:cfg.vol)*100);
     setVolumePct(cur+(+d.volstep),true);
+  }
+  else if(d.sigvolstep!==undefined){
+    unlockAudio();
+    triggerHaptic('medium');
+    const cur=Math.round(clampSignalVol(cfg.signalVol)*100);
+    setSignalVolPct(cur+(+d.sigvolstep),true);
+  }
+  else if(d.cdlvlstep!==undefined){
+    unlockAudio();
+    triggerHaptic('medium');
+    const cur=Math.round(clampCdLevel(cfg.cdLevel)*100);
+    setCdLevelPct(cur+(+d.cdlvlstep),true);
   }
 });
 
@@ -4126,7 +4145,7 @@ try{
   else localStorage.setItem(FINAL_SND_KEY,finalSndId());
 }catch(e){}
 const sndId=(k=cfg.startSnd)=>startSndId(k);
-let master=null,rvb=null,noiseB=null;
+let master=null,rvb=null,noiseB=null,_audioPrimed=false;
 const clampSignalVol=(v=cfg.signalVol)=>{
   const n=Number(v);
   if(!Number.isFinite(n))return 1;
@@ -4134,15 +4153,24 @@ const clampSignalVol=(v=cfg.signalVol)=>{
 };
 const MASTER_GAIN_BOOST=1.65;
 function out(){
-  if(!ac)return null;
+  if(!ac||ac.state==='closed')return null;
   if(!master||master.context!==ac){
     master=ac.createGain();rvb=null;noiseB=null;
-    const cp=ac.createDynamicsCompressor();cp.threshold.value=-8;cp.knee.value=12;cp.ratio.value=10;cp.attack.value=.002;cp.release.value=.14;
-    master.connect(cp);cp.connect(ac.destination);
+    try{
+      const cp=ac.createDynamicsCompressor();
+      cp.threshold.value=-8;cp.knee.value=12;cp.ratio.value=10;cp.attack.value=.002;cp.release.value=.14;
+      master.connect(cp);cp.connect(ac.destination);
+    }catch(e){
+      try{master.connect(ac.destination);}catch(_){}
+    }
   }
-  const baseVol=cfg.vol==null?1:Math.max(0,Math.min(1,+cfg.vol||0));
+  const rawVol=Number(cfg.vol);
+  const baseVol=(cfg.vol==null||cfg.vol===''||!Number.isFinite(rawVol))?1:Math.max(0,Math.min(1,rawVol));
   const sigVol=clampSignalVol(cfg.signalVol);
-  master.gain.value=baseVol*sigVol*MASTER_GAIN_BOOST;return master;
+  const gain=baseVol*sigVol*MASTER_GAIN_BOOST;
+  master.gain.value=gain;
+  try{if(master.gain.setValueAtTime)master.gain.setValueAtTime(gain,ac.currentTime);}catch(e){}
+  return master;
 }
 function reverb(){
   if(rvb)return rvb;
@@ -4165,16 +4193,36 @@ const clampCdLevel=(v=cfg.cdLevel)=>{
 
 function unlockAudio(){
   try{
-    if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();
+    if(!ac||ac.state==='closed'){
+      master=null;rvb=null;noiseB=null;_audioPrimed=false;
+      ac=new (window.AudioContext||window.webkitAudioContext)();
+    }
     out();
-    if(ac.state==='suspended')ac.resume().catch(()=>{});
+    const needsResume=ac.state!=='running';
+    if(needsResume){
+      try{
+        const p=ac.resume();
+        if(p&&typeof p.catch==='function')p.catch(()=>{});
+      }catch(e){}
+    }
+    if(needsResume||!_audioPrimed){
+      _audioPrimed=true;
+      try{
+        const b=ac.createBuffer(1,1,ac.sampleRate||22050);
+        const s=ac.createBufferSource();
+        s.buffer=b;s.connect(ac.destination);s.start(0);
+      }catch(e){}
+    }
   }catch(e){}
 }
 
 function runAudio(fn){
-  if(!ac){
-    try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
-  }
+  try{
+    if(!ac||ac.state==='closed'){
+      master=null;rvb=null;noiseB=null;_audioPrimed=false;
+      ac=new (window.AudioContext||window.webkitAudioContext)();
+    }
+  }catch(e){return;}
   if(!ac||ac.state==='closed')return;
   const exec=()=>{
     if(!ac||ac.state==='closed')return;
@@ -4222,8 +4270,14 @@ function runAudio(fn){
     }catch(e){}};
     fn(V,N);
   };
-  if(ac.state==='running')exec();
-  else if(ac.state==='suspended')try{ac.resume().then(exec).catch(()=>{});}catch(e){}
+  if(ac.state==='running'){exec();return;}
+  let ran=false;
+  const once=()=>{if(ran)return;ran=true;exec();};
+  try{
+    const p=ac.resume();
+    if(p&&typeof p.then==='function')p.then(once).catch(()=>{});
+  }catch(e){}
+  if(ac.state==='running')once();
 }
 
 function playStartSound(kind='work',style,force,opts){
@@ -7338,46 +7392,57 @@ function playVolumeFeedback(){
 function setVolumePct(pct,withFeedback){
   const clamped=Math.max(0,Math.min(100,Math.round(pct)));
   cfg.vol=clamped/100;
-  const sl=$('#svol');
+  const sl=$('#svol'),vl=$('#svol-v');
   if(sl){
     if(Number(sl.value)!==clamped)sl.value=clamped;
     sl.setAttribute('aria-valuetext',clamped+' %');
   }
+  if(vl)vl.textContent=clamped+' %';
   save();
   if(withFeedback&&clamped>0)playVolumeFeedback();
   return clamped;
 }
 (function(){
-  let dragId=null;
-  const pctFromPointer=(el,clientX)=>{
+  const SLIDERS={
+    svol:{min:0,max:100,step:1,cur:()=>Math.round((cfg.vol==null?1:cfg.vol)*100),set:setVolumePct},
+    ssigvol:{min:20,max:150,step:5,cur:()=>Math.round(clampSignalVol(cfg.signalVol)*100),set:setSignalVolPct},
+    scdlvl:{min:40,max:80,step:5,cur:()=>Math.round(clampCdLevel(cfg.cdLevel)*100),set:setCdLevelPct},
+  };
+  let dragId=null,dragKey=null;
+  const pctFromPointer=(el,clientX,spec)=>{
     const r=el.getBoundingClientRect();
-    if(!r.width)return Math.round((cfg.vol==null?1:cfg.vol)*100);
+    if(!r.width)return spec.cur();
     const pad=Math.min(10,r.width*.08);
     const span=Math.max(1,r.width-pad*2);
-    return Math.round(Math.max(0,Math.min(1,(clientX-r.left-pad)/span))*100);
+    const raw=spec.min+Math.max(0,Math.min(1,(clientX-r.left-pad)/span))*(spec.max-spec.min);
+    return Math.max(spec.min,Math.min(spec.max,Math.round(raw/spec.step)*spec.step));
   };
   document.addEventListener('pointerdown',e=>{
     const t=e.target;
-    if(!t||t.id!=='svol')return;
+    if(!t||!SLIDERS[t.id])return;
     if(e.pointerType==='mouse'&&e.button!==0)return;
-    dragId=e.pointerId;
+    unlockAudio();
+    const spec=SLIDERS[t.id];
+    dragId=e.pointerId;dragKey=t.id;
     e.preventDefault();
     try{t.setPointerCapture(e.pointerId);}catch(_){}
-    setVolumePct(pctFromPointer(t,e.clientX),false);
+    spec.set(pctFromPointer(t,e.clientX,spec),false);
   });
   document.addEventListener('pointermove',e=>{
     if(dragId===null||e.pointerId!==dragId)return;
-    const t=$('#svol');
-    if(!t){dragId=null;return;}
-    setVolumePct(pctFromPointer(t,e.clientX),false);
+    const spec=SLIDERS[dragKey];
+    const t=dragKey?$('#'+dragKey):null;
+    if(!t||!spec){dragId=null;dragKey=null;return;}
+    spec.set(pctFromPointer(t,e.clientX,spec),false);
   });
   const endDrag=(e,withSound)=>{
     if(dragId===null||e.pointerId!==dragId)return;
-    dragId=null;
-    const t=$('#svol');
-    if(t){
+    const key=dragKey,spec=SLIDERS[key];
+    dragId=null;dragKey=null;
+    const t=key?$('#'+key):null;
+    if(t&&spec){
       try{if(t.hasPointerCapture(e.pointerId))t.releasePointerCapture(e.pointerId);}catch(_){}
-      setVolumePct(pctFromPointer(t,e.clientX),withSound);
+      spec.set(pctFromPointer(t,e.clientX,spec),withSound);
     }
   };
   document.addEventListener('pointerup',e=>endDrag(e,true));
@@ -7691,16 +7756,18 @@ function renderSet(){
       const volPct=Math.round((cfg.vol==null?1:cfg.vol)*100);
       const sigPct=Math.round(clampSignalVol(cfg.signalVol)*100);
       const cdPct=Math.round(clampCdLevel(cfg.cdLevel)*100);
+      const volCard=(id,lbl,help,val,min,max,step,stepAttr,stepSize)=>`<div class="srow vol vol-card">`
+        +`<div class="vol-head"><span>${lbl}<small>${help}</small></span><span class="sv" id="${id}-v">${val} %</span></div>`
+        +`<div class="vol-ctrl"><button type="button" class="vol-btn" data-${stepAttr}="-${stepSize}" aria-label="${lbl} um ${stepSize} % verringern">${SPK1}</button><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${lbl}" aria-valuetext="${val} %"><button type="button" class="vol-btn" data-${stepAttr}="${stepSize}" aria-label="${lbl} um ${stepSize} % erhöhen">${SPK2}</button></div>`
+        +`</div>`;
       h+=tog('beep',cfg.beep,'Soundeffekt')
         +goRow('sound','Sounds & Signale',`${sLbl} · ${fLbl}`)
-        +`<div class="srow vol"><button type="button" class="vol-btn" data-volstep="-10" aria-label="Lautstärke um 10 % verringern">${SPK1}</button><input type="range" id="svol" min="0" max="100" value="${volPct}" aria-label="Lautstärke" aria-valuetext="${volPct} %"><button type="button" class="vol-btn" data-volstep="10" aria-label="Lautstärke um 10 % erhöhen">${SPK2}</button></div>`
-        +`<div class="srow"><span>Signal-Lautstärke<small>Verstärkung für Timer-Signale neben Musik</small></span><span class="sv" id="ssigvol-v">${sigPct} %</span></div>`
-        +`<div class="srow vol"><input type="range" id="ssigvol" min="20" max="150" step="5" value="${sigPct}" aria-label="Signal-Lautstärke" aria-valuetext="${sigPct} %"></div>`
+        +volCard('svol','Lautstärke','Grundlautstärke für alle Timer-Signale und Klicks.',volPct,0,100,1,'volstep',10)
+        +volCard('ssigvol','Signal-Lautstärke','Gesamtpegel der Cues relativ zur Musik – hebt Signale über laufende Hintergrundmusik.',sigPct,20,150,5,'sigvolstep',10)
         +tog('phaseSplit',cfg.phaseSplit!==false,'Phasen-Signale trennen','Übungsstart hell/aufsteigend, Pause tiefer/abfallend')
         +tog('roundRestCue',cfg.roundRestCue!==false,'Satzpause extra markieren','Längere Satzpause als Doppel-Tiefimpuls')
         +tog('roundCountCue',!!cfg.roundCountCue,'Runden-Zählton','Am Rundenbeginn 1×/2×/3× kurzer Takt-Impuls (max. 3×)')
-        +`<div class="srow"><span>Countdown-Pegel<small>3–2–1 relativ zum Start-Signal</small></span><span class="sv" id="scdlvl-v">${cdPct} %</span></div>`
-        +`<div class="srow vol"><input type="range" id="scdlvl" min="40" max="80" step="5" value="${cdPct}" aria-label="Countdown-Pegel" aria-valuetext="${cdPct} %"></div>`
+        +volCard('scdlvl','Phasenpegel (Countdown)','Lautstärke der 3–2–1-Countdowns im Verhältnis zu Start- und Pausen-Signalen.',cdPct,40,80,5,'cdlvlstep',5)
         +tog('audioPunch',cfg.audioPunch!==false,'Web-Audio-Punch','Countdown kurz vor Wechsel leiser, Start-Impuls prägnanter')
         +tog('voice',false,'Stimmassistent','Sprachansagen sind aktuell pausiert',VOICE_DISABLED,'Bald verfügbar')
         +goRow('voice','Stimme',VOICE_DISABLED?'Deaktiviert':(vo?vlabel(vo):'Automatisch'),VOICE_DISABLED)
@@ -7758,6 +7825,7 @@ function toggleSet(k){
     return;
   }
   if(k==='phaseSplit'||k==='roundRestCue'||k==='audioPunch'){
+    unlockAudio();
     triggerHaptic('medium');
     cfg[k]=cfg[k]===false?true:false;
     save();renderSet();
@@ -7767,8 +7835,8 @@ function toggleSet(k){
   triggerHaptic('medium');
   cfg[k]=!cfg[k];save();renderSet();
   if(k==='intro')return;
-  if(k==='roundCountCue'&&cfg.beep&&cfg.roundCountCue)playStartSound('work',startSndId(),true,{isInitial:true,isNewRound:true,round:2});
-  if(k==='beep'&&cfg.beep)preview(startSndId());
+  if(k==='roundCountCue'&&cfg.beep&&cfg.roundCountCue){unlockAudio();playStartSound('work',startSndId(),true,{isInitial:true,isNewRound:true,round:2});}
+  if(k==='beep'&&cfg.beep){unlockAudio();preview(startSndId());}
 }
 /* Startanimation: 60 → 00 mit ablaufendem Icon-Ring & Untertitel, dann Explosion */
 (function(){
